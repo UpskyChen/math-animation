@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比與比值動畫教室</title>
+<meta name="claude:search" content="國小六年級數學「比與比值」整個單元的動畫教室，共 13 部：比的意義、單位相同和單位不同的比、比值、相等的比、同乘同除、最簡單整數比、小數分數的比、求未知數、按比例分配（例題情境依南一版：土耳其紅茶、楊桃汁、緞帶等），加上速率、比例尺、基準量和國中連比預告。每部分段播放，有時間軸、上一段下一段、速度切換、字幕旁白和旁白稿，部分單元播完可以拖拉桿自己玩。畫面是方格紙背景上的橘藍方塊、線段圖和弧線箭頭。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0f1220);--surface:light-dark(#fff,#171b2c);--soft:light-dark(#f8fafc,#1f2438);--ink:light-dark(#0f172a,#e6e8f2);--muted:light-dark(#475569,#a3abc2);--line:light-dark(#e2e8f0,#2c3350);--pri:#4f46e5;--pri-soft:light-dark(#eef2ff,#272a55);--pri-ink:light-dark(#4f46e5,#a5b4fc);--note:light-dark(#fafbff,#141829)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans TC',system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hin{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none;box-shadow:0 4px 12px rgba(79,70,229,.3)}
+h1{margin:0;font-size:1.15rem;font-weight:800;line-height:1.3}
+.tagline{margin:2px 0 0;font-size:.8rem;color:var(--muted)}
+.trial{margin-left:auto;flex:none;padding:6px 12px;border-radius:999px;background:var(--pri-soft);color:var(--pri-ink);font-size:.8rem;font-weight:700}
+.trial.ext{background:light-dark(#fef3c7,#3b2f12);color:light-dark(#b45309,#fcd34d)}
+.trial.jr{background:light-dark(#fce7f3,#3b1430);color:light-dark(#be185d,#f9a8d4)}
+main{max-width:960px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);overflow:hidden}
+
+/* episode picker */
+.pick{padding:14px 16px}
+.pickhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pickhead h2{font-size:1rem}
+.pnav{display:flex;gap:6px}
+.eps{display:flex;flex-wrap:wrap;gap:8px}
+.ep{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 12px 6px 7px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:.86rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.ep .en{width:24px;height:24px;border-radius:8px;display:inline-grid;place-items:center;font-size:.78rem;font-weight:800;background:light-dark(#e2e8f0,#2c3350)}
+.ep.x .en{background:light-dark(#fef3c7,#3b2f12);color:light-dark(#b45309,#fcd34d)}
+.ep.j .en{background:light-dark(#fce7f3,#3b1430);color:light-dark(#be185d,#f9a8d4)}
+.ep.on{background:var(--pri-soft);border-color:#818cf8;color:var(--pri-ink)}
+.ep.on .en{background:var(--pri);color:#fff}
+.ep.seen:not(.on) .en::after{content:'';}
+.sep{flex-basis:100%;height:0;margin:0}
+.glab{flex-basis:100%;font-size:.76rem;font-weight:700;color:var(--muted);margin:2px 0 -2px}
+
+/* stage */
+.vp{position:relative;background:#fafbfe}
+svg.stage{display:block;width:100%;height:auto;aspect-ratio:640/460}
+.hud{position:absolute;top:12px;left:14px;right:14px;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;pointer-events:none}
+.cpill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(15,23,42,.84);color:#fff;font-size:.8rem;font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:#38bdf8}
+.idx{color:#93c5fd;font-variant-numeric:tabular-nums}
+.fpill{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.95);border:2px solid #4f46e5;color:#312e81;font-size:.88rem;font-weight:800;box-shadow:0 4px 12px rgba(15,23,42,.1)}
+.fpill.win{background:linear-gradient(135deg,#059669,#10b981);border-color:#059669;color:#fff;box-shadow:0 8px 20px rgba(5,150,105,.35)}
+.endbtns{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+.ebtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid #4f46e5;background:rgba(255,255,255,.96);color:#4f46e5;font-weight:700;font-size:.88rem;cursor:pointer;box-shadow:0 8px 20px rgba(79,70,229,.2)}
+.ebtn.go{background:#4f46e5;color:#fff}
+.sub{position:absolute;left:14px;right:14px;bottom:12px;z-index:3;display:flex;justify-content:center;pointer-events:none}
+.sub p{margin:0;max-width:92%;padding:8px 16px;border-radius:12px;background:rgba(15,23,42,.86);color:#f8fafc;font-size:.92rem;font-weight:500;line-height:1.45;text-align:center}
+[hidden]{display:none!important}
+
+/* controls */
+.ctl{padding:14px 16px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.scrub{position:relative;height:28px;display:flex;align-items:center}
+.track{position:relative;width:100%;height:6px;border-radius:999px;background:light-dark(#e2e8f0,#2c3350)}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#4f46e5,#2563eb)}
+.mark{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;border:2px solid var(--surface);background:#94a3b8;transform:translate(-50%,-50%);z-index:3;padding:0;cursor:pointer}
+.mark.on{background:#4f46e5;transform:translate(-50%,-50%) scale(1.25)}
+.scrub input{position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:600;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;padding:0 15px}
+.btn.ico{width:40px;padding:0}
+.btn.on{background:var(--pri-soft);border-color:#c7d2fe;color:var(--pri-ink)}
+.btn svg{width:16px;height:16px;flex:none}
+.time{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.vsel{height:40px;max-width:100%;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-weight:600}
+.vnote{margin:0;padding:9px 12px;border-radius:10px;background:light-dark(#fff7ed,#2e2011);border:1px solid light-dark(#fed7aa,#5b3d1a);color:light-dark(#9a3412,#fdba74);font-size:.86rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 11px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--pri-soft);border-color:#818cf8;color:var(--pri-ink)}
+.chip.done{color:var(--ink)}
+.num{width:18px;height:18px;border-radius:50%;background:light-dark(#e2e8f0,#2c3350);color:var(--ink);display:inline-grid;place-items:center;font-size:.72rem;font-weight:700}
+.chip.on .num{background:var(--pri);color:#fff}
+
+/* notes */
+.notes{padding:18px 18px 22px;background:var(--note);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.nhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.badge{font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;background:light-dark(#dbeafe,#1e2b55);color:light-dark(#1d4ed8,#93c5fd)}
+.badge.warm{background:light-dark(#fef3c7,#3b2f12);color:light-dark(#b45309,#fcd34d)}
+h2{margin:0;font-size:1.18rem;font-weight:800}
+.stmt{margin:6px 0 0;font-size:.94rem;color:var(--muted)}
+.ans{flex:none;padding:10px 16px;border-radius:14px;background:light-dark(#ecfdf5,#0f2c24);border:1px solid light-dark(#a7f3d0,#1d5b47);display:flex;flex-direction:column;align-items:center;min-width:130px}
+.ans span{font-size:.76rem;font-weight:600;color:light-dark(#047857,#6ee7b7)}
+.ans strong{font-size:1.2rem;font-weight:800;color:light-dark(#065f46,#a7f3d0);white-space:nowrap}
+.tip{padding:11px 14px;border-radius:12px;background:light-dark(#fffbeb,#2e2611);border:1px solid light-dark(#fde68a,#5b4a1a);color:light-dark(#78350f,#fde68a);font-size:.9rem}
+.flist{display:flex;flex-direction:column;gap:8px}
+.frow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.9rem}
+.ftag{font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:7px}
+.fres{margin-left:auto;font-weight:800}
+details.script{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+details.script summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.9rem}
+.scbody{padding:0 14px 14px}
+.scbody ol{margin:0 0 10px;padding-left:1.4em;font-size:.92rem}
+.scbody li{margin:4px 0}
+.scbody li b{color:var(--muted);font-weight:700}
+.scnote{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
+
+/* explore */
+.ex{padding:18px}
+.ex h2{display:flex;align-items:center;gap:8px}
+.exsub{margin:4px 0 14px;color:var(--muted);font-size:.92rem}
+.lock{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px;border-radius:12px;border:1px dashed var(--line);background:var(--soft);color:var(--muted);font-size:.92rem}
+.slide{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.slide label{font-weight:700}
+.slide input[type=range]{flex:1 1 180px;height:40px;accent-color:#4f46e5;cursor:pointer}
+.big{font-size:1.5rem;font-weight:800;color:var(--pri-ink);font-variant-numeric:tabular-nums;min-width:3.5em;text-align:right}
+.exstage{background:#fafbfe;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.exstage svg{display:block;width:100%;height:auto;aspect-ratio:640/200}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.rbox{padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.rbox span{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+.rbox strong{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+.o{color:light-dark(#c2410c,#fdba74)}.b{color:light-dark(#1d4ed8,#93c5fd)}.g{color:light-dark(#047857,#6ee7b7)}
+.change{margin:12px 0 0;font-size:.95rem;min-height:1.6em}
+.eq{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.eq button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.eq button.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.foot{margin:0;font-size:.8rem;color:var(--muted);text-align:center;padding:0 8px 24px}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+
+@media(max-width:600px){
+  .tagline{display:none}
+  .trial{padding:4px 9px;font-size:.72rem}
+  main{padding:10px;gap:12px}
+  .pick{padding:12px}
+  .eps{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+  .ep{scroll-snap-align:start}
+  .sep,.glab{display:none}
+  .hud{position:static;padding:8px 8px 0}
+  .sub{position:static;padding:4px 8px 10px}
+  .sub p{max-width:100%;font-size:.86rem;padding:7px 12px}
+  .cpill{font-size:.74rem;padding:4px 10px}
+  .fpill{font-size:.78rem;padding:4px 10px}
+  .ctl{padding:12px}
+  .slide input[type=range]{flex:1 1 90px;min-width:0}
+  .nhead{flex-direction:column}
+  .ans{width:100%;flex-direction:row;justify-content:space-between;gap:10px}
+  .ans strong{white-space:normal;text-align:right;font-size:1.05rem}
+  .notes,.ex{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+button > svg, button > span { pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="logo" aria-hidden="true">比</div>
+    <div>
+      <h1>比與比值動畫教室</h1>
+      <p class="tagline" id="tagline"></p>
+    </div>
+    <span class="trial" id="kind"></span>
+  </div>
+</header>
+
+<main>
+  <section class="card pick" aria-label="選擇第幾部">
+    <div class="pickhead">
+      <h2>選一部來看（共 13 部）</h2>
+      <div class="pnav">
+        <button type="button" class="btn ico" id="epprev" title="上一部" aria-label="上一部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="btn ico" id="epnext" title="下一部" aria-label="下一部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="eps" id="eps"></div>
+  </section>
+
+  <section class="card" aria-label="動畫播放器">
+    <div class="vp">
+      <div class="hud">
+        <div class="cpill" id="cpill"><span class="dot"></span><span class="idx" id="cidx">1 / 4</span><span id="ctitle"></span></div>
+        <div class="endbtns" id="endbtns" hidden>
+          <button type="button" class="ebtn" id="again">再看一次</button>
+          <button type="button" class="ebtn go" id="toex">自己玩玩看</button>
+          <button type="button" class="ebtn go" id="tonext">下一部</button>
+        </div>
+        <div class="fpill" id="fpill" hidden></div>
+      </div>
+      <svg class="stage" id="stage" viewBox="0 0 640 460" role="img" aria-label="動畫畫面">
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.8"/></pattern>
+          <marker id="ah-e11d48" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
+          <marker id="ah-2563eb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+          <marker id="ah-059669" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+          <marker id="ah-7c3aed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#f59e0b" flood-opacity="0.75"/></filter>
+          <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.12"/></filter>
+        </defs>
+        <rect width="640" height="460" fill="#fafbfe"/>
+        <rect width="640" height="460" fill="url(#grid)"/>
+        <g id="layer"></g>
+      </svg>
+      <div class="sub"><p id="subt"></p></div>
+    </div>
+
+    <div class="ctl">
+      <div class="scrub">
+        <div class="track" id="track"><div class="fill" id="fill"></div></div>
+        <input type="range" id="scrub" min="0" max="10" step="0.02" value="0" aria-label="動畫時間軸">
+      </div>
+      <div class="row">
+        <div class="grp">
+          <button type="button" class="btn pri" id="play"></button>
+          <button type="button" class="btn ico" id="prev" title="上一段" aria-label="上一段"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+          <button type="button" class="btn ico" id="next" title="下一段" aria-label="下一段"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+          <button type="button" class="btn ico" id="restart" title="從頭開始" aria-label="從頭開始"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <span class="time" id="time">0:00 / 0:00</span>
+        </div>
+        <div class="grp">
+          <button type="button" class="btn" id="voice" title="切換中文語音講解"></button>
+          <select class="vsel" id="vsel" aria-label="選擇語音" hidden></select>
+          <button type="button" class="btn" id="vhelp" hidden>口音不對？</button>
+          <button type="button" class="btn" id="speed" title="切換播放速度">1x</button>
+        </div>
+      </div>
+      <p class="vnote" id="vnote" role="status" hidden></p>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="notes">
+      <div class="nhead">
+        <div>
+          <div class="badges"><span class="badge" id="b1">六年級・比與比值</span><span class="badge warm" id="b2"></span></div>
+          <h2 id="etitle"></h2>
+          <p class="stmt" id="stmt"></p>
+        </div>
+        <div class="ans"><span>最終答案</span><strong id="ansbox"></strong></div>
+      </div>
+      <div class="tip"><strong>解題小秘訣：</strong><span id="tip"></span></div>
+      <div class="flist" id="flist"></div>
+      <details class="script" id="script">
+        <summary>旁白稿（之後配音用）</summary>
+        <div class="scbody">
+          <ol id="scl"></ol>
+          <div class="grp">
+            <button type="button" class="btn" id="copy1">複製這部旁白</button>
+            <button type="button" class="btn" id="copyall">複製全部 13 部旁白</button>
+          </div>
+          <p class="scnote" id="scnote">字幕和這裡的文字一樣；語音念的時候「調」念成ㄊㄧㄠˊ、「3:2」念成「3 比 2」。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="card ex" id="explore" aria-label="自己玩玩看">
+    <h2 id="extitle"></h2>
+    <p class="exsub" id="exsub"></p>
+    <div class="lock" id="lock">
+      <span>播完動畫後，這裡會打開拉桿。</span>
+      <button type="button" class="btn" id="unlock">先打開</button>
+    </div>
+    <div id="exbody" hidden>
+      <div class="slide">
+        <label for="xr" id="xlabel"></label>
+        <button type="button" class="btn ico" id="minus" aria-label="減少">−</button>
+        <input type="range" id="xr" min="1" max="5" step="1" value="3">
+        <button type="button" class="btn ico" id="plus" aria-label="增加">+</button>
+        <span class="big" id="xread"></span>
+      </div>
+      <div class="exstage"><svg id="exsvg" viewBox="0 0 640 200" role="img" aria-label="拉桿圖"><defs><pattern id="grid2" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.8"/></pattern></defs><rect width="640" height="200" fill="url(#grid2)"/><g id="exlayer"></g></svg></div>
+      <div class="read" id="reads"></div>
+      <p class="change" id="change"></p>
+      <div class="eq" id="eq" aria-label="快速選擇"></div>
+    </div>
+  </section>
+
+  <p class="foot">主線範圍和例題依南一六上第 5 單元「比與比值」；第 10–12 部銜接六年級後面的單元（比例尺在南一六下第 4 單元），第 13 部是國中預告。</p>
+</main>
+
+<script>
+{
+/* ---------- helpers for episode data ---------- */
+const INK = '#0f172a', MUTED = '#475569', ORT = '#c2410c', BLT = '#1d4ed8', GRT = '#047857', ROSE = '#e11d48', PURT = '#6d28d9', PINKT = '#be185d', TEALT = '#0f766e', GOLDT = '#b45309';
+const L = (id, x, y, text, o = {}) => ({ id, type: 'label', x, y, text, size: 16, color: INK, ...o });
+const BK = (id, x, y, n, c, o = {}) => ({ id, type: 'blocks', x, y, n, c, size: 22, gap: 4, ...o });
+const TAG = (id, x, y, text, color, bg, o = {}) => L(id, x, y, text, { color, bg, size: 15, ...o });
+const ap = (t, delay, dur = 0.6) => ({ t, k: 'appear', delay, dur });
+const pop = (t, delay, dur = 0.6) => ({ t, k: 'appear', mode: 'pop', delay, dur });
+const drw = (t, delay, dur = 1.2) => ({ t, k: 'appear', mode: 'draw', delay, dur });
+const hide = (t, delay, dur = 0.6, to = 0) => ({ t, k: 'hide', delay, dur, to });
+const hl = (t, delay, dur = 1.5) => ({ t, k: 'highlight', delay, dur });
+const mv = (t, delay, dur, dx, dy) => ({ t, k: 'move', delay, dur, dx, dy });
+const tx = (t, delay, text) => ({ t, k: 'text', delay, dur: 0.6, text });
+const sty = (t, delay, set) => ({ t, k: 'style', delay, dur: 0.01, set });
+const tw = (t, delay, dur, p, to) => ({ t, k: 'tween', delay, dur, p, to });
+const range = n => [...Array(n).keys()];
+const FONT = `font-family="'Noto Sans TC',system-ui,sans-serif"`;
+const COL = { o: ['#fb923c', '#c2410c'], b: ['#60a5fa', '#1d4ed8'], g: ['#34d399', '#047857'], p: ['#f9a8d4', '#be185d'], y: ['#fcd34d', '#b45309'], t: ['#5eead4', '#0f766e'], v: ['#c4b5fd', '#6d28d9'], k: ['#d97706', '#92400e'], w: ['#ffffff', '#94a3b8'] };
+const svgText = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 14}" font-weight="${o.weight || 700}" fill="${o.fill || MUTED}" ${FONT}>${s}</text>`;
+const fmtNum = v => String(Math.round(v * 1000) / 1000);
+
+/* ep4 unit (one recipe: 3 juice + 2 water in a frame) */
+const UB = 18, UG = 3, UW = 3 * UB + 2 * UG, UH = 2 * UB + UG;
+
+/* ---------- episodes ---------- */
+const EPS = [];
+
+/* 1 比的意義（南一 5-1：土耳其紅茶） */
+EPS.push({
+  title: '比的意義：土耳其紅茶 1:2', short: '比的意義', kind: 'main', badge: '前項・後項',
+  stmt: '土耳其紅茶是用 1 杯濃茶和 2 杯開水調配成的。濃茶和開水的數量有什麼關係？怎麼記？',
+  tip: '比表示兩個數量的關係，前項和後項不能顛倒。',
+  answer: '濃茶 : 開水 = 1 : 2', ansShort: '1 : 2',
+  formulas: [
+    { label: '寫成比', expr: '濃茶 : 開水', res: '1 : 2' },
+    { label: '前項', expr: '寫在前面的數（濃茶的杯數）', res: '1' },
+    { label: '後項', expr: '寫在後面的數（開水的杯數）', res: '2' },
+    { label: '讀法', expr: '1 : 2 讀作', res: '一比二' }
+  ],
+  elements: [
+    { id: 'ct0', type: 'cup', x: 150, y: 100, w: 50, h: 70, c: 'k' },
+    ...range(2).map(i => ({ id: 'cw' + i, type: 'cup', x: 380 + i * 70, y: 100, w: 50, h: 70, c: 'b' })),
+    L('lct', 175, 200, '濃茶 1 杯', { color: GOLDT, size: 18 }),
+    L('lcw', 440, 200, '開水 2 杯', { color: BLT, size: 18 }),
+    BK('bj', 260, 100, 1, 'k', { size: 34, gap: 6 }),
+    BK('bw', 260, 150, 2, 'b', { size: 34, gap: 6 }),
+    L('tj', 244, 117, '濃茶', { align: 'end', color: GOLDT, size: 18 }),
+    L('tw', 244, 167, '開水', { align: 'end', color: BLT, size: 18 }),
+    L('nj', 312, 117, '1 杯', { align: 'start', color: GOLDT }),
+    L('nw', 352, 167, '2 杯', { align: 'start', color: BLT }),
+    L('cap', 220, 228, '濃茶 : 開水', { color: MUTED }),
+    L('d3', 186, 272, '1', { size: 44, color: GOLDT }),
+    L('dc', 220, 272, ':', { size: 44 }),
+    L('d2', 254, 272, '2', { size: 44, color: BLT }),
+    TAG('qx', 186, 320, '前項', GOLDT, '#fffbeb'),
+    TAG('hx', 254, 320, '後項', BLT, '#eff6ff'),
+    TAG('rd', 220, 364, '讀作「一比二」', MUTED, '#ffffff', { size: 15 }),
+    L('cap2', 460, 228, '濃茶 : 開水', { color: MUTED }),
+    L('wrong', 460, 272, '2 : 1', { size: 40 }),
+    { id: 'x', type: 'cross', x: 460, y: 262, s: 48 },
+    TAG('ok', 460, 330, '開水 : 濃茶 才是 2 : 1', GRT, '#ecfdf5', { size: 16 }),
+    TAG('ok2', 460, 382, '前項和後項不能顛倒！', GRT, '#ecfdf5', { size: 18 })
+  ],
+  steps: [
+    { title: '茶杯登場', duration: 6, formula: '1 杯濃茶配 2 杯開水',
+      narration: '土耳其紅茶：1 杯濃茶配 2 杯開水！',
+      actions: [pop('ct0', 0.2), ap('lct', 0.8), pop('cw0', 1.6), pop('cw1', 2.0), ap('lcw', 2.6)] },
+    { title: '變成方塊', duration: 6, formula: '濃茶 1 杯、開水 2 杯',
+      narration: '一杯變成一個方塊，濃茶 1 塊、開水 2 塊。',
+      actions: [...['ct0', 'cw0', 'cw1', 'lct', 'lcw'].map(id => hide(id, 0.1, 0.8)),
+        ap('tj', 1.0), drw('bj', 1.0, 0.8), ap('nj', 1.8), ap('tw', 2.0), drw('bw', 2.1, 1.0), ap('nw', 3.1)] },
+    { title: '前項和後項', duration: 8.5, formula: '濃茶 : 開水 = 1 : 2',
+      narration: '寫成 1:2，讀作一比二。前面的 1 叫前項，後面的 2 叫後項。',
+      actions: [ap('cap', 0.1), pop('d3', 0.3), pop('dc', 0.5), pop('d2', 0.7), pop('rd', 1.4),
+        pop('qx', 3.0), hl('bj', 3.2), hl('d3', 3.2), pop('hx', 4.8), hl('bw', 5.0), hl('d2', 5.0)] },
+    { title: '前後不能顛倒', duration: 8, formula: '濃茶 : 開水 = 1 : 2，不是 2 : 1',
+      narration: '濃茶對開水不能寫成 2:1，開水對濃茶才是 2:1，前後項不能顛倒！',
+      actions: [ap('cap2', 0.2), pop('wrong', 0.4), sty('wrong', 2.0, { color: ROSE }), drw('x', 2.2, 0.8),
+        pop('ok', 3.4), pop('ok2', 4.8), hl('d3', 5.4), hl('dc', 5.4), hl('d2', 5.4)] }
+  ]
+});
+
+/* 2 單位相同、單位不同的比（南一 5-1） */
+EPS.push({
+  title: '單位相同的比、單位不同的比', short: '單位相同・不同', kind: 'main', badge: '說清楚誰對誰',
+  stmt: '一盒軟糖有 8 塊原味、4 塊玫瑰口味；煮一壺茶要 90 毫升的水和 3 公克茶葉。這兩件事都能寫成比嗎？',
+  tip: '單位不同也能寫成比，要說清楚誰是前項、誰是後項。',
+  answer: '原味 : 玫瑰 = 8 : 4；水量 : 茶葉重量 = 90 : 3', ansShort: '8 : 4 和 90 : 3',
+  formulas: [
+    { label: '單位相同', expr: '8 塊 : 4 塊（原味 : 玫瑰）', res: '8 : 4' },
+    { label: '單位不同', expr: '90 毫升 : 3 公克（水量 : 茶葉重量）', res: '90 : 3' },
+    { label: '反過來', expr: '茶葉重量 : 水量', res: '3 : 90' }
+  ],
+  elements: [
+    TAG('tag1', 40, 72, '單位相同', '#4338ca', '#eef2ff', { align: 'start', size: 16 }),
+    L('hy', 182, 92, '原味', { color: GOLDT, size: 15 }),
+    L('hp', 434, 92, '玫瑰', { color: PINKT, size: 15 }),
+    BK('bj', 80, 104, 8, 'y', { size: 22, gap: 4 }),
+    L('lj', 310, 115, '8 塊', { color: GOLDT, size: 18, align: 'start' }),
+    L('c1', 368, 115, ':', { size: 22 }),
+    BK('bw', 384, 104, 4, 'p', { size: 22, gap: 4 }),
+    L('lw', 496, 115, '4 塊', { color: PINKT, size: 18, align: 'start' }),
+    TAG('u1', 320, 158, '單位都是「塊」，寫成 8 : 4', GRT, '#ecfdf5'),
+    { id: 'dv', type: 'line', x1: 30, y1: 192, x2: 610, y2: 192, color: '#cbd5e1', w: 1.5, dash: '6 6' },
+    TAG('tag2', 40, 218, '單位不同', '#a21caf', '#fdf4ff', { align: 'start', size: 16 }),
+    { id: 'cup', type: 'cup', x: 150, y: 232, w: 50, h: 60, c: 'b' },
+    L('lp', 175, 312, '水 90 毫升', { color: BLT, size: 18 }),
+    ...range(3).map(i => ({ id: 'lf' + i, type: 'icon', name: 'leaf', x: 370 + i * 44, y: 264, s: 1 })),
+    L('lc', 414, 312, '茶葉 3 公克', { color: GRT, size: 18 }),
+    L('rt', 320, 356, '90 毫升 : 3 公克', { size: 24, bg: '#ffffff' }),
+    TAG('rv', 320, 400, '反過來：茶葉重量 : 水量 = 3 : 90', PURT, '#f5f3ff', { size: 16 })
+  ],
+  steps: [
+    { title: '軟糖比軟糖', duration: 6.5, formula: '原味 : 玫瑰 = 8 : 4',
+      narration: '原味 8 塊、玫瑰 4 塊，單位一樣，寫成 8:4。',
+      actions: [pop('tag1', 0.1), ap('hy', 0.3), drw('bj', 0.4, 1.2), ap('lj', 1.4), ap('c1', 1.7), ap('hp', 1.8), drw('bw', 1.9, 0.7), ap('lw', 2.6),
+        pop('u1', 3.6)] },
+    { title: '水和茶葉', duration: 6, formula: '90 毫升的水、3 公克茶葉',
+      narration: '煮茶要 90 毫升的水和 3 公克的茶葉。',
+      actions: [drw('dv', 0.1, 0.8), pop('tag2', 0.4), pop('cup', 0.8), ap('lp', 1.4),
+        ...range(3).map(i => pop('lf' + i, 2.0 + i * 0.3)), ap('lc', 3.0)] },
+    { title: '單位不同也能比', duration: 8, formula: '水量 : 茶葉重量 = 90 : 3',
+      narration: '水量和茶葉重量單位不同，也能寫成比：水量對茶葉重量是 90:3。',
+      actions: [pop('rt', 0.3), tx('rt', 3.6, '水量 : 茶葉重量 = 90 : 3'), hl('rt', 3.9)] },
+    { title: '說清楚誰對誰', duration: 7, formula: '茶葉重量 : 水量 = 3 : 90',
+      narration: '反過來，茶葉重量對水量就是 3:90，要說清楚誰對誰。',
+      actions: [pop('rv', 0.3), hl('rv', 1.2), hl('lc', 1.2), hl('lp', 2.8)] }
+  ]
+});
+
+/* 3 比值（南一 5-2：康乃馨和百合） */
+EPS.push({
+  title: '比值：5:2 的比值是 5/2', short: '比值', kind: 'main', badge: '前項 ÷ 後項 = 比值',
+  stmt: '花店每買 5 朵康乃馨送 2 朵百合花。康乃馨對百合花的比是 5 : 2，康乃馨是百合花的幾倍？',
+  tip: '比的前項除以後項所得的商叫比值，可以用分數或小數表示。單位不同時，比值表示 1 個後項單位有多少，例如 39 元 : 5 包，比值 7.8 就是 1 包 7.8 元。',
+  answer: '5 : 2 的比值是 5/2（或 2.5）', ansShort: '5/2（2.5）',
+  formulas: [
+    { label: '比值', expr: '前項 ÷ 後項 = 5 ÷ 2', res: '5/2' },
+    { label: '寫成小數', expr: '5/2', res: '2.5' },
+    { label: '意思', expr: '康乃馨是百合花的幾倍', res: '2.5 倍' },
+    { label: '單位不同', expr: '39 元 : 5 包，39 ÷ 5', res: '7.8（1 包的價錢）' }
+  ],
+  elements: [
+    { id: 'tj', type: 'tape', x: 170, y: 130, uw: 72, h: 40, parts: [{ n: 5, c: 'p' }] },
+    { id: 'tw', type: 'tape', x: 170, y: 220, uw: 72, h: 40, parts: [{ n: 2, c: 'y' }] },
+    L('lj', 154, 150, '康乃馨', { align: 'end', color: PINKT, size: 18 }),
+    L('lw', 154, 240, '百合', { align: 'end', color: GOLDT, size: 18 }),
+    L('nj', 546, 150, '5 朵', { align: 'start', color: PINKT }),
+    L('nw', 330, 240, '2 朵', { align: 'start', color: GOLDT }),
+    { id: 'cp', type: 'tape', x: 170, y: 220, uw: 72, h: 40, parts: [{ n: 2, c: 'y' }], alpha: 0.85 },
+    { id: 'cq', type: 'tape', x: 170, y: 220, uw: 72, h: 40, parts: [{ n: 2, c: 'y' }], alpha: 0.85 },
+    TAG('m1', 242, 106, '量 1 次', GOLDT, '#fffbeb'),
+    TAG('m2', 386, 106, '量 2 次', GOLDT, '#fffbeb'),
+    { id: 'rf', type: 'frame', x: 458, y: 130, w: 72, h: 40, color: '#7c3aed', rx: 4, sw: 3.5 },
+    { id: 'br', type: 'brace', x1: 458, x2: 530, y: 122, dir: 'up', text: '百合的 1/2', color: '#7c3aed' },
+    { id: 'br2', type: 'brace', x1: 170, x2: 242, y: 268, dir: 'down', text: '1 格是百合的一半', color: '#7c3aed' },
+    TAG('vt', 500, 300, '前項 ÷ 後項 = 比值', GRT, '#ecfdf5'),
+    L('eq', 320, 352, '5 ÷ 2 = 5/2', { size: 30, bg: '#ffffff' })
+  ],
+  steps: [
+    { title: '畫成線段圖', duration: 6.5, formula: '康乃馨 5 格、百合 2 格',
+      narration: '康乃馨 5 朵、百合 2 朵，畫成線段圖。',
+      actions: [ap('lw', 0.1), drw('tw', 0.2, 1.0), ap('nw', 1.2), ap('lj', 1.6), drw('tj', 1.7, 1.8), ap('nj', 3.5)] },
+    { title: '拿百合去量', duration: 7.5, formula: '量 2 次，還多 1 格',
+      narration: '拿百合的長度去量康乃馨，量 2 次還多 1 格。',
+      actions: [ap('cp', 0.2, 0.4), mv('cp', 0.4, 1.4, 0, -90), pop('m1', 1.9),
+        ap('cq', 2.6, 0.4), mv('cq', 2.8, 1.6, 144, -90), pop('m2', 4.5), drw('rf', 5.4, 1.0)] },
+    { title: '多出的 1 格', duration: 7, formula: '多 1 格 = 百合的 1/2',
+      narration: '多出的 1 格是百合的一半，所以是 2 又 1/2 倍。',
+      actions: [hl('rf', 0.2, 1.6), drw('br', 0.6, 1.0), drw('br2', 2.2, 1.0)] },
+    { title: '算出比值', duration: 8, formula: '5 ÷ 2 = 5/2 = 2.5',
+      narration: '前項除以後項，5 比 2 的比值是 5/2，也可以寫成 2.5。',
+      actions: [pop('vt', 0.2), pop('eq', 0.9), tx('eq', 3.6, '5 ÷ 2 = 5/2（或 2.5）'), hl('eq', 4.0)] }
+  ]
+});
+
+/* 4 相等的比（南一 5-3：竹籤長度和影長） */
+{
+  const GY = 330, SC = 10, XS = [90, 220, 350, 480];
+  EPS.push({
+    title: '相等的比：竹籤和影子', short: '相等的比', kind: 'main', badge: '比值相同',
+    stmt: '多柏在操場量竹籤長度和影子長度：5、10、15、20 公分的竹籤，影子是 3、6、9、12 公分。竹籤長度對影長的比，有什麼關係？',
+    tip: '比值相同的比叫相等的比，用等號連起來。',
+    answer: '5 : 3 = 10 : 6 = 15 : 9 = 20 : 12', ansShort: '比值都是 5/3',
+    formulas: [
+      { label: '5 : 3', expr: '5 ÷ 3', res: '5/3' },
+      { label: '10 : 6', expr: '10 ÷ 6 = 10/6', res: '5/3' },
+      { label: '15 : 9', expr: '15 ÷ 9 = 15/9', res: '5/3' },
+      { label: '20 : 12', expr: '20 ÷ 12 = 20/12', res: '5/3' }
+    ],
+    elements: [
+      { id: 'gd', type: 'line', x1: 40, y1: GY, x2: 610, y2: GY, color: '#a8a29e', w: 3 },
+      ...range(4).map(i => ({ id: 's' + i, type: 'line', x1: XS[i], y1: GY, x2: XS[i], y2: GY - 5 * (i + 1) * SC, color: '#b45309', w: 8 })),
+      ...range(4).map(i => ({ id: 'h' + i, type: 'line', x1: XS[i], y1: GY, x2: XS[i] + 3 * (i + 1) * SC, y2: GY, color: '#475569', w: 9 })),
+      ...range(4).map(i => L('ls' + i, XS[i] - 8, GY - 5 * (i + 1) * SC + 8, `${5 * (i + 1)}`, { align: 'end', color: GOLDT, size: 16 })),
+      ...range(4).map(i => L('lh' + i, XS[i] + 1.5 * (i + 1) * SC, GY + 20, `${3 * (i + 1)}`, { color: MUTED, size: 15 })),
+      L('k1', 40, 214, '竹籤', { align: 'start', color: GOLDT, size: 14 }),
+      L('k2', 40, 350, '影子', { align: 'start', color: MUTED, size: 14 }),
+      ...range(4).map(i => L('r' + i, XS[i] + 25, 374, `${5 * (i + 1)} : ${3 * (i + 1)}`, { size: 20, bg: '#ffffff' })),
+      ...range(4).map(i => L('v' + i, XS[i] + 25, 408, i ? `${5 * (i + 1)}/${3 * (i + 1)} = 5/3` : '5/3', { size: 15, color: GRT, bg: '#ecfdf5' })),
+      L('eq', 320, 68, '5 : 3 = 10 : 6 = 15 : 9 = 20 : 12', { size: 22, bg: '#ffffff' })
+    ],
+    steps: [
+      { title: '竹籤和影子', duration: 6, formula: '竹籤 5 公分、影子 3 公分',
+        narration: '多柏量竹籤和影子：5 公分的竹籤，影子是 3 公分。',
+        actions: [drw('gd', 0, 0.8), ap('k1', 0.6), ap('k2', 0.6), drw('s0', 0.8, 0.8), ap('ls0', 1.5), drw('h0', 2.2, 0.8), ap('lh0', 2.9)] },
+      { title: '再量 3 根', duration: 7.5, formula: '10 : 6、15 : 9、20 : 12',
+        narration: '10、15、20 公分的竹籤，影子是 6、9、12 公分。',
+        actions: range(3).flatMap(k => { const i = k + 1, d = 0.2 + 1.8 * k; return [drw('s' + i, d, 0.7), ap('ls' + i, d + 0.6), drw('h' + i, d + 0.8, 0.7), ap('lh' + i, d + 1.4)]; }) },
+      { title: '算比值', duration: 8, formula: '5÷3、10÷6、15÷9、20÷12',
+        narration: '竹籤長度對影長的比值，約分後都是 5/3。',
+        actions: [...range(4).map(i => pop('r' + i, 0.2 + 0.4 * i)), ...range(4).map(i => pop('v' + i, 2.4 + 0.8 * i))] },
+      { title: '相等的比', duration: 7.5, formula: '5 : 3 = 10 : 6 = 15 : 9 = 20 : 12',
+        narration: '比值相等的比叫相等的比，記作 5:3 = 10:6 = 15:9 = 20:12。',
+        actions: [pop('eq', 0.3), ...range(4).map(i => hl('r' + i, 1.4, 1.6)), ...range(4).map(i => hl('v' + i, 1.4, 1.6)), hl('eq', 3.2)] }
+    ],
+    explore: {
+      title: '自己玩玩看：竹籤多長？', sub: '拖拉桿改竹籤的長度，看看影子多長，比值會不會變。',
+      label: '竹籤', min: 5, max: 30, step: 5, init: 15, fmt: v => `${v} 公分`, vh: 220,
+      draw(v, VW, VH, drawn) {
+        const narrow = VW < 500, sc = narrow ? 4.4 : 5.4, pitch = narrow ? 52 : 96, gy = VH - 34, n = v / 5;
+        const span = (n - 1) * pitch + 3 * 6 * sc, x0 = Math.round(Math.max(28, VW / 2 - span / 2));
+        let s = `<line x1="${x0 - 16}" y1="${gy}" x2="${VW - 10}" y2="${gy}" stroke="#a8a29e" stroke-width="3"/>`;
+        for (let i = 0; i < n; i++) {
+          const L5 = 5 * (i + 1), x = x0 + i * pitch, hh = L5 * sc, sh = L5 * 0.6 * sc;
+          s += `<g class="${L5 > drawn ? 'pop' : ''}"><line x1="${x}" y1="${gy}" x2="${x + sh}" y2="${gy}" stroke="#475569" stroke-width="7" stroke-linecap="round" opacity=".75"/>`;
+          s += `<line x1="${x}" y1="${gy}" x2="${x}" y2="${gy - hh}" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>`;
+          s += svgText(x, gy - hh - 8, L5, { size: 13, fill: GOLDT }) + svgText(x + sh / 2, gy + 20, fmtNum(L5 * 0.6), { size: 12 }) + '</g>';
+        }
+        return s;
+      },
+      reads: v => [
+        ['竹籤長度 : 影長', `<b style="color:#b45309">${v}</b> : <b>${fmtNum(v * 0.6)}</b>`],
+        ['比值（前項 ÷ 後項）', `<span class="g">${v} ÷ ${fmtNum(v * 0.6)} = 5/3</span>`],
+        ['怎麼來的', `<span style="font-size:1.05rem">(5×${v / 5}) : (3×${v / 5})</span>`]
+      ],
+      change(a, b) {
+        if (a === b) return '';
+        const fa = `${a} : ${fmtNum(a * 0.6)}`, fb = `${b} : ${fmtNum(b * 0.6)}`;
+        return `${fa} → ${fb}：竹籤變長，影子也照比例變長，比值還是 5/3。`;
+      },
+      chips: [1, 2, 3, 4, 5, 6], chipFmt: k => `${5 * k} : ${3 * k}`
+    }
+  });
+}
+
+/* 5 同乘、同除（南一 5-3：楊桃汁） */
+EPS.push({
+  title: '相等的比：同乘、同除都可以', short: '同乘・同除', kind: 'main', badge: '約分・擴分',
+  stmt: '善信調楊桃汁，楊桃原汁對水的用量比是 18 : 42。用量比是多少時，能調出一樣味道的楊桃汁？',
+  tip: '一個比的前項和後項同乘或同除以一個不等於 0 的數，所得的比和原來的比相等。',
+  answer: '18 : 42 = 9 : 21 = 3 : 7 = 36 : 84 = 54 : 126', ansShort: '3 : 7、36 : 84……',
+  formulas: [
+    { label: '同除（約分）', expr: '18 : 42 → 同除以 2 → 9 : 21 → 同除以 3', res: '3 : 7' },
+    { label: '同乘（擴分）', expr: '18 : 42 → 同乘 2 → 36 : 84；同乘 3', res: '54 : 126' },
+    { label: '比值', expr: '18 ÷ 42 = 18/42', res: '3/7' }
+  ],
+  elements: [
+    L('t0', 320, 92, '楊桃原汁 : 水', { color: MUTED, size: 16 }),
+    L('r0', 320, 140, '18 : 42', { size: 30, bg: '#ffffff' }),
+    L('l1', 150, 244, '9 : 21', { size: 26, bg: '#ffffff' }),
+    L('l2', 150, 340, '3 : 7', { size: 26, bg: '#ffffff' }),
+    L('q1', 480, 244, '36 : 84', { size: 26, bg: '#ffffff' }),
+    L('q2', 480, 340, '54 : 126', { size: 26, bg: '#ffffff' }),
+    { id: 'a1', type: 'arc', x1: 262, y1: 158, x2: 168, y2: 220, cx: 190, cy: 160, color: '#2563eb' },
+    L('a1x', 198, 182, '÷ 2', { size: 16, color: BLT, bg: '#eff6ff' }),
+    { id: 'a2', type: 'arc', x1: 104, y1: 262, x2: 112, y2: 322, cx: 70, cy: 292, color: '#2563eb' },
+    L('a2x', 62, 292, '÷ 3', { size: 16, color: BLT, bg: '#eff6ff' }),
+    { id: 'a3', type: 'arc', x1: 378, y1: 158, x2: 462, y2: 220, cx: 450, cy: 160, color: '#e11d48' },
+    L('a3x', 442, 182, '× 2', { size: 16, color: ROSE, bg: '#fff1f2' }),
+    { id: 'a4', type: 'arc', x1: 380, y1: 150, x2: 548, y2: 318, cx: 600, cy: 170, color: '#e11d48' },
+    L('a4x', 586, 262, '× 3', { size: 16, color: ROSE, bg: '#fff1f2' }),
+    TAG('tl', 150, 388, '同除：約分', BLT, '#eff6ff'),
+    TAG('tr', 480, 388, '同乘：擴分', ROSE, '#fff1f2'),
+    TAG('vv', 320, 292, '比值都是 3/7', GRT, '#ecfdf5', { size: 17 })
+  ],
+  steps: [
+    { title: '楊桃汁配方', duration: 5.5, formula: '楊桃原汁 : 水 = 18 : 42',
+      narration: '楊桃原汁對水的用量比是 18:42。',
+      actions: [ap('t0', 0.1), pop('r0', 0.5), hl('r0', 1.6)] },
+    { title: '同除：約分', duration: 8.5, formula: '18 : 42 = 9 : 21 = 3 : 7',
+      narration: '前項、後項同除以 2 得 9:21，再同除以 3 得 3:7。',
+      actions: [drw('a1', 0.3, 1.0), pop('a1x', 1.0), pop('l1', 1.4), drw('a2', 3.2, 1.0), pop('a2x', 3.9), pop('l2', 4.3), pop('tl', 6.0)] },
+    { title: '同乘：擴分', duration: 8, formula: '18 : 42 = 36 : 84 = 54 : 126',
+      narration: '前項、後項同乘 2 得 36:84，同乘 3 得 54:126。',
+      actions: [drw('a3', 0.3, 1.0), pop('a3x', 1.0), pop('q1', 1.4), drw('a4', 3.0, 1.4), pop('a4x', 4.0), pop('q2', 4.4), pop('tr', 6.0)] },
+    { title: '比值都一樣', duration: 8, formula: '同乘或同除以不等於 0 的數，比相等',
+      narration: '比值都是 3/7。同乘或同除以一個不等於 0 的數，比都相等！',
+      actions: [pop('vv', 0.2), ...['r0', 'l1', 'l2', 'q1', 'q2'].map(id => hl(id, 1.0, 1.4)),
+        tx('t0', 3.0, '同乘或同除以一個不等於 0 的數，比相等'), sty('t0', 3.0, { bg: '#ffffff', color: INK }), hl('t0', 3.6)] }
+  ]
+});
+
+/* 6 最簡單整數比（南一 5-3：油漆） */
+EPS.push({
+  title: '最簡單整數比', short: '最簡單整數比', kind: 'main', badge: '前後項互質',
+  stmt: '大德用 12 公升的黃色油漆和 16 公升的藍色油漆調成綠色油漆。把黃色油漆對藍色油漆的比化成最簡單整數比。',
+  tip: '前項和後項互質（最大公因數是 1）的比叫最簡單整數比。前後項同除以最大公因數，一次就化到最簡單。',
+  answer: '12 : 16 = 3 : 4', ansShort: '3 : 4',
+  formulas: [
+    { label: '找最大公因數', expr: '12 和 16 的最大公因數', res: '4' },
+    { label: '同除以 4', expr: '(12÷4) : (16÷4)', res: '3 : 4' },
+    { label: '檢查互質', expr: '3 和 4 的最大公因數是 1', res: '互質' },
+    { label: '另一種做法', expr: '先算比值 12 ÷ 16 = 12/16 = 3/4', res: '3 : 4' }
+  ],
+  elements: [
+    BK('bj', 110, 120, 12, 'y', { size: 20, gap: 4 }),
+    BK('bw', 110, 170, 16, 'b', { size: 20, gap: 4 }),
+    L('tj', 98, 130, '黃色', { align: 'end', color: GOLDT }),
+    L('tw', 98, 180, '藍色', { align: 'end', color: BLT }),
+    L('nj', 404, 130, '12 公升', { align: 'start', color: GOLDT }),
+    L('nw', 500, 180, '16 公升', { align: 'start', color: BLT }),
+    TAG('gc', 320, 228, '12 和 16 的最大公因數是 4', PURT, '#f5f3ff', { size: 16 }),
+    ...range(3).map(k => ({ id: 'fo' + k, type: 'frame', x: 110 + 96 * k - 3, y: 116, w: 98, h: 28, color: GOLDT, rx: 6 })),
+    ...range(4).map(k => ({ id: 'fb' + k, type: 'frame', x: 110 + 96 * k - 3, y: 166, w: 98, h: 28, color: BLT, rx: 6 })),
+    ...range(3).map(k => BK('go' + k, 136 + 96 * k, 110, 1, 'y', { size: 40 })),
+    ...range(4).map(k => BK('gb' + k, 136 + 96 * k, 160, 1, 'b', { size: 40 })),
+    L('po', 218, 282, '黃色 3 份', { align: 'end', color: GOLDT, size: 17 }),
+    L('pw', 218, 334, '藍色 4 份', { align: 'end', color: BLT, size: 17 }),
+    L('rs', 530, 306, '3 : 4', { size: 44, bg: '#ffffff' }),
+    TAG('cp', 320, 396, '3 和 4 互質（最大公因數是 1）', GRT, '#ecfdf5', { size: 17 })
+  ],
+  steps: [
+    { title: '12 公升比 16 公升', duration: 6.5, formula: '黃色 : 藍色 = 12 : 16',
+      narration: '黃色油漆 12 公升、藍色油漆 16 公升，比是 12:16。',
+      actions: [ap('tj', 0.1), drw('bj', 0.2, 1.6), ap('nj', 1.8), ap('tw', 2.0), drw('bw', 2.1, 2.0), ap('nw', 4.1)] },
+    { title: '每 4 公升一份', duration: 7.5, formula: '最大公因數 4',
+      narration: '12 和 16 的最大公因數是 4，每 4 公升分成一份。',
+      actions: [pop('gc', 0.2), ...range(3).map(k => drw('fo' + k, 1.4 + 0.4 * k, 0.7)), ...range(4).map(k => drw('fb' + k, 2.8 + 0.4 * k, 0.7))] },
+    { title: '合成大方塊', duration: 6.5, formula: '黃色 3 份、藍色 4 份',
+      narration: '黃色 3 份、藍色 4 份，同除以 4 得 3:4。',
+      actions: [
+        ...range(3).flatMap(k => [pop('go' + k, 0.2 + 0.3 * k), mv('go' + k, 0.9 + 0.3 * k, 1.2, 94 - 46 * k, 152)]),
+        ...range(4).flatMap(k => [pop('gb' + k, 0.5 + 0.3 * k), mv('gb' + k, 1.2 + 0.3 * k, 1.2, 94 - 46 * k, 154)]),
+        ...['bj', 'bw', 'fo0', 'fo1', 'fo2', 'fb0', 'fb1', 'fb2', 'fb3'].map(id => hide(id, 0.6, 0.8, 0.3)),
+        ap('po', 2.6), ap('pw', 3.1)] },
+    { title: '前後項互質', duration: 7.5, formula: '12 : 16 = 3 : 4',
+      narration: '3 和 4 互質，前項和後項互質的比，叫作最簡單整數比。',
+      actions: [pop('rs', 0.3), hl('rs', 1.2), pop('cp', 2.6), hl('cp', 3.4), ...['go0', 'go1', 'go2', 'gb0', 'gb1', 'gb2', 'gb3'].map(id => hl(id, 1.2))] }
+  ]
+});
+
+/* 7 小數和分數的比（南一 5-3） */
+EPS.push({
+  title: '小數和分數的比化成最簡單整數比', short: '小數・分數的比', kind: 'main', badge: '先化成整數比',
+  stmt: '1.6 : 5.6 和 3/4 : 2/3，這種小數和分數的比，要怎麼化成最簡單整數比？',
+  tip: '小數先乘 10 化成整數；分數先通分，再同乘分母化成整數；最後化成最簡單整數比。也可以先算比值再約分。',
+  answer: '1.6 : 5.6 = 2 : 7；3/4 : 2/3 = 9 : 8', ansShort: '2 : 7 和 9 : 8',
+  formulas: [
+    { label: '小數的比', expr: '1.6 : 5.6 → 都乘 10 → 16 : 56 → 同除以 8', res: '2 : 7' },
+    { label: '分數的比', expr: '3/4 : 2/3 = 9/12 : 8/12 → 都乘 12', res: '9 : 8' },
+    { label: '用比值', expr: '3/4 ÷ 2/3 = 9/8', res: '9 : 8' }
+  ],
+  elements: [
+    { id: 'ta', type: 'tape', x: 110, y: 96, uw: 8, h: 28, parts: [{ n: 16, c: 'o' }] },
+    { id: 'tb', type: 'tape', x: 110, y: 136, uw: 8, h: 28, parts: [{ n: 56, c: 'b' }] },
+    L('la', 98, 110, '1.6', { align: 'end', color: ORT, size: 18 }),
+    L('lb', 98, 150, '5.6', { align: 'end', color: BLT, size: 18 }),
+    L('na', 248, 110, '16 格', { align: 'start', color: ORT }),
+    L('nb', 566, 150, '56 格', { align: 'start', color: BLT }),
+    ...range(2).map(k => ({ id: 'fa' + k, type: 'frame', x: 110 + 64 * k - 1, y: 93, w: 66, h: 34, color: PURT, rx: 5 })),
+    ...range(7).map(k => ({ id: 'fb' + k, type: 'frame', x: 110 + 64 * k - 1, y: 133, w: 66, h: 34, color: PURT, rx: 5 })),
+    L('n1', 320, 198, '每格 0.1，都乘 10 → 16 : 56', { size: 16, bg: '#ffffff' }),
+    { id: 'dv', type: 'line', x1: 30, y1: 226, x2: 610, y2: 226, color: '#cbd5e1', w: 1.5, dash: '6 6' },
+    { id: 'w1', type: 'tape', x: 150, y: 250, uw: 360, h: 30, parts: [{ n: 1 }], ghost: true },
+    { id: 'w2', type: 'tape', x: 150, y: 296, uw: 360, h: 30, parts: [{ n: 1 }], ghost: true },
+    { id: 'g1', type: 'tape', x: 150, y: 250, uw: 30, h: 30, parts: [{ n: 12 }], ghost: true },
+    { id: 'g2', type: 'tape', x: 150, y: 296, uw: 30, h: 30, parts: [{ n: 12 }], ghost: true },
+    { id: 'p1', type: 'tape', x: 150, y: 250, uw: 270, h: 30, parts: [{ n: 1, c: 'o' }] },
+    { id: 'p2', type: 'tape', x: 150, y: 296, uw: 240, h: 30, parts: [{ n: 1, c: 'b' }] },
+    { id: 'd1', type: 'tape', x: 150, y: 250, uw: 30, h: 30, parts: [{ n: 9, c: 'o' }] },
+    { id: 'd2', type: 'tape', x: 150, y: 296, uw: 30, h: 30, parts: [{ n: 8, c: 'b' }] },
+    L('l1', 138, 265, '3/4', { align: 'end', color: ORT, size: 18 }),
+    L('l2', 138, 311, '2/3', { align: 'end', color: BLT, size: 18 }),
+    L('c1', 522, 265, '9 格', { align: 'start', color: ORT }),
+    L('c2', 522, 311, '8 格', { align: 'start', color: BLT }),
+    L('r2', 320, 366, '3/4 : 2/3 = 9/12 : 8/12 = 9 : 8', { size: 24, bg: '#ffffff' })
+  ],
+  steps: [
+    { title: '小數的比', duration: 5.5, formula: '1.6 : 5.6',
+      narration: '1.6 比 5.6，每格是 0.1。',
+      actions: [ap('la', 0.1), drw('ta', 0.2, 1.0), ap('lb', 0.9), drw('tb', 1.0, 2.0)] },
+    { title: '乘 10 再化簡', duration: 9, formula: '1.6 : 5.6 = 16 : 56 = 2 : 7',
+      narration: '都乘 10 變 16:56，再同除以 8 得 2:7。',
+      actions: [ap('na', 0.2), ap('nb', 0.5), pop('n1', 0.9),
+        ...range(2).map(k => drw('fa' + k, 2.6 + 0.3 * k, 0.6)), ...range(7).map(k => drw('fb' + k, 3.2 + 0.22 * k, 0.6)),
+        tx('n1', 5.4, '16 : 56 同除以 8 → 2 : 7'), hl('n1', 6.0)] },
+    { title: '分數的比', duration: 7.5, formula: '3/4 : 2/3',
+      narration: '3/4 比 2/3 呢？通分成 12 等分來量。',
+      actions: [drw('dv', 0.1, 0.8), ap('w1', 0.3), ap('w2', 0.3), ap('l1', 0.5), drw('p1', 0.6, 1.0), ap('l2', 1.2), drw('p2', 1.3, 1.2),
+        ap('g1', 3.2, 0.8), ap('g2', 3.2, 0.8), hide('p1', 3.6), hide('p2', 3.6), ap('d1', 3.6, 0.8), ap('d2', 3.6, 0.8)] },
+    { title: '數格子', duration: 7.5, formula: '3/4 : 2/3 = 9 : 8',
+      narration: '3/4 是 9 格、2/3 是 8 格，所以是 9 比 8。',
+      actions: [hl('d1', 0.2, 1.4), ap('c1', 0.4), hl('d2', 1.7, 1.4), ap('c2', 1.9), pop('r2', 3.2), hl('r2', 4.4)] }
+  ]
+});
+
+/* 8 求未知數（南一 5-4：女生和男生） */
+EPS.push({
+  title: '求比中的未知數', short: '求未知數', kind: 'main', badge: '相等的比解題',
+  stmt: '班上女生對男生的人數比是 4 : 5，已知女生有 12 人，男生有幾人？',
+  tip: '先看前項乘了幾倍，後項也乘一樣的倍數。倍數是分數也可以。',
+  answer: '4 : 5 = 12 : 15，男生 15 人', ansShort: '□ = 15 人',
+  formulas: [
+    { label: '找倍數', expr: '12 ÷ 4', res: '3' },
+    { label: '後項也乘 3', expr: '□ = 5 × 3', res: '15 人' },
+    { label: '倍數是分數', expr: '4 : 3 = 2 : □，2 ÷ 4 = 1/2，□ = 3 × 1/2', res: '1.5' }
+  ],
+  elements: [
+    TAG('pb', 40, 66, '女生 : 男生 = 4 : 5', '#4338ca', '#eef2ff', { align: 'start', size: 16 }),
+    ...range(3).map(g => BK('j' + g, 130 + 150 * g, 120, 4, 'p', { size: 24, gap: 4 })),
+    L('lj', 104, 133, '女生', { align: 'end', color: PINKT }),
+    L('lw', 104, 183, '男生', { align: 'end', color: TEALT }),
+    L('nj', 566, 133, '12 人', { align: 'start', color: PINKT }),
+    L('nw', 566, 183, '□ 人', { align: 'start', color: TEALT }),
+    ...range(3).map(g => ({ id: 'f' + g, type: 'frame', x: 125 + 150 * g, y: 114, w: 118, h: 36, color: PURT, rx: 7 })),
+    ...range(3).map(g => L('k' + g, 184 + 150 * g, 100, `第 ${g + 1} 份`, { size: 13, color: PURT })),
+    ...range(3).map(g => BK('w' + g, 116 + 150 * g, 170, 5, 't', { size: 24, gap: 4 })),
+    L('r1', 220, 286, '4 : 5', { size: 30, bg: '#ffffff' }),
+    L('eq', 300, 286, '=', { size: 30 }),
+    L('r2', 372, 286, '12 :', { size: 30 }),
+    L('bx', 430, 286, '□', { size: 30, color: ROSE }),
+    { id: 'af', type: 'arc', x1: 190, y1: 258, x2: 352, y2: 258, dip: -22, color: '#e11d48' },
+    L('afx', 271, 226, '× 3', { size: 17, color: ROSE, bg: '#fff1f2' }),
+    { id: 'ab', type: 'arc', x1: 256, y1: 314, x2: 430, y2: 314, dip: 22, color: '#e11d48' },
+    L('abx', 343, 352, '× 3', { size: 17, color: ROSE, bg: '#fff1f2' }),
+    L('ex', 320, 398, '倍數是分數也一樣：4 : 3 = 2 : □，□ = 3 × 1/2 = 1.5', { size: 15, color: MUTED, bg: '#ffffff' })
+  ],
+  steps: [
+    { title: '女生有 12 人', duration: 6, formula: '女生 : 男生 = 4 : 5',
+      narration: '女生有 12 人，男生有幾人？',
+      actions: [pop('pb', 0.1), ap('lj', 0.3), ...range(3).map(g => drw('j' + g, 0.4 + 0.5 * g, 0.6)), ap('nj', 2.0), ap('lw', 2.4), ap('nw', 2.6)] },
+    { title: '每 4 人是一份', duration: 6, formula: '12 ÷ 4 = 3 份',
+      narration: '每 4 個女生是一份，12 人就是 3 份。',
+      actions: range(3).flatMap(g => [drw('f' + g, 0.3 + 0.8 * g, 0.6), ap('k' + g, 0.5 + 0.8 * g)]) },
+    { title: '一份配 5 個男生', duration: 6.5, formula: '5 × 3 = 15 人',
+      narration: '一份配 5 個男生，3 份就是 15 人。',
+      actions: [...range(3).map(g => pop('w' + g, 0.3 + 0.7 * g)), tx('nw', 3.0, '15 人'), hl('nw', 3.4)] },
+    { title: '用相等的比求 □', duration: 10, formula: '4 : 5 = 12 : □',
+      narration: '前項乘 3，後項也乘 3，□ 是 15！倍數是分數也一樣算。',
+      actions: [pop('r1', 0.2), ap('eq', 0.5), pop('r2', 0.7), pop('bx', 0.9), drw('af', 1.6, 1.0), pop('afx', 2.4), drw('ab', 3.0, 1.0), pop('abx', 3.8),
+        tx('bx', 4.4, '15'), sty('bx', 4.4, { color: GRT }), hl('bx', 5.0), pop('ex', 6.8)] }
+  ],
+  explore: {
+    title: '自己玩玩看：女生有幾人？', sub: '拖拉桿改女生人數（每次 4 人），看看男生有幾人、乘了幾倍。',
+    label: '女生', min: 4, max: 20, step: 4, init: 12, fmt: v => `${v} 人`, vh: 170,
+    draw(v, VW, VH, drawn) {
+      const g = v / 4, narrow = VW < 500, bs = narrow ? 9 : 16, bg = narrow ? 2 : 3, gw = 5 * bs + 4 * bg, pitch = gw + (narrow ? 13 : 20);
+      const gw4 = 4 * bs + 3 * bg, span = (g - 1) * pitch + gw, sx = Math.round(Math.max(narrow ? 42 : 60, VW / 2 - span / 2 + 16));
+      let s = svgText(sx - 10, 44 + bs * 0.3, '女生', { anchor: 'end', size: 14, fill: PINKT }) + svgText(sx - 10, 44 + bs + 18 + bs * 0.3, '男生', { anchor: 'end', size: 14, fill: TEALT });
+      for (let i = 0; i < g; i++) {
+        const x = sx + i * pitch;
+        s += `<g class="${i >= drawn / 4 ? 'pop' : ''}">`;
+        s += `<rect x="${x - 5}" y="${30 - 5}" width="${gw + 10}" height="${2 * bs + 18 + 10}" rx="7" fill="#fff" fill-opacity=".85" stroke="#7c3aed" stroke-width="1.6"/>`;
+        s += blocksSVG({ x: x + (gw - gw4) / 2, y: 30, n: 4, size: bs, gap: bg, c: 'p' }, 1);
+        s += blocksSVG({ x, y: 30 + bs + 18, n: 5, size: bs, gap: bg, c: 't' }, 1);
+        s += svgText(x + gw / 2, 30 + 2 * bs + 18 + 26, `第 ${i + 1} 份`, { size: 12, fill: PURT }) + '</g>';
+      }
+      s += svgText(VW / 2, VH - 16, `4 : 5 = ${v} : ${5 * g}`, { size: narrow ? 18 : 20, weight: 800, fill: INK });
+      return s;
+    },
+    reads: v => [
+      ['女生：男生', `<b style="color:#be185d">${v}</b> : <b style="color:#0f766e">${5 * v / 4}</b>`],
+      ['兩個比之間的倍數', `<span>${v} ÷ 4 = ${v / 4}，都 × ${v / 4}</span>`],
+      ['男生人數', `<span style="color:#0f766e">5 × ${v / 4} = ${5 * v / 4} 人</span>`]
+    ],
+    change: (a, b) => a === b ? '' : `女生 ${a} → ${b} 人：份數 ${a / 4} → ${b / 4}，男生 ${5 * a / 4} → ${5 * b / 4} 人，比還是 4 : 5。`
+  }
+});
+
+/* 9 按比例分配（南一 5-4：緞帶，部分對全體） */
+EPS.push({
+  title: '按比例分配：剪緞帶', short: '按比例分配', kind: 'main', badge: '部分對全體',
+  stmt: '把一條長 35 公分的緞帶剪成兩條，長度的比是 3 : 4。這兩條緞帶各長幾公分？',
+  tip: '先算總份數，寫出部分對全體的比；用全長乘部分占全體的幾分之幾，就是部分的長度。',
+  answer: '15 公分和 20 公分', ansShort: '15 和 20 公分',
+  formulas: [
+    { label: '總份數', expr: '3 + 4', res: '7 份' },
+    { label: '部分對全體', expr: '第一條 : 全部 = 3 : 7，占全部的', res: '3/7' },
+    { label: '第一條', expr: '35 × 3/7', res: '15 公分' },
+    { label: '第二條', expr: '35 − 15', res: '20 公分' }
+  ],
+  elements: [
+    L('rt', 320, 120, '兩條緞帶的長度比 = 3 : 4', { size: 20, bg: '#ffffff' }),
+    { id: 'rb', type: 'tape', x: 124, y: 230, uw: 392, h: 40, parts: [{ n: 1, c: 'p' }] },
+    { id: 'tp', type: 'tape', x: 124, y: 230, uw: 56, h: 40, parts: [{ n: 3, c: 'o' }, { n: 4, c: 'b' }] },
+    { id: 'bt', type: 'brace', x1: 124, x2: 516, y: 222, dir: 'up', text: '35 公分', color: INK },
+    ...range(7).map(i => L('n' + i, 152 + 56 * i, 251, '5', { size: 17 })),
+    { id: 'bg', type: 'brace', x1: 124, x2: 292, y: 278, dir: 'down', text: '第一條 ?', color: ORT },
+    { id: 'bd', type: 'brace', x1: 292, x2: 516, y: 278, dir: 'down', text: '第二條 ?', color: BLT },
+    L('cl', 320, 352, '3 + 4 = 7 份', { size: 22, bg: '#ffffff' }),
+    L('c2', 320, 400, '35 × 3/7 = 15', { size: 20, bg: '#ffffff' })
+  ],
+  steps: [
+    { title: '35 公分的緞帶', duration: 5.5, formula: '長度比 3 : 4',
+      narration: '35 公分的緞帶，照 3 比 4 剪成兩條。',
+      actions: [drw('rb', 0.2, 1.2), drw('bt', 1.0, 0.8), pop('rt', 2.0)] },
+    { title: '全部是 7 份', duration: 7, formula: '3 + 4 = 7 份',
+      narration: '3 加 4 是 7，全部是 7 份。',
+      actions: [hide('rb', 0.2, 0.6), drw('tp', 0.3, 1.8), drw('bg', 2.2, 0.8), drw('bd', 2.7, 0.8), pop('cl', 3.6)] },
+    { title: '部分對全體', duration: 8, formula: '第一條 : 全部 = 3 : 7',
+      narration: '第一條對全部是 3:7，占全部的 3/7，35 × 3/7 = 15 公分。',
+      actions: [tx('cl', 0.3, '第一條 : 全部 = 3 : 7'), hl('cl', 0.6), ...range(7).map(i => pop('n' + i, 2.0 + 0.2 * i)), pop('c2', 4.0), hl('c2', 4.8)] },
+    { title: '兩條各多長', duration: 7.5, formula: '15 公分、20 公分',
+      narration: '第二條是 35 − 15 = 20 公分，合起來剛好 35！',
+      actions: [tx('bg', 0.3, '第一條 15 公分'), hl('bg', 0.5), tx('bd', 1.9, '第二條 35 − 15 = 20 公分'), hl('bd', 2.1), tx('c2', 3.6, '15 + 20 = 35'), hl('c2', 3.8)] }
+  ],
+  explore: {
+    title: '自己玩玩看：緞帶多長？', sub: '拖拉桿改緞帶全長，看看兩條各多長，比還是 3 : 4。',
+    label: '全長', min: 7, max: 70, step: 7, init: 35, fmt: v => `${v} 公分`, vh: 160,
+    draw(v, VW) {
+      const narrow = VW < 500, uw = narrow ? 46 : 70, x0 = Math.round(VW / 2 - 3.5 * uw), y = 44, h = 38, s1 = v / 7;
+      let s = braceSVG({ x1: x0, x2: x0 + 7 * uw, y: y - 8, dir: 'up', text: `${v} 公分`, color: INK }, 1);
+      s += tapeSVG({ x: x0, y, uw, h, parts: [{ n: 3, c: 'o' }, { n: 4, c: 'b' }] }, 1);
+      for (let i = 0; i < 7; i++) s += svgText(x0 + uw * i + uw / 2, y + h / 2 + 6, fmtNum(s1), { size: narrow ? 13 : 16, fill: INK });
+      s += braceSVG({ x1: x0, x2: x0 + 3 * uw, y: y + h + 8, dir: 'down', text: `第一條 ${fmtNum(3 * s1)}`, color: ORT }, 1);
+      s += braceSVG({ x1: x0 + 3 * uw, x2: x0 + 7 * uw, y: y + h + 8, dir: 'down', text: `第二條 ${fmtNum(4 * s1)}`, color: BLT }, 1);
+      return s;
+    },
+    reads: v => [
+      ['第一條（占 3/7）', `<span class="o">${v} × 3/7 = ${fmtNum(3 * v / 7)} 公分</span>`],
+      ['第二條', `<span class="b">${v} − ${fmtNum(3 * v / 7)} = ${fmtNum(4 * v / 7)} 公分</span>`],
+      ['一份', `<span>${v} ÷ 7 = ${fmtNum(v / 7)} 公分</span>`]
+    ],
+    change: (a, b) => a === b ? '' : `全長 ${a} → ${b} 公分：第一條 ${fmtNum(3 * a / 7)} → ${fmtNum(3 * b / 7)} 公分，兩條還是 3 : 4。`
+  }
+});
+
+/* 10 速率 */
+EPS.push({
+  title: '延伸：速率也是比', short: '速率', kind: 'ext', badge: '單位不同的比值',
+  stmt: '汽車 2 小時開了 120 公里。距離和時間的比值是多少？開 3 小時會走多遠？',
+  tip: '速率就是距離和時間的比值。',
+  answer: '每小時 60 公里；3 小時 180 公里', ansShort: '每小時 60 公里',
+  formulas: [
+    { label: '距離 : 時間', expr: '120 公里 : 2 小時', res: '120 : 2' },
+    { label: '比值（速率）', expr: '120 ÷ 2', res: '60 公里／時' },
+    { label: '開 3 小時', expr: '120 : 2 = 180 : 3', res: '180 公里' }
+  ],
+  elements: [
+    { id: 'rd1', type: 'line', x1: 100, y1: 232, x2: 340, y2: 232, color: '#64748b', w: 10 },
+    { id: 'rd2', type: 'line', x1: 340, y1: 232, x2: 460, y2: 232, color: '#64748b', w: 10 },
+    L('t0', 100, 262, '0', { size: 14, color: MUTED }),
+    L('t1', 220, 262, '1 小時', { size: 14, color: MUTED }),
+    L('t2', 340, 262, '2 小時', { size: 14, color: MUTED }),
+    L('t3', 460, 262, '3 小時', { size: 14, color: MUTED }),
+    { id: 'car', type: 'icon', name: 'car', x: 100, y: 214, s: 1 },
+    { id: 'b1', type: 'brace', x1: 100, x2: 340, y: 192, dir: 'up', text: '120 公里', color: TEALT },
+    { id: 'b2', type: 'brace', x1: 100, x2: 460, y: 140, dir: 'up', text: '180 公里', color: '#7c3aed' },
+    L('r1', 320, 318, '120 公里 : 2 小時', { size: 24, bg: '#ffffff' }),
+    L('r2', 300, 366, '120 ÷ 2 = 60', { size: 24, bg: '#ffffff' }),
+    TAG('sp', 500, 366, '每小時 60 公里', GRT, '#ecfdf5', { size: 17 })
+  ],
+  steps: [
+    { title: '開了 2 小時', duration: 6.5, formula: '2 小時 → 120 公里',
+      narration: '汽車 2 小時開了 120 公里。',
+      actions: [ap('t0', 0.1), drw('rd1', 0.2, 0.8), ap('car', 0.3, 0.4), { ...mv('car', 0.8, 2.6, 240, 0), ease: 'linear' }, ap('t1', 2.0), ap('t2', 3.3), drw('b1', 3.7, 0.8)] },
+    { title: '距離比時間', duration: 5.5, formula: '120 公里 : 2 小時',
+      narration: '距離比時間，單位不同也能寫成比。',
+      actions: [pop('r1', 0.3), hl('r1', 1.4)] },
+    { title: '比值就是速率', duration: 6.5, formula: '120 ÷ 2 = 60',
+      narration: '比值 60，就是每小時 60 公里。',
+      actions: [pop('r2', 0.3), pop('sp', 1.8), hl('sp', 2.5)] },
+    { title: '多開 1 小時', duration: 7, formula: '120 : 2 = 180 : 3',
+      narration: '速率不變，開 3 小時就是 180 公里。',
+      actions: [drw('rd2', 0.2, 0.8), { ...mv('car', 0.3, 1.3, 120, 0), ease: 'linear' }, ap('t3', 1.4), drw('b2', 1.9, 0.9), tx('r1', 3.1, '120 : 2 = 180 : 3'), hl('r1', 3.5), hl('sp', 3.5)] }
+  ],
+  explore: {
+    title: '自己玩玩看：開幾小時？', sub: '拖拉桿改時間，速率一直是每小時 60 公里，看看距離怎麼變。',
+    label: '時間', min: 1, max: 5, step: 1, init: 3, fmt: v => `${v} 小時`, vh: 150,
+    draw(h, VW) {
+      const narrow = VW < 500, pitch = narrow ? 62 : 100, x0 = narrow ? 36 : 70, y = 96;
+      let s = `<line x1="${x0}" y1="${y}" x2="${x0 + 5 * pitch}" y2="${y}" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>`;
+      s += `<line x1="${x0}" y1="${y}" x2="${x0 + h * pitch}" y2="${y}" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>`;
+      for (let i = 0; i <= 5; i++) s += svgText(x0 + i * pitch, y + 28, i === 0 ? '0' : `${i}`, { size: 13 });
+      s += svgText(x0 + 5 * pitch + (narrow ? 0 : 30), y + 28, narrow ? '' : '小時', { size: 13, anchor: 'start' });
+      s += braceSVG({ x1: x0, x2: x0 + h * pitch, y: y - 26, dir: 'up', text: `${60 * h} 公里`, color: TEALT }, 1);
+      s += iconSVG({ name: 'car', x: x0 + h * pitch, y: y - 18, s: narrow ? 0.8 : 1 });
+      return s;
+    },
+    reads: h => [
+      ['距離 : 時間', `<span>${60 * h} : ${h}</span>`],
+      ['比值（速率）', `<span class="g">${60 * h} ÷ ${h} = 60</span>`],
+      ['距離', `<span>60 × ${h} = ${60 * h} 公里</span>`]
+    ],
+    change: (a, b) => a === b ? '' : `${a} 小時 → ${b} 小時：距離 ${60 * a} → ${60 * b} 公里，速率一直是每小時 60 公里。`
+  }
+});
+
+/* 11 比例尺 */
+EPS.push({
+  title: '延伸：比例尺', short: '比例尺', kind: 'ext', badge: '地圖距離換實際距離',
+  stmt: '地圖的比例尺是 1 : 50000，家到學校在地圖上是 3 公分。實際上有多遠？',
+  tip: '地圖上兩點距離的比，和實際距離的比相等。',
+  answer: '實際距離 150000 公分 = 1.5 公里', ansShort: '1.5 公里',
+  formulas: [
+    { label: '實際距離', expr: '3 公分 × 50000', res: '150000 公分' },
+    { label: '換成公尺', expr: '150000 ÷ 100', res: '1500 公尺' },
+    { label: '換成公里', expr: '1500 ÷ 1000', res: '1.5 公里' }
+  ],
+  elements: [
+    { id: 'mp', type: 'map', x: 90, y: 60, w: 460, h: 220 },
+    { id: 'hs', type: 'icon', name: 'house', x: 166, y: 230, s: 1 },
+    L('lh', 196, 240, '家', { align: 'start', size: 15, color: GOLDT }),
+    { id: 'sc', type: 'icon', name: 'school', x: 462, y: 94, s: 1 },
+    L('ls', 494, 100, '學校', { align: 'start', size: 15, color: '#4338ca' }),
+    { id: 'sb', type: 'scalebar', x: 330, y: 250, n: 2, sw: 96, labels: ['0', '500', '1000 公尺'] },
+    L('sct', 426, 234, '比例尺 1 : 50000', { size: 13, bg: '#ffffff' }),
+    { id: 'ln', type: 'line', x1: 180, y1: 222, x2: 444, y2: 107, color: ROSE, w: 3.5, dash: '9 6' },
+    TAG('dl', 296, 152, '3 公分', ROSE, '#fff1f2', { size: 16 }),
+    { id: 'pl', type: 'line', x1: 120, y1: 322, x2: 210, y2: 322, color: ROSE, w: 6 },
+    L('pll', 120, 302, '地圖上 3 公分', { align: 'start', size: 14, color: ROSE }),
+    L('rlt', 560, 302, '實際距離放大 50000 倍', { align: 'end', size: 14, color: MUTED }),
+    L('rl', 340, 352, '3 × 50000 = 150000 公分', { size: 20, bg: '#ffffff' }),
+    TAG('km', 340, 394, '= 1500 公尺 = 1.5 公里', GRT, '#ecfdf5', { size: 19 })
+  ],
+  steps: [
+    { title: '地圖和比例尺', duration: 6.5, formula: '比例尺 1 : 50000',
+      narration: '這張地圖的比例尺是 1 比 50000。',
+      actions: [ap('mp', 0.1, 0.8), pop('hs', 0.8), ap('lh', 1.0), pop('sc', 1.1), ap('ls', 1.3), drw('sb', 1.8, 1.0), pop('sct', 2.6), hl('sct', 3.4)] },
+    { title: '量地圖上的距離', duration: 5.5, formula: '地圖距離 3 公分',
+      narration: '地圖上量起來是 3 公分。',
+      actions: [drw('ln', 0.3, 1.6), pop('dl', 1.9)] },
+    { title: '放大成實際距離', duration: 7.5, formula: '3 × 50000 = 150000 公分',
+      narration: '實際距離是 3 乘 50000，等於 150000 公分。',
+      actions: [ap('pll', 0.1), drw('pl', 0.2, 0.6), tw('pl', 1.2, 2.0, 'x2', 560), ap('rlt', 2.8), pop('rl', 3.2)] },
+    { title: '換成公里', duration: 5.5, formula: '150000 公分 = 1.5 公里',
+      narration: '換成公里，就是 1.5 公里。',
+      actions: [pop('km', 0.3), hl('km', 1.2)] }
+  ],
+  explore: {
+    title: '自己玩玩看：地圖上幾公分？', sub: '拖拉桿改地圖上量到的公分數，比例尺一樣是 1 : 50000。',
+    label: '地圖距離', min: 1, max: 10, step: 1, init: 3, fmt: v => `${v} 公分`, vh: 130,
+    draw(cm, VW) {
+      const narrow = VW < 500, u = narrow ? 30 : 52, x0 = narrow ? 40 : 60, y = 56;
+      let s = `<rect x="${x0}" y="${y - 16}" width="${10 * u}" height="32" rx="4" fill="#fefce8" stroke="#ca8a04" stroke-width="1.2"/>`;
+      for (let i = 0; i <= 10; i++) s += `<line x1="${x0 + i * u}" y1="${y - 16}" x2="${x0 + i * u}" y2="${y - 4}" stroke="#a16207" stroke-width="1.2"/>` + svgText(x0 + i * u, y + 10, i, { size: narrow ? 10 : 12, fill: '#a16207' });
+      s += `<line x1="${x0}" y1="${y + 30}" x2="${x0 + cm * u}" y2="${y + 30}" stroke="${ROSE}" stroke-width="6" stroke-linecap="round"/>`;
+      s += svgText(x0 + cm * u / 2, y + 56, `地圖上 ${cm} 公分 → 實際 ${fmtNum(cm * 0.5)} 公里`, { size: narrow ? 13 : 15, fill: ROSE });
+      return s;
+    },
+    reads: cm => [
+      ['實際距離（公分）', `<span>${cm} × 50000 = ${cm * 50000}</span>`],
+      ['換成公尺', `<span>${cm * 500} 公尺</span>`],
+      ['換成公里', `<span class="g">${fmtNum(cm * 0.5)} 公里</span>`]
+    ],
+    change: (a, b) => a === b ? '' : `地圖上 ${a} → ${b} 公分：實際距離 ${fmtNum(a * 0.5)} → ${fmtNum(b * 0.5)} 公里。`
+  }
+});
+
+/* 12 基準量與比較量 */
+EPS.push({
+  title: '延伸：基準量與比較量', short: '基準量', kind: 'ext', badge: '比值 = 比較量 ÷ 基準量',
+  stmt: '班上男生 12 人、女生 15 人。男生是女生的幾倍？女生又是男生的幾倍？',
+  tip: '先找誰是基準量，基準量放在除號後面。',
+  answer: '男生是女生的 0.8 倍；女生是男生的 1.25 倍', ansShort: '0.8 倍和 1.25 倍',
+  formulas: [
+    { label: '女生當基準量', expr: '男生 ÷ 女生 = 12 ÷ 15', res: '4/5 = 0.8' },
+    { label: '男生當基準量', expr: '女生 ÷ 男生 = 15 ÷ 12', res: '5/4 = 1.25' }
+  ],
+  elements: [
+    BK('bm', 130, 112, 12, 't'),
+    BK('bf', 130, 162, 15, 'p'),
+    L('lm', 118, 123, '男生', { align: 'end', color: TEALT }),
+    L('lf', 118, 173, '女生', { align: 'end', color: PINKT }),
+    L('nm', 458, 123, '12 人', { align: 'start', color: TEALT }),
+    L('nf', 536, 173, '15 人', { align: 'start', color: PINKT }),
+    { id: 'fr', type: 'frame', x: 122, y: 156, w: 402, h: 34, color: GOLDT, rx: 8, sw: 2.6, text: '基準量' },
+    TAG('ct', 126, 100, '比較量', TEALT, '#f0fdfa', { align: 'start', size: 13 }),
+    L('q1', 320, 252, '12 ÷ 15 = 4/5 = 0.8', { size: 26, bg: '#ffffff' }),
+    L('s1', 320, 290, '男生是女生的 0.8 倍', { size: 15, color: MUTED }),
+    L('q2', 320, 338, '15 ÷ 12 = 5/4 = 1.25', { size: 26, bg: '#ffffff' }),
+    L('s2', 320, 376, '女生是男生的 1.25 倍', { size: 15, color: MUTED })
+  ],
+  steps: [
+    { title: '男生和女生', duration: 5.5, formula: '男生 12 人、女生 15 人',
+      narration: '班上男生 12 人、女生 15 人。',
+      actions: [ap('lm', 0.1), drw('bm', 0.2, 1.4), ap('nm', 1.6), ap('lf', 1.8), drw('bf', 1.9, 1.6), ap('nf', 3.5)] },
+    { title: '女生當基準量', duration: 6, formula: '基準量：女生 15 人',
+      narration: '拿女生來比，女生就是基準量。',
+      actions: [sty('bf', 0.4, { c: 'y' }), hl('bf', 0.4), drw('fr', 1.0, 1.0), pop('ct', 2.4)] },
+    { title: '男生是女生的幾倍', duration: 6.5, formula: '比較量 ÷ 基準量 = 12 ÷ 15',
+      narration: '男生是女生的 4/5，也就是 0.8 倍。',
+      actions: [pop('q1', 0.3), ap('s1', 1.5), hl('q1', 2.3)] },
+    { title: '換男生當基準', duration: 7.5, formula: '15 ÷ 12 = 5/4 = 1.25',
+      narration: '換男生當基準，女生是男生的 5/4 倍。',
+      actions: [mv('fr', 0.3, 1.2, 0, -50), tw('fr', 0.3, 1.2, 'w', 324), mv('ct', 0.3, 1.2, 0, 50), sty('bf', 1.0, { c: 'p' }), sty('bm', 1.0, { c: 'y' }),
+        pop('q2', 2.0), ap('s2', 3.0), hl('q2', 3.7)] }
+  ]
+});
+
+/* 13 連比 */
+EPS.push({
+  title: '國中預告：連比分配', short: '連比分配', kind: 'jr', badge: '國中預告',
+  stmt: '三個人照 2 : 3 : 5 分 100 元，各分到多少？（這是國中才學的連比，國小可以先看看）',
+  tip: '總份數是三項加起來，先算一份是多少。',
+  answer: '甲 20 元、乙 30 元、丙 50 元', ansShort: '20、30、50 元',
+  formulas: [
+    { label: '總份數', expr: '2 + 3 + 5', res: '10 份' },
+    { label: '一份', expr: '100 ÷ 10', res: '10 元' },
+    { label: '各分到', expr: '10×2、10×3、10×5', res: '20、30、50 元' }
+  ],
+  elements: [
+    { id: 'bl', type: 'icon', name: 'bill', x: 320, y: 90, s: 1.2, text: '100' },
+    L('rt', 320, 150, '甲 : 乙 : 丙 = 2 : 3 : 5', { size: 20, bg: '#ffffff' }),
+    { id: 'tp', type: 'tape', x: 100, y: 230, uw: 44, h: 44, parts: [{ n: 2, c: 'o' }, { n: 3, c: 'b' }, { n: 5, c: 'g' }] },
+    { id: 'bt', type: 'brace', x1: 100, x2: 540, y: 222, dir: 'up', text: '100 元', color: INK },
+    ...range(10).map(i => L('n' + i, 122 + 44 * i, 252, '10', { size: 16 })),
+    { id: 'ba', type: 'brace', x1: 100, x2: 188, y: 282, dir: 'down', text: '甲 ?', color: ORT },
+    { id: 'bb', type: 'brace', x1: 188, x2: 320, y: 282, dir: 'down', text: '乙 ?', color: BLT },
+    { id: 'bc', type: 'brace', x1: 320, x2: 540, y: 282, dir: 'down', text: '丙 ?', color: GRT },
+    L('cl', 320, 364, '100 ÷ 10 = 10', { size: 22, bg: '#ffffff' })
+  ],
+  steps: [
+    { title: '三個人分錢', duration: 5.5, formula: '2 : 3 : 5',
+      narration: '三個人照 2 比 3 比 5 分 100 元。',
+      actions: [pop('bl', 0.2, 0.7), pop('rt', 1.1)] },
+    { title: '切成 10 份', duration: 6.5, formula: '2 + 3 + 5 = 10',
+      narration: '2+3+5 = 10，切成 10 份。',
+      actions: [drw('tp', 0.3, 2.0), drw('bt', 2.2, 0.8), drw('ba', 3.0, 0.6), drw('bb', 3.3, 0.6), drw('bc', 3.6, 0.6)] },
+    { title: '每份 10 元', duration: 6, formula: '100 ÷ 10 = 10',
+      narration: '100 ÷ 10 = 10，每份 10 元。',
+      actions: [pop('cl', 0.2), ...range(10).map(i => pop('n' + i, 0.9 + 0.25 * i, 0.5))] },
+    { title: '各分多少', duration: 7, formula: '20 元、30 元、50 元',
+      narration: '分到 20 元、30 元、50 元。',
+      actions: [tx('ba', 0.3, '甲 20 元'), hl('ba', 0.5), tx('bb', 1.5, '乙 30 元'), hl('bb', 1.7), tx('bc', 2.7, '丙 50 元'), hl('bc', 2.9), tx('cl', 4.0, '20 + 30 + 50 = 100'), hl('cl', 4.2)] }
+  ]
+});
+
+/* ---------- drawing primitives ---------- */
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const f1 = v => (Math.round(v * 10) / 10).toString();
+function unitSVG(x, y, draw, hl) {
+  const pad = 6, fw = UW + pad * 2, fh = UH + pad * 2, per = 2 * (fw + fh);
+  const bo = clamp01((draw - 0.2) / 0.6);
+  const dash = draw < 0.99 ? ` stroke-dasharray="${per}" stroke-dashoffset="${(per * (1 - draw)).toFixed(1)}"` : '';
+  let s = `<rect x="${x - pad}" y="${y - pad}" width="${fw}" height="${fh}" rx="8" fill="#ffffff" fill-opacity="${(0.9 * bo).toFixed(2)}" stroke="${hl > 0.15 ? '#f59e0b' : '#94a3b8'}" stroke-width="${(1.6 + hl * 2.2).toFixed(2)}"${dash}/>`;
+  s += `<g opacity="${bo.toFixed(2)}">`;
+  for (let i = 0; i < 3; i++) s += `<rect x="${x + i * (UB + UG)}" y="${y}" width="${UB}" height="${UB}" rx="4" fill="${COL.o[0]}" stroke="${COL.o[1]}" stroke-width="1.5"/>`;
+  for (let i = 0; i < 2; i++) s += `<rect x="${x + i * (UB + UG)}" y="${y + UB + UG}" width="${UB}" height="${UB}" rx="4" fill="${COL.b[0]}" stroke="${COL.b[1]}" stroke-width="1.5"/>`;
+  return s + '</g>';
+}
+function blocksSVG(p, draw) {
+  const n = p.n, cols = p.cols || n, sz = p.size || 22, gap = p.gap ?? 4, c = COL[p.c] || COL.o;
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const o = draw >= 0.999 ? 1 : clamp01(draw * n - i);
+    if (o <= 0) break;
+    const x = p.x + (i % cols) * (sz + gap), y = p.y + Math.floor(i / cols) * (sz + gap);
+    s += `<rect x="${x}" y="${y}" width="${sz}" height="${sz}" rx="${(sz * 0.2).toFixed(1)}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.5"${o < 1 ? ` opacity="${o.toFixed(2)}"` : ''}/>`;
+  }
+  return s;
+}
+function frameSVG(p, draw, hl) {
+  const per = 2 * (p.w + p.h);
+  const dash = draw < 0.99 ? ` stroke-dasharray="${per.toFixed(1)}" stroke-dashoffset="${(per * (1 - draw)).toFixed(1)}"` : '';
+  const col = hl > 0.15 ? '#f59e0b' : p.color || '#7c3aed';
+  let s = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.rx ?? 6}" fill="none" stroke="${col}" stroke-width="${((p.sw || 2) + hl * 2).toFixed(2)}"${dash}/>`;
+  if (p.text && draw > 0.6) {
+    const lab = { x: p.x + 4, y: p.y - 10, text: p.text, size: 13, color: p.color, bg: '#ffffff', align: 'start' };
+    s += `<g opacity="${clamp01((draw - 0.6) / 0.4).toFixed(2)}">${labelSVG(lab, 0)}</g>`;
+  }
+  return s;
+}
+function tapeSVG(p, draw) {
+  const cells = [];
+  for (const part of p.parts) for (let i = 0; i < part.n; i++) cells.push(part.c);
+  const W = cells.length * p.uw, vis = W * (draw >= 0.999 ? 1 : draw);
+  let s = '';
+  cells.forEach((c, i) => {
+    const x0 = p.x + i * p.uw, w = Math.min(p.uw, vis - i * p.uw);
+    if (w <= 0) return;
+    if (p.ghost) s += `<rect x="${x0}" y="${p.y}" width="${w}" height="${p.h}" fill="#ffffff" fill-opacity=".6" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+    else {
+      const col = COL[c] || COL.w;
+      s += `<rect x="${x0}" y="${p.y}" width="${w}" height="${p.h}" fill="${col[0]}" fill-opacity="${p.alpha ?? 1}" stroke="${col[1]}" stroke-width="1.6"/>`;
+    }
+  });
+  return s;
+}
+function braceSVG(p, draw) {
+  const h = 12, r = Math.min(10, (p.x2 - p.x1) / 4), m = (p.x1 + p.x2) / 2, up = p.dir !== 'down', sg = up ? -1 : 1;
+  const y = p.y, yh = y + sg * h / 2, yt = y + sg * h;
+  const d = `M ${p.x1} ${y} Q ${p.x1} ${yh} ${p.x1 + r} ${yh} L ${m - r} ${yh} Q ${m} ${yh} ${m} ${yt} Q ${m} ${yh} ${m + r} ${yh} L ${p.x2 - r} ${yh} Q ${p.x2} ${yh} ${p.x2} ${y}`;
+  const len = (p.x2 - p.x1) + 2 * h;
+  const dash = draw < 0.99 ? ` stroke-dasharray="${len.toFixed(1)}" stroke-dashoffset="${(len * (1 - draw)).toFixed(1)}"` : '';
+  let s = `<path d="${d}" fill="none" stroke="${p.color || INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"${dash}/>`;
+  if (p.text) {
+    const op = clamp01((draw - 0.55) / 0.45);
+    if (op > 0) s += `<g opacity="${op.toFixed(2)}">${svgText(m, up ? yt - 8 : yt + 18, p.text, { size: nsz(p.size || 15), weight: 800, fill: p.color || INK })}</g>`;
+  }
+  return s;
+}
+function arcSVG(p, draw) {
+  const cx = p.cx ?? (p.x1 + p.x2) / 2, cy = p.cy ?? p.y1 + p.dip * 2;
+  let L = 0, px = p.x1, py = p.y1;
+  for (let i = 1; i <= 24; i++) {
+    const u = i / 24, x = (1 - u) ** 2 * p.x1 + 2 * u * (1 - u) * cx + u * u * p.x2, y = (1 - u) ** 2 * p.y1 + 2 * u * (1 - u) * cy + u * u * p.y2;
+    L += Math.hypot(x - px, y - py); px = x; py = y;
+  }
+  const col = p.color || '#e11d48';
+  const d = `M ${p.x1} ${p.y1} Q ${cx} ${cy} ${p.x2} ${p.y2}`;
+  const dash = draw < 0.99 ? ` stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${(L * (1 - draw)).toFixed(1)}"` : '';
+  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round"${dash}${draw > 0.97 ? ` marker-end="url(#ah-${col.slice(1)})"` : ''}/>`;
+}
+let NARROW = false;
+const nsz = fs => NARROW && fs <= 20 ? Math.round(fs * 1.25) : fs;
+function labelSVG(el, hl) {
+  const fs = nsz(el.size || 16), padX = 10, padY = 6;
+  const w = Math.max(28, [...String(el.text)].reduce((n, ch) => n + (/[\x00-\x7f]/.test(ch) ? 0.6 : 1.02), 0) * fs + padX * 2);
+  const h = fs + padY * 2, al = el.align || 'middle';
+  const rx = al === 'middle' ? el.x - w / 2 : al === 'start' ? el.x - padX : el.x - w + padX;
+  let s = '';
+  if (el.bg) s += `<rect x="${rx.toFixed(1)}" y="${(el.y - h / 2 - 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${h / 2}" fill="${el.bg}" stroke="${hl > 0.15 ? '#f59e0b' : el.color}" stroke-opacity="${hl > 0.15 ? 1 : 0.25}" stroke-width="${(1.2 + hl * 2).toFixed(2)}" filter="url(#sh)"/>`;
+  return s + `<text x="${el.x}" y="${(el.y + fs * 0.33).toFixed(1)}" text-anchor="${al}" fill="${el.color}" font-size="${fs}" font-weight="${el.weight || 700}" ${FONT}>${el.text}</text>`;
+}
+function cupSVG(p) {
+  const { x, y, w, h } = p, c = COL[p.c] || COL.o, b = w * 0.12, lv = p.level ?? 0.78;
+  const ly = y + h * (1 - lv), off = b * (ly - y) / h;
+  return `<path d="M ${x + off} ${ly} L ${x + w - off} ${ly} L ${x + w - b} ${y + h} L ${x + b} ${y + h} Z" fill="${c[0]}" opacity=".9"/>` +
+    `<path d="M ${x} ${y} L ${x + b} ${y + h} L ${x + w - b} ${y + h} L ${x + w} ${y}" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>` +
+    `<line x1="${x + 7}" y1="${y + 8}" x2="${x + 11}" y2="${y + h - 12}" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+}
+function iconSVG(p) {
+  const s = p.s || 1, g = inner => `<g transform="translate(${p.x} ${p.y}) scale(${s})">${inner}</g>`;
+  switch (p.name) {
+    case 'leaf': return g(`<path d="M 0 -18 C 14 -12 14 8 0 18 C -14 8 -14 -12 0 -18 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.6"/><path d="M 0 -14 L 0 16" stroke="#15803d" stroke-width="1.3"/>`);
+    case 'pencil': return g(`<g transform="rotate(18)"><rect x="-7" y="-24" width="14" height="6" rx="2" fill="#f472b6" stroke="#be185d" stroke-width="1.2"/><rect x="-7" y="-18" width="14" height="28" fill="#facc15" stroke="#a16207" stroke-width="1.2"/><path d="M -7 10 L 7 10 L 0 23 Z" fill="#fde68a" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/><path d="M -2.6 18 L 2.6 18 L 0 23 Z" fill="#334155"/></g>`);
+    case 'coin': {
+      const r = p.text === '5' ? 13 : 16;
+      return g(`<circle r="${r}" fill="#fbbf24" stroke="#b45309" stroke-width="1.6"/><circle r="${r - 4}" fill="none" stroke="#d97706" stroke-width="1"/>${svgText(0, 4.5, p.text, { size: 12, weight: 800, fill: '#78350f' })}`);
+    }
+    case 'bill': return g(`<rect x="-46" y="-23" width="92" height="46" rx="6" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/><rect x="-40" y="-17" width="80" height="34" rx="4" fill="none" stroke="#22c55e" stroke-width="1"/><circle cx="-24" cy="0" r="9" fill="#86efac" stroke="#15803d" stroke-width="1"/>${svgText(10, 6, p.text || '100', { size: 18, weight: 800, fill: '#166534' })}${svgText(36, 6, '元', { size: 10, weight: 700, fill: '#166534' })}`);
+    case 'car': return g(`<path d="M -24 4 L -24 -6 Q -24 -10 -20 -10 L -12 -10 L -6 -19 L 10 -19 L 17 -10 L 21 -10 Q 25 -10 25 -6 L 25 4 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="1.4" stroke-linejoin="round"/><path d="M -9 -10 L -4.5 -16 L 1 -16 L 1 -10 Z M 4 -10 L 4 -16 L 9 -16 L 13.5 -10 Z" fill="#e0f2fe"/><circle cx="-13" cy="5" r="6" fill="#1e293b"/><circle cx="14" cy="5" r="6" fill="#1e293b"/><circle cx="-13" cy="5" r="2.2" fill="#cbd5e1"/><circle cx="14" cy="5" r="2.2" fill="#cbd5e1"/>`);
+    case 'house': return g(`<rect x="-16" y="-6" width="32" height="24" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><path d="M -21 -5 L 0 -24 L 21 -5 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="1.6" stroke-linejoin="round"/><rect x="-5" y="4" width="10" height="14" fill="#b45309"/>`);
+    case 'school': return g(`<rect x="-24" y="-8" width="48" height="28" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/><path d="M -28 -7 L 0 -22 L 28 -7 Z" fill="#818cf8" stroke="#4338ca" stroke-width="1.6" stroke-linejoin="round"/><rect x="-5" y="8" width="10" height="12" fill="#4338ca"/><rect x="-18" y="0" width="8" height="7" fill="#fff" stroke="#4338ca"/><rect x="10" y="0" width="8" height="7" fill="#fff" stroke="#4338ca"/><line x1="0" y1="-22" x2="0" y2="-36" stroke="#475569" stroke-width="1.5"/><path d="M 0 -36 L 11 -32 L 0 -28 Z" fill="#ef4444"/>`);
+  }
+  return '';
+}
+function lineSVG(p, draw) {
+  const x2 = p.x1 + (p.x2 - p.x1) * draw, y2 = p.y1 + (p.y2 - p.y1) * draw;
+  return `<line x1="${p.x1}" y1="${p.y1}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${p.color || INK}" stroke-width="${p.w || 2}" stroke-linecap="round"${p.dash ? ` stroke-dasharray="${p.dash}"` : ''}/>`;
+}
+function crossSVG(p, draw) {
+  const r = p.s / 2, a = clamp01(draw * 2), b = clamp01(draw * 2 - 1);
+  let s = `<line x1="${p.x - r}" y1="${p.y - r}" x2="${(p.x - r + 2 * r * a).toFixed(1)}" y2="${(p.y - r + 2 * r * a).toFixed(1)}" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>`;
+  if (b > 0) s += `<line x1="${p.x + r}" y1="${p.y - r}" x2="${(p.x + r - 2 * r * b).toFixed(1)}" y2="${(p.y - r + 2 * r * b).toFixed(1)}" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>`;
+  return s;
+}
+function tableSVG(p) {
+  const W = p.cols * p.cw, H = p.rows * p.ch;
+  let s = `<rect x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>`;
+  for (let i = 1; i < p.cols; i++) s += `<line x1="${p.x + i * p.cw}" y1="${p.y}" x2="${p.x + i * p.cw}" y2="${p.y + H}" stroke="#cbd5e1" stroke-width="1.5"/>`;
+  for (let j = 1; j < p.rows; j++) s += `<line x1="${p.x}" y1="${p.y + j * p.ch}" x2="${p.x + W}" y2="${p.y + j * p.ch}" stroke="#cbd5e1" stroke-width="1.5"/>`;
+  return s;
+}
+function scalebarSVG(p, draw) {
+  let s = '';
+  const shown = draw >= 0.999 ? p.n : draw * p.n;
+  for (let i = 0; i < p.n; i++) {
+    const w = Math.min(1, shown - i);
+    if (w <= 0) break;
+    s += `<rect x="${p.x + i * p.sw}" y="${p.y}" width="${(p.sw * w).toFixed(1)}" height="9" fill="${i % 2 ? '#ffffff' : '#0f172a'}" stroke="#0f172a" stroke-width="1.2"/>`;
+  }
+  if (draw > 0.6) p.labels.forEach((t, i) => { s += svgText(p.x + i * p.sw, p.y + 24, t, { size: nsz(12), fill: INK, anchor: i === p.labels.length - 1 && i ? 'middle' : 'middle' }); });
+  return s;
+}
+function mapSVG(p) {
+  const { x, y, w, h } = p;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>` +
+    `<path d="M ${x + w * 0.62} ${y} C ${x + w * 0.55} ${y + h * 0.3}, ${x + w * 0.78} ${y + h * 0.55}, ${x + w * 0.7} ${y + h}" fill="none" stroke="#93c5fd" stroke-width="12" stroke-linecap="round" opacity=".7"/>` +
+    `<path d="M ${x} ${y + h * 0.58} L ${x + w} ${y + h * 0.42}" stroke="#e2e8f0" stroke-width="9"/><path d="M ${x + w * 0.3} ${y} L ${x + w * 0.36} ${y + h}" stroke="#e2e8f0" stroke-width="7"/>` +
+    [[0.12, 0.2], [0.2, 0.32], [0.86, 0.66], [0.5, 0.82], [0.9, 0.2]].map(([a, b]) => `<circle cx="${x + w * a}" cy="${y + h * b}" r="9" fill="#86efac" stroke="#22c55e"/>`).join('');
+}
+function center(el, p) {
+  switch (el.type) {
+    case 'unit': return [p.x + UW / 2, p.y + UH / 2];
+    case 'blocks': { const cols = p.cols || p.n, sz = p.size || 22, gap = p.gap ?? 4; return [p.x + (cols * (sz + gap) - gap) / 2, p.y + (Math.ceil(p.n / cols) * (sz + gap) - gap) / 2]; }
+    case 'frame': return [p.x + p.w / 2, p.y + p.h / 2];
+    case 'tape': { let n = 0; p.parts.forEach(q => n += q.n); return [p.x + n * p.uw / 2, p.y + p.h / 2]; }
+    case 'brace': return [(p.x1 + p.x2) / 2, p.y];
+    case 'arc': case 'line': return [(p.x1 + p.x2) / 2, (p.y1 + p.y2) / 2];
+    case 'cup': case 'map': return [p.x + p.w / 2, p.y + p.h / 2];
+    case 'table': return [p.x + p.cols * p.cw / 2, p.y + p.rows * p.ch / 2];
+    case 'scalebar': return [p.x + p.n * p.sw / 2, p.y];
+  }
+  return [p.x, p.y];
+}
+function drawEl(el, p, s) {
+  switch (el.type) {
+    case 'unit': return unitSVG(p.x, p.y, s.draw, s.hl);
+    case 'blocks': return blocksSVG(p, s.draw);
+    case 'frame': return frameSVG(p, s.draw, s.hl);
+    case 'tape': return tapeSVG(p, s.draw);
+    case 'brace': return braceSVG(p, s.draw);
+    case 'arc': return arcSVG(p, s.draw);
+    case 'cup': return cupSVG(p);
+    case 'icon': return iconSVG(p);
+    case 'line': return lineSVG(p, s.draw);
+    case 'cross': return crossSVG(p, s.draw);
+    case 'table': return tableSVG(p);
+    case 'scalebar': return scalebarSVG(p, s.draw);
+    case 'map': return mapSVG(p);
+  }
+  return labelSVG(p, s.hl);
+}
+
+/* ---------- timeline engine (ported from geometry-area engine/timeline.ts, extended) ---------- */
+const ease = (t, e = 'easeInOut') => {
+  const c = clamp01(t);
+  if (e === 'linear') return c;
+  if (e === 'spring') {
+    if (c === 0 || c === 1) return c;
+    return Math.pow(2, -9 * c) * Math.sin((c * 10 - 0.75) * (2 * Math.PI / 3)) + 1;
+  }
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+};
+let P, starts, total, ACTS, ELMAP;
+function prepare(ep) {
+  P = ep; starts = []; total = 0;
+  for (const s of P.steps) { starts.push(total); total += s.duration; }
+  ELMAP = {}; for (const el of P.elements) ELMAP[el.id] = el;
+  ACTS = [];
+  P.steps.forEach((s, i) => s.actions.forEach((a, j) => ACTS.push({ ...a, a0: starts[i] + (a.delay || 0), ord: i * 1000 + j })));
+  ACTS.sort((a, b) => a.a0 - b.a0 || a.ord - b.ord);
+}
+function evaluate(time) {
+  const t = Math.max(0, Math.min(total, time));
+  const st = {};
+  for (const el of P.elements) st[el.id] = { op: 0, draw: 0, scale: 1, dx: 0, dy: 0, hl: 0, ov: null, text: null };
+  let idx = P.steps.length - 1;
+  for (let i = 0; i < P.steps.length; i++) {
+    if (t < starts[i] + P.steps[i].duration || i === P.steps.length - 1) { idx = i; break; }
+  }
+  let formula;
+  P.steps.forEach((s, i) => { if (t >= starts[i] && s.formula) formula = s.formula; });
+  for (const a of ACTS) {
+    if (t < a.a0) break;
+    const e = st[a.t], el = ELMAP[a.t];
+    if (!e) continue;
+    const raw = clamp01((t - a.a0) / Math.max(0.001, a.dur || 0.8));
+    const k = ease(raw, a.ease);
+    switch (a.k) {
+      case 'appear':
+        if (a.mode === 'draw') { e.op = Math.max(e.op, Math.min(1, raw * 4)); e.draw = Math.max(e.draw, k); }
+        else if (a.mode === 'pop') { e.op = Math.max(e.op, Math.min(1, raw * 3)); e.draw = 1; e.scale = 0.65 + 0.35 * ease(raw, 'spring'); }
+        else { e.op = Math.max(e.op, k); e.draw = 1; }
+        break;
+      case 'hide': e.op = e.op * (1 - k * (1 - (a.to || 0))); break;
+      case 'move': e.dx += (a.dx ?? el.dx ?? 0) * k; e.dy += (a.dy ?? el.dy ?? 0) * k; break;
+      case 'highlight': if (raw < 1) e.hl = Math.max(e.hl, Math.abs(Math.sin(raw * Math.PI * 2)) * (1 - raw * 0.25)); break;
+      case 'text': e.text = a.text; if (el.type === 'label' && raw < 1) e.scale = 0.65 + 0.35 * ease(raw, 'spring'); break;
+      case 'style': e.ov = { ...(e.ov || {}), ...a.set }; break;
+      case 'tween': {
+        e.ov = e.ov || {};
+        const from = e.ov[a.p] ?? el[a.p];
+        e.ov[a.p] = from + (a.to - from) * k;
+        break;
+      }
+    }
+  }
+  const prog = Math.min(1, (t - starts[idx]) / P.steps[idx].duration);
+  return { t, idx, st, formula, final: idx === P.steps.length - 1 && prog >= 0.45 };
+}
+let STAGE_W = 640;
+function renderStage(ev) {
+  let out = '';
+  NARROW = STAGE_W < 520;
+  for (const el of P.elements) {
+    const s = ev.st[el.id];
+    if (s.op <= 0.005) continue;
+    const p = (s.ov || s.text !== null) ? { ...el, ...(s.ov || {}), ...(s.text !== null ? { text: s.text } : {}) } : el;
+    const [cx, cy] = center(el, p);
+    let tr = '';
+    if (s.dx || s.dy) tr += `translate(${s.dx.toFixed(2)} ${s.dy.toFixed(2)}) `;
+    if (Math.abs(s.scale - 1) > 0.002) tr += `translate(${cx} ${cy}) scale(${s.scale.toFixed(3)}) translate(${-cx} ${-cy})`;
+    out += `<g opacity="${s.op.toFixed(3)}"${tr ? ` transform="${tr.trim()}"` : ''}${s.hl > 0.15 ? ' filter="url(#glow)"' : ''}>${drawEl(el, p, s)}</g>`;
+  }
+  return out;
+}
+
+/* ---------- player ---------- */
+const $ = id => document.getElementById(id);
+const layer = $('layer');
+let lastStage = '', lastPlayKey = '';
+STAGE_W = $('stage').clientWidth || 640;
+new ResizeObserver(() => { const w = $('stage').clientWidth || 640; if (w !== STAGE_W) { STAGE_W = w; lastStage = ''; if (!playing) render(); } }).observe($('stage'));
+const SPEEDS = [0.75, 1, 1.25, 1.5];
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const ICON_VON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+const ICON_VOFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+const KIND = { main: ['主線', ''], ext: ['延伸', 'ext'], jr: ['國中預告', 'jr'] };
+let cur = 0, t = 0, playing = true, speed = 1, voice = false, lastSpoken = -1, last = null, raf = null, seenEnd = false;
+
+/* episode picker */
+$('eps').innerHTML = EPS.map((e, i) => {
+  const grp = i === 0 ? '<span class="glab">主線（南一六上第 5 單元）</span>' : i === 9 ? '<span class="sep"></span><span class="glab">延伸和國中預告</span>' : '';
+  return `${grp}<button type="button" class="ep ${e.kind === 'ext' ? 'x' : e.kind === 'jr' ? 'j' : ''}" data-i="${i}" aria-label="第 ${i + 1} 部 ${e.title}"><span class="en">${i + 1}</span>${e.short}</button>`;
+}).join('');
+$('eps').addEventListener('click', e => { const b = e.target.closest('.ep'); if (b) loadEp(+b.dataset.i, true); });
+$('epprev').onclick = () => loadEp(cur - 1, true);
+$('epnext').onclick = () => loadEp(cur + 1, true);
+$('tonext').onclick = () => { loadEp(cur + 1, true); window.scrollTo({ top: 0, behavior: 'auto' }); };
+
+function loadEp(i, autoplay) {
+  i = Math.max(0, Math.min(EPS.length - 1, i));
+  hush();
+  cur = i; prepare(EPS[i]);
+  try { history.replaceState(null, '', '#ep' + (i + 1)); } catch (e) {}
+  const [kname, kcls] = KIND[P.kind];
+  document.title = `第 ${i + 1} 部・${P.title}｜比與比值動畫教室`;
+  $('tagline').textContent = `第 ${i + 1} 部・${P.title}`;
+  $('kind').textContent = kname; $('kind').className = 'trial ' + kcls;
+  document.querySelectorAll('.ep').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  const on = document.querySelector('.ep.on'), box = $('eps');
+  if (on && box.scrollWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2;
+  $('epprev').disabled = i === 0; $('epnext').disabled = i === EPS.length - 1;
+  $('stage').setAttribute('aria-label', `${P.title}動畫畫面`);
+  $('scrub').max = total;
+  $('track').querySelectorAll('.mark').forEach(m => m.remove());
+  $('track').insertAdjacentHTML('beforeend', starts.map((s, k) =>
+    `<button type="button" class="mark" data-i="${k}" style="left:${(s / total * 100).toFixed(2)}%" title="${P.steps[k].title}" aria-label="跳到第 ${k + 1} 段"></button>`).join(''));
+  $('chips').innerHTML = P.steps.map((s, k) => `<button type="button" class="chip" data-i="${k}"><span class="num">${k + 1}</span>${s.title}</button>`).join('');
+  const FC = ['#ea580c', '#2563eb', '#059669', '#7c3aed'];
+  $('flist').innerHTML = P.formulas.map((f, k) => { const c = f.color || FC[k % 4];
+    return `<div class="frow"><span class="ftag" style="background:${c}1f;color:${c}">步驟 ${k + 1}・${f.label}</span><span>${f.expr}</span><strong class="fres" style="color:${c}">= ${f.res}</strong></div>`; }).join('');
+  $('b1').textContent = kname === '主線' ? '六年級・比與比值' : kname === '延伸' ? '六年級・延伸' : '國中七年級預告';
+  $('b2').textContent = P.badge;
+  $('etitle').textContent = `${i + 1}. ${P.title}`;
+  $('stmt').textContent = P.stmt;
+  $('ansbox').textContent = P.ansShort || P.answer;
+  $('tip').textContent = P.tip;
+  $('scl').innerHTML = P.steps.map(s => `<li><b>${s.title}：</b>${s.narration}</li>`).join('');
+  $('scnote').dataset.msg = '';
+  setupExplore();
+  t = 0; lastSpoken = -1; seenEnd = false;
+  setPlaying(!!autoplay);
+}
+
+function render() {
+  const ev = evaluate(t);
+  const html = renderStage(ev);
+  if (html !== lastStage) { layer.innerHTML = html; lastStage = html; }
+  const step = P.steps[ev.idx];
+  const ended = t >= total - 0.02 && !playing;
+  $('cidx').textContent = `${ev.idx + 1} / ${P.steps.length}`;
+  $('ctitle').textContent = step.title;
+  $('cpill').hidden = ended;
+  $('endbtns').hidden = !ended;
+  $('toex').hidden = !P.explore;
+  $('tonext').hidden = cur >= EPS.length - 1;
+  $('again').classList.toggle('go', !P.explore && cur >= EPS.length - 1);
+  const fp = $('fpill');
+  fp.hidden = !ev.formula;
+  fp.textContent = ev.final ? `答案：${P.answer}` : ev.formula || '';
+  fp.classList.toggle('win', ev.final);
+  $('subt').textContent = step.narration;
+  $('fill').style.width = (t / total * 100).toFixed(2) + '%';
+  $('scrub').value = t;
+  $('time').textContent = `${fmt(t)} / ${fmt(total)}`;
+  const playKey = playing ? 'p' : ended ? 'e' : 's';
+  if (playKey !== lastPlayKey) {
+    lastPlayKey = playKey;
+    $('play').innerHTML = (playing ? ICON_PAUSE : ICON_PLAY) + `<span>${playing ? '暫停' : ended ? '重播' : '播放'}</span>`;
+    $('play').setAttribute('aria-label', playing ? '暫停' : '播放');
+  }
+  $('prev').disabled = ev.idx === 0;
+  $('next').disabled = ev.idx >= P.steps.length - 1;
+  document.querySelectorAll('.mark').forEach((m, i) => m.classList.toggle('on', i === ev.idx));
+  document.querySelectorAll('.chip').forEach((c, i) => { c.classList.toggle('on', i === ev.idx); c.classList.toggle('done', i < ev.idx); });
+  if (voice && playing && ev.idx !== lastSpoken) { lastSpoken = ev.idx; speak(step.narration); }
+  if (ended && !seenEnd) { seenEnd = true; if (P.explore) openExplore(false); }
+}
+const fmt = s => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function tick(now) {
+  if (last === null) last = now;
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  t += dt * speed;
+  if (t >= total) { t = total; playing = false; }
+  render();
+  raf = playing ? requestAnimationFrame(tick) : null;
+}
+function setPlaying(p) {
+  playing = p; last = null;
+  if (raf) { cancelAnimationFrame(raf); raf = null; }
+  if (p) raf = requestAnimationFrame(tick); else hush();
+  render();
+}
+function jump(i) {
+  const k = Math.max(0, Math.min(P.steps.length - 1, i));
+  t = starts[k] + 0.01; lastSpoken = -1; setPlaying(true);
+}
+function restart() { t = 0; lastSpoken = -1; setPlaying(true); }
+
+$('play').onclick = () => { if (t >= total - 0.05) restart(); else { setPlaying(!playing); if (playing) speakNow(); } };
+$('prev').onclick = () => jump(evaluate(t).idx - 1);
+$('next').onclick = () => jump(evaluate(t).idx + 1);
+$('restart').onclick = restart;
+$('again').onclick = restart;
+$('track').addEventListener('click', e => { const m = e.target.closest('.mark'); if (m) jump(+m.dataset.i); });
+$('chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) jump(+c.dataset.i); });
+$('scrub').addEventListener('input', e => { t = parseFloat(e.target.value); lastSpoken = -1; if (!playing) render(); });
+$('speed').onclick = () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('speed').textContent = speed + 'x'; };
+
+/* ---------- voice (kept as in the ep.4 trial) ---------- */
+const hasSpeech = !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function';
+const isTW = v => /^(zh|cmn)[-_](hant[-_])?tw\b/i.test(v.lang) || /台灣|臺灣|taiwan/i.test(v.name);
+const isZH = v => /^(zh|cmn|yue)\b/i.test(v.lang) || /chinese|中文|國語|普通话/i.test(v.name);
+const tag = v => isTW(v) ? '台灣' : /hk|yue/i.test(v.lang) ? '香港' : /cn|hans/i.test(v.lang) ? '大陸' : v.lang;
+let zhVoices = [], chosenURI = '';
+try { chosenURI = localStorage.getItem('ratio-voice') || ''; } catch (e) {}
+function loadVoices() {
+  if (!hasSpeech) return;
+  const all = speechSynthesis.getVoices();
+  zhVoices = all.filter(isZH).sort((a, b) => (isTW(b) - isTW(a)) || (b.localService - a.localService));
+  const sel = $('vsel');
+  sel.hidden = zhVoices.length < 2;
+  sel.innerHTML = zhVoices.map((v, i) => `<option value="${i}">${tag(v)}・${v.name.replace(/[<>&"]/g, '')}</option>`).join('');
+  const v = currentVoice();
+  if (v) sel.value = String(zhVoices.indexOf(v));
+}
+function currentVoice() {
+  if (!zhVoices.length) return null;
+  return zhVoices.find(v => v.voiceURI === chosenURI) || zhVoices.find(isTW) || zhVoices[0];
+}
+function vnote(msg) { $('vnote').textContent = msg || ''; $('vnote').hidden = !msg; }
+let voiceOK = false;
+function speak(text) {
+  if (!hasSpeech) return;
+  try {
+    const ss = speechSynthesis;
+    if (ss.speaking || ss.pending) ss.cancel();
+    const u = new SpeechSynthesisUtterance(sayText(text));
+    u.lang = 'zh-TW'; u.rate = Math.min(1.5, Math.max(0.8, speed * 1.02)); u.pitch = 1; u.volume = 1;
+    const v = currentVoice();
+    if (v) { u.voice = v; u.lang = v.lang.replace('_', '-'); }
+    u.onstart = () => { voiceOK = true; if (!$('vnote').dataset.keep) vnote(''); };
+    u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') vnote(`語音沒有播出來（${e.error}）。可以把手機音量調大、關掉靜音，或改用 Chrome 開這一頁。`); };
+    if (ss.paused) ss.resume();
+    ss.speak(u);
+  } catch (e) { vnote('這個瀏覽器的語音功能沒有反應，可以改用 Chrome 開這一頁。'); }
+}
+/* 語音專用念法：字幕照原文，念的時候換掉容易念錯的字 */
+const SAY_FIX = [[/調/g, '條'], [/(\d+)\s*:\s*(\d+)/g, '$1 比 $2'], [/(\d+)\/(\d+)/g, '$2 分之 $1'], [/÷/g, ' 除以 '], [/×/g, ' 乘 '], [/\+/g, ' 加 '], [/−/g, ' 減 ']];
+function sayText(text) { return SAY_FIX.reduce((x, [re, to]) => x.replace(re, to), text); }
+function speakNow() {
+  if (!voice || !hasSpeech) return;
+  const ev = evaluate(t);
+  lastSpoken = ev.idx;
+  speak(P.steps[ev.idx].narration);
+}
+const TW_HELP = '這支手機沒有找到台灣口音的語音，所以用了其他中文語音。' + 'Android 可以這樣裝：設定 > 系統 > 語言與輸入 > 文字轉語音輸出，偏好引擎選「Google 語音服務」，按旁邊的齒輪 > 安裝語音資料 > 中文（台灣），下載後重開這一頁。各品牌選單名稱可能略有不同。';
+function checkVoices() {
+  if (!hasSpeech) return;
+  setTimeout(() => {
+    if (!voice) return;
+    loadVoices();
+    const vs = speechSynthesis.getVoices();
+    if (vs.length && !zhVoices.some(isTW)) {
+      $('vnote').dataset.keep = '1';
+      vnote(TW_HELP);
+    } else if (!voiceOK && !$('vnote').textContent) {
+      vnote('如果還是沒聲音：把媒體音量調大、關掉靜音，或改用 Chrome 開這一頁。');
+    }
+  }, 2500);
+}
+const ACCENT_HELP = 'Android 的 Chrome 會列出台灣語音，但手機沒下載語音資料時，會改用大陸口音念。可以這樣裝：設定 > 系統 > 語言與輸入 > 文字轉語音輸出，偏好引擎選「Google 語音服務」，按旁邊的齒輪 > 安裝語音資料 > 中文（台灣），下載完成後重開這一頁。各品牌選單名稱可能略有不同。';
+function showAccentHelp() {
+  const v = currentVoice();
+  const using = v ? `現在選的語音：${tag(v)}・${v.name}。` : '';
+  $('vnote').dataset.keep = '1';
+  vnote(using + ACCENT_HELP);
+}
+function hush() { if (hasSpeech) try { speechSynthesis.cancel(); } catch (e) {} }
+function drawVoice() {
+  $('voice').innerHTML = (voice ? ICON_VON : ICON_VOFF) + `<span>${voice ? '語音老師：開' : '語音老師：關'}</span>`;
+  $('voice').classList.toggle('on', voice);
+  $('voice').disabled = !hasSpeech;
+  $('vhelp').hidden = !(voice && hasSpeech);
+  if (!hasSpeech) { $('voice').title = '這個瀏覽器沒有語音功能'; vnote('這裡打開的瀏覽器沒有語音功能，所以聽不到旁白。請複製這頁網址，改用手機的 Chrome 開。'); }
+}
+$('voice').onclick = () => {
+  voice = !voice; lastSpoken = -1; delete $('vnote').dataset.keep; vnote('');
+  if (voice) { if (!playing && t < total - 0.05) setPlaying(true); else speakNow(); checkVoices(); } else hush();
+  drawVoice(); render();
+};
+$('vhelp').addEventListener('click', () => {
+  if ($('vnote').dataset.keep && !$('vnote').hidden) { delete $('vnote').dataset.keep; vnote(''); } else showAccentHelp();
+});
+$('vsel').addEventListener('change', e => {
+  const v = zhVoices[+e.target.value];
+  if (!v) return;
+  chosenURI = v.voiceURI;
+  try { localStorage.setItem('ratio-voice', chosenURI); } catch (err) {}
+  if (!voice) { voice = true; drawVoice(); }
+  speakNow();
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,button,select,summary') && e.key === ' ') return;
+  if (e.key === ' ' && !e.target.closest('input')) { e.preventDefault(); $('play').click(); }
+});
+
+/* ---------- 旁白稿 copy ---------- */
+function scriptOf(i) {
+  const e = EPS[i];
+  return `第 ${i + 1} 部 ${e.title}\n` + e.steps.map((s, k) => `${k + 1}. ${s.title}：${s.narration}`).join('\n');
+}
+async function copyText(txt, okMsg) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+    try {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
+    } catch (e2) {}
+  }
+  $('scnote').textContent = ok ? okMsg : '這個瀏覽器不讓網頁複製文字，可以直接選取上面的文字複製。';
+}
+$('copy1').onclick = () => copyText(scriptOf(cur), `已複製第 ${cur + 1} 部的旁白。`);
+$('copyall').onclick = () => copyText(EPS.map((e, i) => scriptOf(i)).join('\n\n'), '已複製全部 13 部的旁白。');
+
+/* ---------- explore (slider) ---------- */
+let xv = 0, xprev = 0, xdrawn = 0;
+function setupExplore() {
+  const X = P.explore;
+  $('explore').hidden = !X;
+  if (!X) return;
+  $('extitle').textContent = X.title; $('exsub').textContent = X.sub;
+  $('xlabel').textContent = X.label;
+  const r = $('xr'); r.min = X.min; r.max = X.max; r.step = X.step;
+  xv = xprev = X.init; xdrawn = 0; r.value = xv;
+  $('lock').hidden = false; $('exbody').hidden = true;
+  $('eq').innerHTML = X.chips ? X.chips.map(k => `<button type="button" data-k="${k}">${X.chipFmt(k)}</button>`).join('') : '';
+  $('eq').hidden = !X.chips;
+}
+function openExplore(scroll) {
+  if (!P.explore) return;
+  $('lock').hidden = true; $('exbody').hidden = false;
+  drawExplore();
+  if (scroll) $('explore').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+$('unlock').onclick = () => openExplore(false);
+$('toex').onclick = () => openExplore(true);
+$('eq').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setX(+b.dataset.k); });
+$('xr').addEventListener('input', e => setX(+e.target.value, true));
+$('minus').onclick = () => setX(xv - P.explore.step);
+$('plus').onclick = () => setX(xv + P.explore.step);
+function setX(v, fromSlider) {
+  const X = P.explore;
+  v = Math.max(X.min, Math.min(X.max, v));
+  if (v === xv) return;
+  xprev = xv; xv = v;
+  if (!fromSlider) $('xr').value = xv;
+  drawExplore();
+}
+function drawExplore() {
+  const X = P.explore, svg = $('exsvg');
+  const narrow = svg.clientWidth < 520;
+  const VW = narrow ? 380 : 640, VH = X.vh || 200;
+  svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`);
+  svg.style.aspectRatio = `${VW}/${VH}`;
+  const bg = svg.querySelector('rect'); bg.setAttribute('width', VW); bg.setAttribute('height', VH);
+  $('exlayer').innerHTML = X.draw(xv, VW, VH, xdrawn);
+  xdrawn = xv;
+  $('xread').textContent = X.fmt(xv);
+  $('reads').innerHTML = X.reads(xv).map(([a, b]) => `<div class="rbox"><span>${a}</span><strong>${b}</strong></div>`).join('');
+  $('change').textContent = X.change(xprev, xv);
+  $('minus').disabled = xv <= X.min; $('plus').disabled = xv >= X.max;
+  document.querySelectorAll('#eq button').forEach(b => b.classList.toggle('on', +b.dataset.k === xv));
+}
+const exRO = new ResizeObserver(() => { if (P && P.explore && !$('exbody').hidden) { xdrawn = xv; drawExplore(); } });
+exRO.observe($('explore'));
+
+/* ---------- start ---------- */
+drawVoice();
+if (hasSpeech) {
+  loadVoices();
+  try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; }
+}
+const hm = /ep(\d+)/.exec(location.hash || '');
+loadEp(hm ? +hm[1] - 1 : 0, true);
+window.__ratio = { EPS, loadEp, get t() { return t; }, set t(v) { t = v; render(); }, setPlaying, get total() { return total; }, get starts() { return starts; } };
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

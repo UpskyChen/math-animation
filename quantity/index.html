@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數量關係動畫教室</title>
+<meta name="claude:search" content="國小六年級數學「數量關係」整個單元的動畫教室，例題情境照南一版六上第 8 單元，共 18 部：和、差、積、商不變（白晝和黑夜、昱仁和妹妹的年齡、分期付款、木瓜牛奶），搭配問題（美食廣場、河濱步道、上衣配褲子、森林步道、飲料甜度冰量、組成二位數），規律性問題（餐桌和椅子、相連的正三角形、火車座位、空心方陣），加上開場、四種不變整理和練習 8 方塊圖案。每部分段播放，有時間軸、字幕旁白和旁白稿，部分單元播完可以拖拉桿自己玩。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0f1220);--surface:light-dark(#fff,#171b2c);--soft:light-dark(#f8fafc,#1f2438);--ink:light-dark(#0f172a,#e6e8f2);--muted:light-dark(#475569,#a3abc2);--line:light-dark(#e2e8f0,#2c3350);--pri:#4f46e5;--pri-soft:light-dark(#eef2ff,#272a55);--pri-ink:light-dark(#4f46e5,#a5b4fc);--note:light-dark(#fafbff,#141829)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans TC',system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hin{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none;box-shadow:0 4px 12px rgba(79,70,229,.3)}
+h1{margin:0;font-size:1.15rem;font-weight:800;line-height:1.3}
+.tagline{margin:2px 0 0;font-size:.8rem;color:var(--muted)}
+.trial{margin-left:auto;flex:none;padding:6px 12px;border-radius:999px;background:var(--pri-soft);color:var(--pri-ink);font-size:.8rem;font-weight:700}
+.trial.ext{background:light-dark(#fef3c7,#3b2f12);color:light-dark(#b45309,#fcd34d)}
+.trial.jr{background:light-dark(#fce7f3,#3b1430);color:light-dark(#be185d,#f9a8d4)}
+main{max-width:960px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);overflow:hidden}
+
+/* episode picker */
+.pick{padding:14px 16px}
+.pickhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pickhead h2{font-size:1rem}
+.pnav{display:flex;gap:6px}
+.eps{display:flex;flex-wrap:wrap;gap:8px}
+.ep{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 12px 6px 7px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:.86rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.ep .en{width:24px;height:24px;border-radius:8px;display:inline-grid;place-items:center;font-size:.78rem;font-weight:800;background:light-dark(#e2e8f0,#2c3350)}
+.ep.x .en{background:light-dark(#fef3c7,#3b2f12);color:light-dark(#b45309,#fcd34d)}
+.ep.j .en{background:light-dark(#fce7f3,#3b1430);color:light-dark(#be185d,#f9a8d4)}
+.ep.on{background:var(--pri-soft);border-color:#818cf8;color:var(--pri-ink)}
+.ep.on .en{background:var(--pri);color:#fff}
+.ep.seen:not(.on) .en::after{content:'';}
+.sep{flex-basis:100%;height:0;margin:0}
+.glab{flex-basis:100%;font-size:.76rem;font-weight:700;color:var(--muted);margin:2px 0 -2px}
+
+/* stage */
+.vp{position:relative;background:#fafbfe}
+svg.stage{display:block;width:100%;height:auto;aspect-ratio:640/460}
+.hud{position:absolute;top:12px;left:14px;right:14px;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;pointer-events:none}
+.cpill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(15,23,42,.84);color:#fff;font-size:.8rem;font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:#38bdf8}
+.idx{color:#93c5fd;font-variant-numeric:tabular-nums}
+.fpill{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.95);border:2px solid #4f46e5;color:#312e81;font-size:.88rem;font-weight:800;box-shadow:0 4px 12px rgba(15,23,42,.1)}
+.fpill.win{background:linear-gradient(135deg,#059669,#10b981);border-color:#059669;color:#fff;box-shadow:0 8px 20px rgba(5,150,105,.35)}
+.endbtns{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+.ebtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid #4f46e5;background:rgba(255,255,255,.96);color:#4f46e5;font-weight:700;font-size:.88rem;cursor:pointer;box-shadow:0 8px 20px rgba(79,70,229,.2)}
+.ebtn.go{background:#4f46e5;color:#fff}
+.sub{position:absolute;left:14px;right:14px;bottom:12px;z-index:3;display:flex;justify-content:center;pointer-events:none}
+.sub p{margin:0;max-width:92%;padding:8px 16px;border-radius:12px;background:rgba(15,23,42,.86);color:#f8fafc;font-size:.92rem;font-weight:500;line-height:1.45;text-align:center}
+[hidden]{display:none!important}
+
+/* controls */
+.ctl{padding:14px 16px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.scrub{position:relative;height:28px;display:flex;align-items:center}
+.track{position:relative;width:100%;height:6px;border-radius:999px;background:light-dark(#e2e8f0,#2c3350)}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#4f46e5,#2563eb)}
+.mark{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;border:2px solid var(--surface);background:#94a3b8;transform:translate(-50%,-50%);z-index:3;padding:0;cursor:pointer}
+.mark.on{background:#4f46e5;transform:translate(-50%,-50%) scale(1.25)}
+.scrub input{position:absolute;inset:0;width:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:600;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;padding:0 15px}
+.btn.ico{width:40px;padding:0}
+.btn.on{background:var(--pri-soft);border-color:#c7d2fe;color:var(--pri-ink)}
+.btn svg{width:16px;height:16px;flex:none}
+.time{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.vsel{height:40px;max-width:100%;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-weight:600}
+.vnote{margin:0;padding:9px 12px;border-radius:10px;background:light-dark(#fff7ed,#2e2011);border:1px solid light-dark(#fed7aa,#5b3d1a);color:light-dark(#9a3412,#fdba74);font-size:.86rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 11px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--pri-soft);border-color:#818cf8;color:var(--pri-ink)}
+.chip.done{color:var(--ink)}
+.num{width:18px;height:18px;border-radius:50%;background:light-dark(#e2e8f0,#2c3350);color:var(--ink);display:inline-grid;place-items:center;font-size:.72rem;font-weight:700}
+.chip.on .num{background:var(--pri);color:#fff}
+
+/* notes */
+.notes{padding:18px 18px 22px;background:var(--note);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.nhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.badge{font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;background:light-dark(#dbeafe,#1e2b55);color:light-dark(#1d4ed8,#93c5fd)}
+.badge.warm{background:light-dark(#fef3c7,#3b2f12);color:light-dark(#b45309,#fcd34d)}
+h2{margin:0;font-size:1.18rem;font-weight:800}
+.stmt{margin:6px 0 0;font-size:.94rem;color:var(--muted)}
+.ans{flex:none;padding:10px 16px;border-radius:14px;background:light-dark(#ecfdf5,#0f2c24);border:1px solid light-dark(#a7f3d0,#1d5b47);display:flex;flex-direction:column;align-items:center;min-width:130px}
+.ans span{font-size:.76rem;font-weight:600;color:light-dark(#047857,#6ee7b7)}
+.ans strong{font-size:1.2rem;font-weight:800;color:light-dark(#065f46,#a7f3d0);white-space:nowrap}
+.tip{padding:11px 14px;border-radius:12px;background:light-dark(#fffbeb,#2e2611);border:1px solid light-dark(#fde68a,#5b4a1a);color:light-dark(#78350f,#fde68a);font-size:.9rem}
+.flist{display:flex;flex-direction:column;gap:8px}
+.frow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:.9rem}
+.ftag{font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:7px}
+.fres{margin-left:auto;font-weight:800}
+details.script{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+details.script summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:.9rem}
+.scbody{padding:0 14px 14px}
+.scbody ol{margin:0 0 10px;padding-left:1.4em;font-size:.92rem}
+.scbody li{margin:4px 0}
+.scbody li b{color:var(--muted);font-weight:700}
+.scnote{margin:6px 0 0;font-size:.82rem;color:var(--muted)}
+
+/* explore */
+.ex{padding:18px}
+.ex h2{display:flex;align-items:center;gap:8px}
+.exsub{margin:4px 0 14px;color:var(--muted);font-size:.92rem}
+.lock{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px;border-radius:12px;border:1px dashed var(--line);background:var(--soft);color:var(--muted);font-size:.92rem}
+.slide{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.slide label{font-weight:700}
+.slide input[type=range]{flex:1 1 180px;height:40px;accent-color:#4f46e5;cursor:pointer}
+.big{font-size:1.5rem;font-weight:800;color:var(--pri-ink);font-variant-numeric:tabular-nums;min-width:3.5em;text-align:right}
+.exstage{background:#fafbfe;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.exstage svg{display:block;width:100%;height:auto;aspect-ratio:640/200}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.rbox{padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.rbox span{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+.rbox strong{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+.o{color:light-dark(#c2410c,#fdba74)}.b{color:light-dark(#1d4ed8,#93c5fd)}.g{color:light-dark(#047857,#6ee7b7)}
+.change{margin:12px 0 0;font-size:.95rem;min-height:1.6em}
+.eq{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.eq button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.eq button.on{background:#4f46e5;border-color:#4f46e5;color:#fff}
+.foot{margin:0;font-size:.8rem;color:var(--muted);text-align:center;padding:0 8px 24px}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+
+@media(max-width:600px){
+  .tagline{display:none}
+  .trial{padding:4px 9px;font-size:.72rem}
+  main{padding:10px;gap:12px}
+  .pick{padding:12px}
+  .eps{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}
+  .ep{scroll-snap-align:start}
+  .sep,.glab{display:none}
+  .hud{position:static;padding:8px 8px 0}
+  .sub{position:static;padding:4px 8px 10px}
+  .sub p{max-width:100%;font-size:.86rem;padding:7px 12px}
+  .cpill{font-size:.74rem;padding:4px 10px}
+  .fpill{font-size:.78rem;padding:4px 10px}
+  .ctl{padding:12px}
+  .slide input[type=range]{flex:1 1 90px;min-width:0}
+  .nhead{flex-direction:column}
+  .ans{width:100%;flex-direction:row;justify-content:space-between;gap:10px}
+  .ans strong{white-space:normal;text-align:right;font-size:1.05rem}
+  .notes,.ex{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+button > svg, button > span { pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="logo" aria-hidden="true">數</div>
+    <div>
+      <h1>數量關係動畫教室</h1>
+      <p class="tagline" id="tagline"></p>
+    </div>
+    <span class="trial" id="kind"></span>
+  </div>
+</header>
+
+<main>
+  <section class="card pick" aria-label="選擇第幾部">
+    <div class="pickhead">
+      <h2>選一部來看（共 18 部）</h2>
+      <div class="pnav">
+        <button type="button" class="btn ico" id="epprev" title="上一部" aria-label="上一部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="btn ico" id="epnext" title="下一部" aria-label="下一部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="eps" id="eps"></div>
+  </section>
+
+  <section class="card" aria-label="動畫播放器">
+    <div class="vp">
+      <div class="hud">
+        <div class="cpill" id="cpill"><span class="dot"></span><span class="idx" id="cidx">1 / 4</span><span id="ctitle"></span></div>
+        <div class="endbtns" id="endbtns" hidden>
+          <button type="button" class="ebtn" id="again">再看一次</button>
+          <button type="button" class="ebtn go" id="toex">自己玩玩看</button>
+          <button type="button" class="ebtn go" id="tonext">下一部</button>
+        </div>
+        <div class="fpill" id="fpill" hidden></div>
+      </div>
+      <svg class="stage" id="stage" viewBox="0 0 640 460" role="img" aria-label="動畫畫面">
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.8"/></pattern>
+          <marker id="ah-e11d48" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/></marker>
+          <marker id="ah-2563eb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+          <marker id="ah-059669" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/></marker>
+          <marker id="ah-7c3aed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#f59e0b" flood-opacity="0.75"/></filter>
+          <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.12"/></filter>
+        </defs>
+        <rect width="640" height="460" fill="#fafbfe"/>
+        <rect width="640" height="460" fill="url(#grid)"/>
+        <g id="layer"></g>
+      </svg>
+      <div class="sub"><p id="subt"></p></div>
+    </div>
+
+    <div class="ctl">
+      <div class="scrub">
+        <div class="track" id="track"><div class="fill" id="fill"></div></div>
+        <input type="range" id="scrub" min="0" max="10" step="0.02" value="0" aria-label="動畫時間軸">
+      </div>
+      <div class="row">
+        <div class="grp">
+          <button type="button" class="btn pri" id="play"></button>
+          <button type="button" class="btn ico" id="prev" title="上一段" aria-label="上一段"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+          <button type="button" class="btn ico" id="next" title="下一段" aria-label="下一段"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+          <button type="button" class="btn ico" id="restart" title="從頭開始" aria-label="從頭開始"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <span class="time" id="time">0:00 / 0:00</span>
+        </div>
+        <div class="grp">
+          <button type="button" class="btn" id="voice" title="切換中文語音講解"></button>
+          <select class="vsel" id="vsel" aria-label="選擇語音" hidden></select>
+          <button type="button" class="btn" id="vhelp" hidden>口音不對？</button>
+          <button type="button" class="btn" id="speed" title="切換播放速度">1x</button>
+        </div>
+      </div>
+      <p class="vnote" id="vnote" role="status" hidden></p>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="notes">
+      <div class="nhead">
+        <div>
+          <div class="badges"><span class="badge" id="b1">六年級・數量關係</span><span class="badge warm" id="b2"></span></div>
+          <h2 id="etitle"></h2>
+          <p class="stmt" id="stmt"></p>
+        </div>
+        <div class="ans"><span>最終答案</span><strong id="ansbox"></strong></div>
+      </div>
+      <div class="tip"><strong>解題小秘訣：</strong><span id="tip"></span></div>
+      <div class="flist" id="flist"></div>
+      <details class="script" id="script">
+        <summary>旁白稿（之後配音用）</summary>
+        <div class="scbody">
+          <ol id="scl"></ol>
+          <div class="grp">
+            <button type="button" class="btn" id="copy1">複製這部旁白</button>
+            <button type="button" class="btn" id="copyall">複製全部 18 部旁白</button>
+          </div>
+          <p class="scnote" id="scnote">字幕和這裡的文字一樣，可以整段複製去配音。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="card ex" id="explore" aria-label="自己玩玩看">
+    <h2 id="extitle"></h2>
+    <p class="exsub" id="exsub"></p>
+    <div class="lock" id="lock">
+      <span>播完動畫後，這裡會打開拉桿。</span>
+      <button type="button" class="btn" id="unlock">先打開</button>
+    </div>
+    <div id="exbody" hidden>
+      <div class="slide">
+        <label for="xr" id="xlabel"></label>
+        <button type="button" class="btn ico" id="minus" aria-label="減少">−</button>
+        <input type="range" id="xr" min="1" max="5" step="1" value="3">
+        <button type="button" class="btn ico" id="plus" aria-label="增加">+</button>
+        <span class="big" id="xread"></span>
+      </div>
+      <div class="exstage"><svg id="exsvg" viewBox="0 0 640 200" role="img" aria-label="拉桿圖"><defs><marker id="ahx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker><pattern id="grid2" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.8"/></pattern></defs><rect width="640" height="200" fill="url(#grid2)"/><g id="exlayer"></g></svg></div>
+      <div class="read" id="reads"></div>
+      <p class="change" id="change"></p>
+      <div class="eq" id="eq" aria-label="快速選擇"></div>
+    </div>
+  </section>
+
+  <p class="foot">例題、用語和順序依南一 115 年版國小數學六上第 8 單元「數量關係」：第 1–15 部照課本 3 個小節的布題，第 0、16、17 部是選用（開場、四種不變整理、練習 8 第 1 題）。</p>
+</main>
+
+<script>
+{
+/* ---------- helpers for episode data ---------- */
+const INK = '#0f172a', MUTED = '#475569', ORT = '#c2410c', BLT = '#1d4ed8', GRT = '#047857', ROSE = '#e11d48', PURT = '#6d28d9', PINKT = '#be185d', TEALT = '#0f766e', GOLDT = '#b45309';
+const L = (id, x, y, text, o = {}) => ({ id, type: 'label', x, y, text, size: 16, color: INK, ...o });
+const BK = (id, x, y, n, c, o = {}) => ({ id, type: 'blocks', x, y, n, c, size: 22, gap: 4, ...o });
+const TAG = (id, x, y, text, color, bg, o = {}) => L(id, x, y, text, { color, bg, size: 15, ...o });
+const ap = (t, delay, dur = 0.6) => ({ t, k: 'appear', delay, dur });
+const pop = (t, delay, dur = 0.6) => ({ t, k: 'appear', mode: 'pop', delay, dur });
+const drw = (t, delay, dur = 1.2) => ({ t, k: 'appear', mode: 'draw', delay, dur });
+const hide = (t, delay, dur = 0.6, to = 0) => ({ t, k: 'hide', delay, dur, to });
+const hl = (t, delay, dur = 1.5) => ({ t, k: 'highlight', delay, dur });
+const mv = (t, delay, dur, dx, dy) => ({ t, k: 'move', delay, dur, dx, dy });
+const tx = (t, delay, text) => ({ t, k: 'text', delay, dur: 0.6, text });
+const sty = (t, delay, set) => ({ t, k: 'style', delay, dur: 0.01, set });
+const tw = (t, delay, dur, p, to) => ({ t, k: 'tween', delay, dur, p, to });
+const range = n => [...Array(n).keys()];
+const FONT = `font-family="'Noto Sans TC',system-ui,sans-serif"`;
+const COL = { o: ['#fb923c', '#c2410c'], b: ['#60a5fa', '#1d4ed8'], g: ['#34d399', '#047857'], p: ['#f9a8d4', '#be185d'], y: ['#fcd34d', '#b45309'], t: ['#5eead4', '#0f766e'], v: ['#c4b5fd', '#6d28d9'], k: ['#d97706', '#92400e'], w: ['#ffffff', '#94a3b8'] };
+const svgText = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${o.size || 14}" font-weight="${o.weight || 700}" fill="${o.fill || MUTED}" ${FONT}>${s}</text>`;
+const fmtNum = v => String(Math.round(v * 1000) / 1000);
+
+const UB = 18, UG = 3, UW = 3 * UB + 2 * UG, UH = 2 * UB + UG;
+
+/* ---------- helpers for 數量關係 ---------- */
+const R = (id, x, y, w, h, o = {}) => ({ id, type: 'rect', x, y, w, h, ...o });
+const C = (id, x, y, r, o = {}) => ({ id, type: 'circ', x, y, r, ...o });
+const LN = (id, x1, y1, x2, y2, o = {}) => ({ id, type: 'line', x1, y1, x2, y2, ...o });
+const AR = (id, x1, y1, x2, y2, dip, color, o = {}) => ({ id, type: 'arc', x1, y1, x2, y2, dip, color, ...o });
+const IC = (id, name, x, y, o = {}) => ({ id, type: 'icon', name, x, y, s: 1, ...o });
+const FR = (id, x, y, w, h, o = {}) => ({ id, type: 'frame', x, y, w, h, ...o });
+const PL = (id, pts, o = {}) => ({ id, type: 'poly', pts, ...o });
+const CARD = (id, x, y, text, o = {}) => R(id, x - 30, y - 34, 60, 68, { rx: 10, fill: '#ffffff', stroke: '#4f46e5', sw: 2.4, text, ts: 34, tc: '#312e81', ...o });
+const at = (arr, d0, step, f) => arr.map((id, i) => f(id, d0 + i * step));
+
+/* ---------- episodes ---------- */
+const EPS = [];
+
+/* 0 開場（南一單元開頁：羅浮宮玻璃金字塔） */
+{
+  const layers = [1, 2, 3, 4];
+  const lx = k => 320 - (k * 40 - 6) / 2, ly = k => 120 + (k - 1) * 48;
+  const pyr = ['out', ...layers.map(k => 'L' + k), ...layers.map(k => 'n' + k), ...[1, 2, 3].map(k => 'a' + k), ...[1, 2, 3].map(k => 'p' + k)];
+  EPS.push({
+    title: '開場：玻璃金字塔有規律', short: '開場・金字塔', kind: 'opt', badge: '從數學看世界',
+    stmt: '巴黎羅浮宮的玻璃金字塔，玻璃一層一層排得很整齊。從上往下數，每一層有幾片？有什麼規律？',
+    tip: '找規律時，先看「下一個比上一個多多少」。',
+    answer: '每往下一層，就多 1 片', ansShort: '每層多 1 片',
+    formulas: [
+      { label: '第 1 層', expr: '最上面', res: '1 片' },
+      { label: '第 2 層', expr: '1 + 1', res: '2 片' },
+      { label: '第 3 層', expr: '2 + 1', res: '3 片' },
+      { label: '第 4 層', expr: '3 + 1', res: '4 片' }
+    ],
+    elements: [
+      PL('out', [[320, 95], [196, 312], [444, 312]], { close: true, color: '#0e7490', w: 3, fill: '#ecfeff' }),
+      ...layers.map(k => BK('L' + k, lx(k), ly(k), k, 't', { size: 34, gap: 6 })),
+      ...layers.map(k => L('n' + k, 176, ly(k) + 17, `第 ${k} 層 ${k} 片`, { align: 'end', color: TEALT, size: 16 })),
+      ...[1, 2, 3].map(k => AR('a' + k, 400 + k * 18, ly(k) + 17, 418 + k * 18, ly(k + 1) + 17, 0, '#e11d48', { cx: 450 + k * 18, cy: ly(k) + 41 })),
+      ...[1, 2, 3].map(k => L('p' + k, 476 + k * 18, ly(k) + 41, '+1', { color: ROSE, size: 18, align: 'start' })),
+      TAG('k1', 500, 150, '和、差、積、商不變', '#4338ca', '#eef2ff', { size: 17 }),
+      TAG('k2', 500, 215, '搭配問題', '#a21caf', '#fdf4ff', { size: 17 }),
+      TAG('k3', 500, 280, '規律性問題', GRT, '#ecfdf5', { size: 17 })
+    ],
+    steps: [
+      { title: '玻璃金字塔', duration: 5, formula: '羅浮宮的玻璃金字塔',
+        narration: '巴黎羅浮宮的玻璃金字塔，玻璃排得很整齊。',
+        actions: [drw('out', 0.2, 2)] },
+      { title: '一層一層數', duration: 7.5, formula: '1 片、2 片、3 片、4 片',
+        narration: '從上往下數，每層有 1 片、2 片、3 片、4 片。',
+        actions: layers.flatMap((k, i) => [drw('L' + k, 0.3 + i * 1.5, 0.3 + k * 0.2), ap('n' + k, 0.6 + i * 1.5)]) },
+      { title: '每層多 1 片', duration: 6.5, formula: '每往下一層 +1',
+        narration: '每往下一層，就多 1 片。',
+        actions: [1, 2, 3].flatMap((k, i) => [drw('a' + k, 0.3 + i * 1.4, 0.8), pop('p' + k, 0.9 + i * 1.4), hl('L' + (k + 1), 0.9 + i * 1.4, 1.2)]) },
+      { title: '這個單元要學', duration: 8, formula: '找出數量的關係和規律',
+        narration: '這個單元要找出數量之間的關係和規律。',
+        actions: [...layers.map(k => hide('n' + k, 0, 0.4)), ...pyr.filter(id => id[0] !== 'n').map(id => mv(id, 0.3, 1.0, -120, 0)), pop('k1', 1.4), pop('k2', 2.6), pop('k3', 3.8)] }
+    ]
+  });
+}
+
+/* 1 和不變（南一 8-1 布題 1：白晝和黑夜） */
+EPS.push({
+  title: '和不變：白晝和黑夜', short: '和不變', kind: 'main', badge: '白晝＋黑夜＝24',
+  stmt: '一天有 24 小時。夏至白晝 13 時 36 分，黑夜是多久？冬至黑夜 13 時 19 分，白晝是多久？白晝和黑夜有什麼關係？',
+  tip: '和不變：一個量變多，另一個量就變少，加起來一樣多。關係式可寫成 白晝＋黑夜＝24、24－白晝＝黑夜、24－黑夜＝白晝。',
+  answer: '白晝＋黑夜＝24（W＋B＝24）', ansShort: '白晝＋黑夜＝24',
+  formulas: [
+    { label: '夏至', expr: '24 時－13 時 36 分（白晝）', res: '黑夜 10 時 24 分' },
+    { label: '冬至', expr: '24 時－13 時 19 分（黑夜）', res: '白晝 10 時 41 分' },
+    { label: '關係式', expr: '白晝＋黑夜', res: '24' },
+    { label: '用字母', expr: 'W＋B（W 白晝、B 黑夜）', res: '24' }
+  ],
+  elements: [
+    R('tb', 80, 150, 480, 46, { cell: 20, rx: 4 }),
+    R('td', 80, 150, 272, 46, { fill: '#fde68a', stroke: '#d97706', cell: 20, rx: 4 }),
+    R('tn', 352, 150, 208, 46, { fill: '#a5b4fc', stroke: '#3730a3', cell: 20, rx: 4 }),
+    { id: 'br', type: 'brace', x1: 80, x2: 560, y: 140, text: '1 天＝24 小時', size: 17 },
+    IC('sun', 'sun', 44, 173, { s: 0.9 }), IC('moon', 'moon', 598, 173, { s: 0.9 }),
+    TAG('ss', 320, 80, '夏至', ROSE, '#fff1f2', { size: 17 }),
+    L('ld', 216, 222, '白晝 13 時 36 分', { color: GOLDT, size: 17 }),
+    L('ln', 456, 222, '黑夜 □', { color: '#3730a3', size: 17 }),
+    L('f1', 320, 290, '24 時－13 時 36 分＝10 時 24 分', { size: 21, bg: '#ffffff' }),
+    L('r1', 320, 285, '白晝＋黑夜＝24', { size: 26, bg: '#ffffff', color: GRT }),
+    L('r2', 320, 342, 'W＋B＝24（W 白晝、B 黑夜）', { size: 19, bg: '#ffffff', color: PURT })
+  ],
+  steps: [
+    { title: '一天 24 小時', duration: 6.5, formula: '白晝＋黑夜＝1 天',
+      narration: '白晝和黑夜合起來是一天，一天有 24 小時。',
+      actions: [drw('tb', 0.2, 1.4), drw('br', 1.4, 1.0), ap('sun', 2.4), ap('moon', 2.8)] },
+    { title: '夏至的白晝', duration: 6.5, formula: '白晝 13 時 36 分，黑夜 □',
+      narration: '夏至白晝最長，13 小時 36 分鐘，黑夜呢？',
+      actions: [pop('ss', 0.2), ap('td', 0.8, 1.2), ap('ld', 1.8), ap('tn', 2.6, 0.8), pop('ln', 3.2), hl('ln', 4.0)] },
+    { title: '用減法求黑夜', duration: 7, formula: '24 時－13 時 36 分＝10 時 24 分',
+      narration: '用 24 小時減白晝，黑夜是 10 小時 24 分鐘。',
+      actions: [pop('f1', 0.3), tx('ln', 3.0, '黑夜 10 時 24 分'), hl('ln', 3.2)] },
+    { title: '加起來還是 24', duration: 10, formula: '白晝＋黑夜＝24',
+      narration: '到了冬至，黑夜變長、白晝變短，加起來還是 24；也可以用字母寫成 W＋B＝24。',
+      actions: [hide('f1', 0.1, 0.5), tx('ss', 0.4, '冬至'), tw('td', 0.8, 2, 'w', 213.7), tw('tn', 0.8, 2, 'x', 293.7), tw('tn', 0.8, 2, 'w', 266.3),
+        mv('ld', 0.8, 2, -29, 0), mv('ln', 0.8, 2, -29, 0), tx('ld', 2.0, '白晝 10 時 41 分'), tx('ln', 2.0, '黑夜 13 時 19 分'),
+        hl('br', 3.2), pop('r1', 4.0), pop('r2', 6.2)] }
+  ],
+  explore: {
+    title: '自己玩玩看：停車場', sub: '停車場有 50 個車位。拖拉桿改停車數量，看看剩餘車位怎麼變。',
+    label: '停車數量', min: 0, max: 50, step: 1, init: 24, fmt: v => `${v} 輛`, vh: 236,
+    draw(v, VW, VH) {
+      const nr = VW < 500, sw = nr ? 30 : 48, sh = nr ? 24 : 30, g = nr ? 4 : 6, x0 = (VW - (10 * (sw + g) - g)) / 2, y0 = 18;
+      let s = '';
+      for (let i = 0; i < 50; i++) {
+        const x = x0 + (i % 10) * (sw + g), y = y0 + Math.floor(i / 10) * (sh + g), full = i < v;
+        s += full ? `<rect x="${x}" y="${y}" width="${sw}" height="${sh}" rx="6" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.5"/><rect x="${x + sw * 0.25}" y="${y + sh * 0.25}" width="${sw * 0.5}" height="${sh * 0.3}" rx="3" fill="#e0f2fe"/>`
+          : `<rect x="${x}" y="${y}" width="${sw}" height="${sh}" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+      }
+      const yb = y0 + 5 * (sh + g) + 22;
+      return s + svgText(VW / 2, yb, `停車 ${v} 輛＋剩餘 ${50 - v} 個＝50`, { size: nr ? 16 : 17, fill: INK });
+    },
+    reads: v => [['停車數量', `<span class="o">${v}</span> 輛`], ['剩餘車位', `<span class="b">${50 - v}</span> 個`], ['關係式', `<span class="g">停車數量＋剩餘車位＝50</span>`]],
+    change(a, b) { if (a === b) return ''; const d = Math.abs(b - a); return b > a ? `多停了 ${d} 輛，剩餘車位就少 ${d} 個，加起來還是 50。` : `開走了 ${d} 輛，剩餘車位就多 ${d} 個，加起來還是 50。`; },
+    chips: [7, 32, 24, 41, 18, 5], chipFmt: k => `停 ${k} 輛`
+  }
+});
+
+/* 2 差不變（南一 8-1 布題 2：昱仁和妹妹） */
+{
+  const yrs = range(6);
+  const tcol = k => 40 + 80 * (k + 1) + 40;
+  EPS.push({
+    title: '差不變：昱仁和妹妹的年齡', short: '差不變', kind: 'main', badge: '昱仁年齡－妹妹年齡＝2',
+    stmt: '昱仁今年 12 歲，妹妹 10 歲。每過一年，兩人年齡相差幾歲？昱仁 30 歲時妹妹幾歲？昱仁 Y 歲時呢？',
+    tip: '差不變：兩個量都增加一樣多，差就不變。關係式的寫法不只一種，課本說答案僅供參考。',
+    answer: '昱仁年齡－妹妹年齡＝2，妹妹是 Y－2 歲', ansShort: '妹妹 Y－2 歲',
+    formulas: [
+      { label: '今年', expr: '12－10', res: '2' },
+      { label: '5 年後', expr: '17－15', res: '2' },
+      { label: '昱仁 30 歲', expr: '30－2', res: '妹妹 28 歲' },
+      { label: '昱仁 Y 歲', expr: 'Y－2', res: '妹妹 Y－2 歲' }
+    ],
+    elements: [
+      L('ny', 88, 138, '昱仁', { align: 'end', color: BLT, size: 17 }),
+      L('ns', 88, 198, '妹妹', { align: 'end', color: PINKT, size: 17 }),
+      R('ty', 100, 120, 240, 36, { fill: '#bfdbfe', stroke: BLT, cell: 20, rx: 3 }),
+      R('ts', 100, 180, 200, 36, { fill: '#fbcfe8', stroke: PINKT, cell: 20, rx: 3 }),
+      R('dd', 300, 120, 40, 36, { fill: '#fde047', fo: 0.75, stroke: '#ca8a04', sw: 2.4, rx: 3 }),
+      { id: 'bd', type: 'brace', x1: 300, x2: 340, y: 112, text: '差 2 歲', color: GOLDT, size: 16 },
+      L('ay', 352, 138, '12 歲', { align: 'start', color: BLT, size: 17 }),
+      L('as', 312, 198, '10 歲', { align: 'start', color: PINKT, size: 17 }),
+      { id: 'tb', type: 'table', x: 40, y: 250, cols: 7, rows: 3, cw: 80, ch: 34 },
+      L('h1', 80, 267, '昱仁（歲）', { size: 13, color: BLT }), L('h2', 80, 301, '妹妹（歲）', { size: 13, color: PINKT }), L('h3', 80, 335, '相差（歲）', { size: 13, color: GOLDT }),
+      ...yrs.flatMap(k => [L('y' + k, tcol(k), 267, String(12 + k), { color: BLT }), L('s' + k, tcol(k), 301, String(10 + k), { color: PINKT }), L('d' + k, tcol(k), 335, '2', { color: GOLDT })]),
+      L('r1', 320, 382, '昱仁年齡－妹妹年齡＝2', { size: 20, bg: '#ffffff', color: GRT }),
+      L('k1', 200, 290, '昱仁 30 歲', { size: 24, color: BLT, bg: '#ffffff' }),
+      L('k2', 440, 290, '妹妹 28 歲', { size: 24, color: PINKT, bg: '#ffffff' }),
+      L('k3', 320, 350, '昱仁 Y 歲時，妹妹 Y－2 歲', { size: 22, color: PURT, bg: '#ffffff' })
+    ],
+    steps: [
+      { title: '昱仁大 2 歲', duration: 6.5, formula: '12－10＝2',
+        narration: '昱仁 12 歲、妹妹 10 歲，昱仁大 2 歲。',
+        actions: [ap('ny', 0.2), drw('ty', 0.3, 1.2), ap('ay', 1.4), ap('ns', 1.6), drw('ts', 1.7, 1.0), ap('as', 2.6), ap('dd', 3.4), drw('bd', 3.6, 0.8), hl('dd', 4.4)] },
+      { title: '每過一年', duration: 8, formula: '兩人都多 1 歲，差還是 2',
+        narration: '每過一年兩人都多 1 歲，5 年後還是差 2 歲。',
+        actions: range(5).flatMap(i => { const d = 0.4 + i * 1.1; return [tw('ty', d, 0.6, 'w', 260 + 20 * i), tw('ts', d, 0.6, 'w', 220 + 20 * i),
+          mv('ay', d, 0.6, 20, 0), mv('as', d, 0.6, 20, 0), mv('dd', d, 0.6, 20, 0), mv('bd', d, 0.6, 20, 0), tx('ay', d + 0.3, `${13 + i} 歲`), tx('as', d + 0.3, `${11 + i} 歲`)]; }).concat([hl('bd', 6.2)]) },
+      { title: '排成表格', duration: 8.5, formula: '昱仁年齡－妹妹年齡＝2',
+        narration: '排成表格，每一年的差都是 2。',
+        actions: [ap('tb', 0.1), ap('h1', 0.3), ap('h2', 0.3), ap('h3', 0.3), ...yrs.flatMap(k => [pop('y' + k, 0.8 + k * 0.6), pop('s' + k, 0.9 + k * 0.6), pop('d' + k, 1.1 + k * 0.6)]), pop('r1', 5.2)] },
+      { title: '用 Y 表示', duration: 9, formula: '妹妹的年齡＝Y－2',
+        narration: '昱仁 30 歲時妹妹 28 歲；昱仁 Y 歲時，妹妹是 Y－2 歲。',
+        actions: [...['tb', 'h1', 'h2', 'h3', ...yrs.flatMap(k => ['y' + k, 's' + k, 'd' + k])].map(id => hide(id, 0.1, 0.5)), mv('r1', 0.2, 0.6, 0, 12),
+          pop('k1', 0.8), pop('k2', 1.8), tx('k1', 3.6, '昱仁 Y 歲'), tx('k2', 3.6, '妹妹 Y－2 歲'), pop('k3', 5.0)] }
+    ],
+    explore: {
+      title: '自己玩玩看：數的轉換器', sub: '放進一個數，轉換器會變出另一個數。拖拉桿改放進的數。',
+      label: '放進的數', min: 1, max: 30, step: 1, init: 3, fmt: v => String(v), vh: 190,
+      draw(v, VW, VH) {
+        const nr = VW < 500, bw = nr ? 70 : 100, mw = nr ? 120 : 170, gap = (VW - 2 * bw - mw) / 4, y = 50, h = 70;
+        const x1 = gap, xm = x1 + bw + gap, x2 = xm + mw + gap;
+        let s = `<rect x="${x1}" y="${y}" width="${bw}" height="${h}" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2.4"/>${svgText(x1 + bw / 2, y + h / 2 + 11, v, { size: 30, weight: 800, fill: ORT })}${svgText(x1 + bw / 2, y - 12, '放進', { size: 15 })}`;
+        s += `<rect x="${xm}" y="${y - 10}" width="${mw}" height="${h + 20}" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.6"/>${svgText(xm + mw / 2, y + 26, '轉換器', { size: 15, fill: PURT })}${svgText(xm + mw / 2, y + 58, '?', { size: 26, weight: 800, fill: PURT })}`;
+        s += `<rect x="${x2}" y="${y}" width="${bw}" height="${h}" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>${svgText(x2 + bw / 2, y + h / 2 + 11, v + 14, { size: 30, weight: 800, fill: BLT })}${svgText(x2 + bw / 2, y - 12, '得到', { size: 15 })}`;
+        s += `<path d="M ${x1 + bw + 4} ${y + h / 2} L ${xm - 6} ${y + h / 2}" stroke="#475569" stroke-width="3" marker-end="url(#ahx)"/><path d="M ${xm + mw + 4} ${y + h / 2} L ${x2 - 6} ${y + h / 2}" stroke="#475569" stroke-width="3" marker-end="url(#ahx)"/>`;
+        return s + svgText(VW / 2, y + h + 50, `${v + 14}－${v}＝14`, { size: 18, fill: GRT });
+      },
+      reads: v => [['放進的數', `<span class="o">${v}</span>`], ['得到的數', `<span class="b">${v + 14}</span>`], ['關係式', `<span class="g">得到的數－放進的數＝14</span>`]],
+      change(a, b) { return a === b ? '' : `放進的數從 ${a} 變 ${b}，得到的數從 ${a + 14} 變 ${b + 14}，差都是 14。`; },
+      chips: [3, 4, 8, 12, 13, 19, 27], chipFmt: k => `放進 ${k}`
+    }
+  });
+}
+
+/* 3 積不變（南一 8-1 布題 3：分期付款買音響） */
+{
+  const AREA_L = [4, 5, 6, 8, 10, 12, 15, 20, 24, 30];
+  const g = (pre, n, txt, size) => range(n).map(i => L(pre + i, 80 + 480 / n * (i + 0.5), 173, txt, { size, color: GRT }));
+  const ids = (pre, n) => range(n).map(i => pre + i);
+  const cols = [[3, '12000'], [6, '6000'], [12, '3000'], [15, '□']];
+  EPS.push({
+    title: '積不變：分期付款買音響', short: '積不變', kind: 'main', badge: '每期付款金額×期數＝36000',
+    stmt: '嘉欣用免利息分期付款買一台 36000 元的音響。分 3 期、6 期、12 期，每期各付多少元？分 15 期呢？',
+    tip: '積不變：無論分成幾期，要付的總金額都一樣。期數變多，每期付的錢就變少。',
+    answer: '每期付款金額×期數＝36000，分 15 期每期 2400 元', ansShort: '每期 2400 元',
+    formulas: [
+      { label: '分 3 期', expr: '36000÷3', res: '12000 元' },
+      { label: '分 6 期、12 期', expr: '36000÷6、36000÷12', res: '6000 元、3000 元' },
+      { label: '關係式', expr: '每期付款金額×期數', res: '36000' },
+      { label: '分 15 期', expr: '36000÷15', res: '2400 元' }
+    ],
+    elements: [
+      { id: 'br', type: 'brace', x1: 80, x2: 560, y: 140, text: '音響 36000 元', size: 17, color: GRT },
+      R('tp', 80, 150, 480, 46, { fill: '#bbf7d0', stroke: GRT, cell: 160, rx: 4 }),
+      ...g('a', 3, '12000', 17), ...g('b', 6, '6000', 15), ...g('c', 12, '3000', 11), ...g('d', 15, '□', 13),
+      { id: 'tb', type: 'table', x: 70, y: 228, cols: 5, rows: 2, cw: 100, ch: 38 },
+      L('h1', 120, 247, '期數', { size: 14 }), L('h2', 120, 285, '每期（元）', { size: 14 }),
+      ...cols.flatMap(([n, m], k) => [L('n' + k, 220 + 100 * k, 247, String(n), { color: PURT }), L('m' + k, 220 + 100 * k, 285, m, { color: GRT })]),
+      L('f1', 320, 335, '12000×3＝6000×6＝3000×12＝36000', { size: 18, bg: '#ffffff' }),
+      L('f2', 320, 380, '每期付款金額×期數＝36000', { size: 20, bg: '#ffffff', color: GRT }),
+      L('f3', 320, 335, '36000÷15＝2400', { size: 22, bg: '#ffffff', color: ROSE })
+    ],
+    steps: [
+      { title: '分 3 期', duration: 6.5, formula: '36000÷3＝12000',
+        narration: '音響 36000 元，嘉欣分 3 期付款，每期 12000 元。',
+        actions: [drw('tp', 0.2, 1.4), drw('br', 1.2, 1.0), ...ids('a', 3).map((id, i) => pop(id, 2.4 + i * 0.3)), ap('tb', 3.6), ap('h1', 3.8), ap('h2', 3.8), pop('n0', 4.2), pop('m0', 4.5)] },
+      { title: '分 6 期、12 期', duration: 9, formula: '每期 6000 元、3000 元',
+        narration: '分 6 期每期 6000 元，分 12 期每期 3000 元；期數愈多，每期付的錢愈少。',
+        actions: [...ids('a', 3).map(id => hide(id, 0.2, 0.4)), sty('tp', 0.6, { cell: 80 }), ...ids('b', 6).map((id, i) => pop(id, 0.8 + i * 0.15)), pop('n1', 1.8), pop('m1', 2.1),
+          ...ids('b', 6).map(id => hide(id, 3.8, 0.4)), sty('tp', 4.2, { cell: 40 }), ...ids('c', 12).map((id, i) => pop(id, 4.4 + i * 0.08)), pop('n2', 5.6), pop('m2', 5.9)] },
+      { title: '乘回去都一樣', duration: 7.5, formula: '每期付款金額×期數＝36000',
+        narration: '不管分幾期，每期金額乘期數，都是 36000 元。',
+        actions: [pop('f1', 0.3), hl('br', 1.5), pop('f2', 3.4), hl('f2', 4.4)] },
+      { title: '分 15 期', duration: 8.5, formula: '36000÷15＝2400',
+        narration: '分 15 期呢？36000 除以 15，每期 2400 元。',
+        actions: [hide('f1', 0.1, 0.4), ...ids('c', 12).map(id => hide(id, 0.2, 0.4)), sty('tp', 0.6, { cell: 32 }), ...ids('d', 15).map((id, i) => pop(id, 0.8 + i * 0.06)),
+          pop('n3', 1.9), pop('m3', 2.1), pop('f3', 3.2), tx('m3', 5.0, '2400'), hl('m3', 5.2), ...ids('d', 15).map(id => tx(id, 5.0, '2400')), ...ids('d', 15).map(id => sty(id, 5.0, { size: 9 }))] }
+    ],
+    explore: {
+      title: '自己玩玩看：面積 120 的長方形', sub: '葳葳畫面積都是 120 平方公分的長方形。拖拉桿換長，看看寬怎麼變。',
+      label: '長', min: 0, max: AREA_L.length - 1, step: 1, init: 5, fmt: v => `${AREA_L[v]} 公分`, vh: 250,
+      draw(v, VW, VH) {
+        const Lc = AREA_L[v], Wc = 120 / Lc, u = Math.min((VW - 70) / 30, (VH - 50) / 30);
+        const w = Lc * u, h = Wc * u, x = (VW - w) / 2 + 10, y = (VH - 30 - h) / 2 + 4;
+        let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>`;
+        for (let i = 1; i < Lc; i++) s += `<line x1="${x + i * u}" y1="${y}" x2="${x + i * u}" y2="${y + h}" stroke="#93c5fd" stroke-width=".7"/>`;
+        for (let j = 1; j < Wc; j++) s += `<line x1="${x}" y1="${y + j * u}" x2="${x + w}" y2="${y + j * u}" stroke="#93c5fd" stroke-width=".7"/>`;
+        s += svgText(x + w / 2, y + h + 20, `長 ${Lc} 公分`, { size: 15, fill: BLT });
+        s += svgText(x - 8, y + h / 2 + 5, `寬 ${Wc}`, { size: 15, fill: ORT, anchor: 'end' });
+        return s;
+      },
+      reads: v => { const Lc = AREA_L[v]; return [['長', `<span class="b">${Lc}</span> 公分`], ['寬', `<span class="o">${120 / Lc}</span> 公分`], ['關係式', `<span class="g">${Lc}×${120 / Lc}＝120</span>`]]; },
+      change(a, b) { if (a === b) return ''; const la = AREA_L[a], lb = AREA_L[b]; return `長從 ${la} 變 ${lb}，寬從 ${120 / la} 變 ${120 / lb}；長×寬還是 120。`; },
+      chips: [9, 6, 5, 8], chipFmt: k => `長 ${AREA_L[k]}`
+    }
+  });
+}
+
+/* 4 商不變（南一 8-1 布題 4：鮮鮮果汁店木瓜牛奶） */
+{
+  const cups = range(6);
+  const cx = k => 60 + k * 88;
+  EPS.push({
+    title: '商不變：木瓜牛奶', short: '商不變', kind: 'main', badge: '總金額÷杯數＝65',
+    stmt: '鮮鮮果汁店賣木瓜牛奶，賣出 2 杯收 130 元、3 杯收 195 元……。總金額和杯數有什麼關係？收到 780 元，賣出幾杯？',
+    tip: '商不變：無論賣出幾杯，木瓜牛奶的單價都不變。延伸：總金額比杯數的比值就是單價，可以連到比與比值單元。',
+    answer: '總金額÷杯數＝65，780 元是 12 杯', ansShort: '12 杯',
+    formulas: [
+      { label: '1 杯多少錢', expr: '130÷2', res: '65 元' },
+      { label: '每一欄', expr: '195÷3、260÷4……455÷7', res: '65' },
+      { label: '關係式', expr: '總金額÷杯數', res: '65' },
+      { label: '賣了 780 元', expr: '780÷65', res: '12 杯' }
+    ],
+    elements: [
+      ...cups.map(k => ({ id: 'c' + k, type: 'cup', x: cx(k), y: 86, w: 46, h: 62, c: 'o' })),
+      ...cups.map(k => TAG('p' + k, cx(k) + 23, 68, '65 元', ORT, '#fff7ed', { size: 13 })),
+      L('cn', 320, 176, '2 杯 130 元', { size: 19, color: ORT }),
+      { id: 'tb', type: 'table', x: 60, y: 206, cols: 7, rows: 2, cw: 74, ch: 38 },
+      L('h1', 97, 225, '杯數', { size: 13 }), L('h2', 97, 263, '總金額（元）', { size: 11 }),
+      ...cups.flatMap(k => [L('n' + k, 171 + 74 * k, 225, String(k + 2), { color: PURT }), L('m' + k, 171 + 74 * k, 263, String(65 * (k + 2)), { color: ORT })]),
+      L('f1', 320, 310, '130÷2＝195÷3＝……＝455÷7＝65', { size: 18, bg: '#ffffff' }),
+      L('f2', 320, 360, '總金額÷杯數＝65', { size: 22, bg: '#ffffff', color: GRT }),
+      L('m', 320, 80, '賣了 780 元', { size: 20, color: ORT, bg: '#ffffff' }),
+      ...range(12).map(i => IC('q' + i, 'coin', 70 + i * 45.5, 132, { text: '65', s: 1.05 })),
+      L('qq', 320, 196, '780÷65＝12，賣出 12 杯', { size: 22, bg: '#ffffff', color: ROSE })
+    ],
+    steps: [
+      { title: '2 杯 130 元', duration: 5.5, formula: '2 杯 130 元',
+        narration: '鮮鮮果汁店賣出 2 杯木瓜牛奶，收 130 元。',
+        actions: [pop('c0', 0.2), pop('c1', 0.6), ap('cn', 1.2), ap('tb', 2.0), ap('h1', 2.2), ap('h2', 2.2), pop('n0', 2.6), pop('m0', 2.9)] },
+      { title: '一杯一杯加', duration: 8, formula: '195、260、325、390、455',
+        narration: '多賣 1 杯，就多收 65 元。',
+        actions: range(5).flatMap(i => { const d = 0.3 + i * 1.2; return [pop('c' + (i + 1), d), tx('cn', d + 0.2, `${i + 3} 杯 ${65 * (i + 3)} 元`), pop('n' + (i + 1), d + 0.4), pop('m' + (i + 1), d + 0.6)]; }) },
+      { title: '1 杯 65 元', duration: 8, formula: '總金額÷杯數＝65',
+        narration: '總金額除以杯數都是 65，1 杯 65 元。',
+        actions: [...cups.map(k => pop('p' + k, 0.2 + k * 0.2)), pop('f1', 1.8), pop('f2', 4.0), hl('f2', 5.0)] },
+      { title: '賣了 780 元', duration: 9, formula: '780÷65＝12',
+        narration: '收到 780 元，每 65 元一堆，排成 12 堆，就是 12 杯。',
+        actions: [...['cn', 'tb', 'h1', 'h2', 'f1', ...cups.flatMap(k => ['c' + k, 'p' + k, 'n' + k, 'm' + k])].map(id => hide(id, 0.1, 0.5)),
+          pop('m', 0.8), ...range(12).map(i => pop('q' + i, 1.6 + i * 0.22)), pop('qq', 4.6), hl('qq', 5.6)] }
+    ],
+    explore: {
+      title: '自己玩玩看：雜貨店的軟糖', sub: '雜貨店的軟糖每包 15 顆。拖拉桿改包數，看看總顆數怎麼變。',
+      label: '包數', min: 1, max: 12, step: 1, init: 4, fmt: v => `${v} 包`, vh: 200,
+      draw(v, VW, VH, drawn) {
+        const nr = VW < 500, c = nr ? 7 : 10, gp = nr ? 1.5 : 2, gw = 5 * (c + gp), gh = 3 * (c + gp), pad = nr ? 10 : 16;
+        const per = 6, x0 = (VW - (per * (gw + pad) - pad)) / 2;
+        let s = '';
+        for (let k = 0; k < v; k++) {
+          const gx = x0 + (k % per) * (gw + pad), gy = 24 + Math.floor(k / per) * (gh + 40);
+          s += `<g class="${k + 1 > drawn ? 'pop' : ''}"><rect x="${gx - 4}" y="${gy - 4}" width="${gw + 6}" height="${gh + 6}" rx="6" fill="#fdf2f8" stroke="#be185d" stroke-width="1.3"/>`;
+          for (let i = 0; i < 15; i++) s += `<rect x="${gx + (i % 5) * (c + gp)}" y="${gy + Math.floor(i / 5) * (c + gp)}" width="${c}" height="${c}" rx="2" fill="#f9a8d4" stroke="#be185d" stroke-width=".8"/>`;
+          s += svgText(gx + gw / 2, gy + gh + 18, `第 ${k + 1} 包`, { size: 11 }) + '</g>';
+        }
+        return s;
+      },
+      reads: v => [['包數', `<span class="b">${v}</span> 包`], ['總顆數', `<span class="o">${15 * v}</span> 顆`], ['關係式', `<span class="g">${15 * v}÷${v}＝15</span>`]],
+      change(a, b) { return a === b ? '' : `${a} 包是 ${15 * a} 顆，${b} 包是 ${15 * b} 顆；總顆數÷包數都是 15。`; },
+      chips: [2, 3, 4, 6, 10, 12], chipFmt: k => `${k} 包`
+    }
+  });
+}
+/* 5 用加法計算（南一 8-2 布題 1：美食廣場） */
+{
+  const Z = [['A', 120, ['國王牛排', '焗福福', '正義大利麵']], ['B', 320, ['小京食堂', '中大師', '阿寶鍋貼', '牛大涮涮鍋']], ['C', 520, ['壽司俠', '歐伊喜燒肉', '天原和食']]];
+  const cid = (z, i) => z + i;
+  const all = Z.flatMap(([z, , ns]) => ns.map((_, i) => cid(z, i)));
+  EPS.push({
+    title: '用加法計算：美食廣場選一間', short: '加法：美食廣場', kind: 'main', badge: '只選一間就相加',
+    stmt: '嘉玲到美食廣場吃午餐，A 區有 3 間、B 區有 4 間、C 區有 3 間餐廳，她只選一間。一共有幾種選擇？',
+    tip: '只能從幾類裡選一個時，把各類的選擇數加起來。',
+    answer: '3＋4＋3＝10，一共 10 種選擇', ansShort: '10 種',
+    formulas: [
+      { label: 'A 區', expr: '國王牛排、焗福福、正義大利麵', res: '3 種' },
+      { label: 'B 區', expr: '小京食堂、中大師、阿寶鍋貼、牛大涮涮鍋', res: '4 種' },
+      { label: 'C 區', expr: '壽司俠、歐伊喜燒肉、天原和食', res: '3 種' },
+      { label: '只選一間', expr: '3＋4＋3', res: '10 種' }
+    ],
+    elements: [
+      ...Z.map(([z, x]) => FR('fr' + z, x - 92, 92, 184, 236, { text: `${z} 區`, color: z === 'A' ? '#c2410c' : z === 'B' ? '#1d4ed8' : '#047857' })),
+      ...Z.flatMap(([z, x, ns]) => ns.map((n, i) => TAG(cid(z, i), x, 136 + 48 * i, n, z === 'A' ? ORT : z === 'B' ? BLT : GRT, '#ffffff', { size: 15 }))),
+      ...Z.map(([z, x, ns]) => L('c' + z, x, 356, `${z} 區 ${ns.length} 種`, { size: 18, color: z === 'A' ? ORT : z === 'B' ? BLT : GRT })),
+      L('sum', 320, 398, '3＋4＋3＝10', { size: 24, bg: '#ffffff', color: ROSE })
+    ],
+    steps: [
+      { title: '三區餐廳', duration: 7, formula: '只能選一間',
+        narration: '美食廣場分成三區，嘉玲只能選一間。',
+        actions: [...Z.map(([z], k) => drw('fr' + z, 0.2 + k * 0.4, 1.0)), ...all.map((id, i) => pop(id, 1.4 + i * 0.25))] },
+      { title: 'A 區 3 種', duration: 5.5, formula: 'A 區 3 種',
+        narration: 'A 區有 3 種選擇。',
+        actions: [...range(3).map(i => hl(cid('A', i), 0.3 + i * 0.7, 1.0)), pop('cA', 2.6)] },
+      { title: 'B 區和 C 區', duration: 8, formula: 'B 區 4 種、C 區 3 種',
+        narration: 'B 區有 4 種，C 區有 3 種。',
+        actions: [...range(4).map(i => hl(cid('B', i), 0.3 + i * 0.6, 1.0)), pop('cB', 2.9), ...range(3).map(i => hl(cid('C', i), 3.8 + i * 0.6, 1.0)), pop('cC', 5.8)] },
+      { title: '用加法', duration: 7, formula: '3＋4＋3＝10',
+        narration: '只選一間，就把三區加起來：3＋4＋3＝10，一共 10 種選擇。',
+        actions: [pop('sum', 0.3), ...all.map(id => hl(id, 2.0, 1.6)), hl('sum', 3.8)] }
+    ]
+  });
+}
+
+/* 6 用加法計算（南一 8-2 布題 2：河濱步道） */
+{
+  const NX = [110, 250, 390, 530], Y = 230, top = Y - 22, bot = Y + 22;
+  const A = [[0, 1, -22, '#e11d48'], [0, 2, -40, '#e11d48'], [0, 3, -58, '#e11d48'], [1, 2, 22, '#2563eb'], [1, 3, 40, '#2563eb'], [2, 3, 22, '#059669']];
+  EPS.push({
+    title: '用加法計算：河濱步道怎麼進出', short: '加法：河濱步道', kind: 'main', badge: '先分類再相加',
+    stmt: '河濱步道有 4 個出入口。爺爺從一個出入口進去，一定從後面的出入口出來。一共有幾種進出方式？',
+    tip: '先依「從哪裡進」分類，每一類算好再加起來。補充題的科學館（任一出入口進、其他出入口出）是 3＋3＋3＋3＝12，可以換數字練習。',
+    answer: '3＋2＋1＝6，一共 6 種方式', ansShort: '6 種',
+    formulas: [
+      { label: '從 1 號進', expr: '2、3、4 號出', res: '3 種' },
+      { label: '從 2 號進', expr: '3、4 號出', res: '2 種' },
+      { label: '從 3 號進', expr: '4 號出', res: '1 種' },
+      { label: '加起來', expr: '3＋2＋1（4 號在最後，不能進）', res: '6 種' }
+    ],
+    elements: [
+      LN('rd', 70, Y, 570, Y, { color: '#86efac', w: 14 }),
+      ...A.map(([a, b, d, c], k) => AR('a' + k, NX[a] + (d < 0 ? 6 : 6), d < 0 ? top : bot, NX[b] - 6, d < 0 ? top : bot, d, c)),
+      ...NX.map((x, i) => C('n' + i, x, Y, 20, { fill: '#fef9c3', stroke: '#a16207', text: String(i + 1), ts: 18 })),
+      L('cap', 320, 70, '從前面的出入口進，從後面的出入口出', { size: 15, color: MUTED }),
+      { id: 'x4', type: 'cross', x: NX[3], y: Y, s: 40 },
+      L('x4t', 585, 288, '4 號不能進', { size: 15, color: ROSE }),
+      L('c1', 150, 350, '1 號進：3 種', { size: 18, color: ROSE }),
+      L('c2', 320, 350, '2 號進：2 種', { size: 18, color: BLT }),
+      L('c3', 490, 350, '3 號進：1 種', { size: 18, color: GRT }),
+      L('sum', 320, 396, '3＋2＋1＝6', { size: 24, bg: '#ffffff', color: PURT })
+    ],
+    steps: [
+      { title: '4 個出入口', duration: 6, formula: '從前面進，從後面出',
+        narration: '河濱步道有 4 個出入口。爺爺從一個出入口進去，再從後面的出入口出來。',
+        actions: [drw('rd', 0.2, 1.4), ...NX.map((_, i) => pop('n' + i, 1.2 + i * 0.4)), ap('cap', 3.0)] },
+      { title: '從 1 號進', duration: 6, formula: '從 1 號進：3 種',
+        narration: '從 1 號進，可以從 2、3、4 號出來，有 3 種。',
+        actions: [hl('n0', 0.2), drw('a0', 0.6, 0.9), drw('a1', 1.4, 1.0), drw('a2', 2.3, 1.1), pop('c1', 3.6)] },
+      { title: '從 2 號、3 號進', duration: 9, formula: '2 號進 2 種、3 號進 1 種',
+        narration: '從 2 號進有 2 種，從 3 號進有 1 種；4 號在最後面，不能從這裡進。',
+        actions: [hl('n1', 0.2), drw('a3', 0.6, 0.9), drw('a4', 1.4, 1.0), pop('c2', 2.5), hl('n2', 3.2), drw('a5', 3.6, 0.9), pop('c3', 4.6), drw('x4', 5.6, 0.8), ap('x4t', 6.2)] },
+      { title: '加起來', duration: 7, formula: '3＋2＋1＝6',
+        narration: '把三類加起來，3＋2＋1＝6，一共 6 種方式。',
+        actions: [pop('sum', 0.3), ...range(6).map(k => hl('a' + k, 1.8 + k * 0.35, 1.2)), hl('sum', 4.4)] }
+    ]
+  });
+}
+
+/* 7 用乘法計算（南一 8-2 布題 3：上衣配褲子） */
+{
+  const SY = [110, 185, 260, 335], PY = [140, 222, 304], SC = ['b', 'o', 'g', 'v'], PC = ['t', 'k', 'p'];
+  const ln = (s, p) => LN(`l${s}${p}`, 142, SY[s], 270, PY[p], { color: '#94a3b8', w: 2.2 });
+  const dot = (s, p) => C(`d${s}${p}`, 430 + 60 * p, 135 + 50 * s, 9, { fill: COL[SC[s]][0], stroke: COL[PC[p]][1], sw: 3 });
+  EPS.push({
+    title: '用乘法計算：上衣配褲子', short: '乘法：上衣褲子', kind: 'main', badge: '每一件都能配',
+    stmt: '立奇有 1 件上衣、3 件褲子，有幾種搭配？有 2 件上衣呢？4 件上衣、3 件褲子，一共有幾種搭配的組合？',
+    tip: '一樣東西的每一種，都能和另一樣東西的每一種搭配，就用乘法；3×2 和 2×3 都對。延伸：南一親師建議提到，搭配問題是以後學排列組合的準備。',
+    answer: '4×3＝12，一共 12 種搭配', ansShort: '12 種',
+    formulas: [
+      { label: '1 件上衣', expr: '1×3', res: '3 種' },
+      { label: '2 件上衣（看上衣）', expr: '3×2', res: '6 種' },
+      { label: '2 件上衣（看褲子）', expr: '2×3', res: '6 種' },
+      { label: '4 件上衣、3 件褲子', expr: '4×3', res: '12 種' }
+    ],
+    elements: [
+      L('hs', 110, 70, '上衣', { size: 16, color: MUTED }), L('hp', 300, 70, '褲子', { size: 16, color: MUTED }),
+      ...range(4).flatMap(s => range(3).map(p => ln(s, p))),
+      ...SY.map((y, s) => IC('s' + s, 'shirt', 110, y, { c: SC[s] })),
+      ...PY.map((y, p) => IC('p' + p, 'pants', 300, y, { c: PC[p] })),
+      { id: 'tb2', type: 'table', x: 400, y: 110, cols: 3, rows: 2, cw: 60, ch: 50 },
+      { id: 'tb4', type: 'table', x: 400, y: 110, cols: 3, rows: 4, cw: 60, ch: 50 },
+      ...range(3).map(p => L('th' + p, 430 + 60 * p, 96, `褲 ${p + 1}`, { size: 13, color: COL[PC[p]][1] })),
+      ...range(4).map(s => L('tr' + s, 386, 135 + 50 * s, `衣 ${s + 1}`, { size: 13, color: COL[SC[s]][1], align: 'end' })),
+      ...range(4).flatMap(s => range(3).map(p => dot(s, p))),
+      L('k1', 200, 390, '1 件上衣配 3 件褲子：3 種', { size: 17, color: INK }),
+      L('f1', 490, 345, '3×2＝6', { size: 22, bg: '#ffffff', color: ORT }),
+      L('f2', 490, 390, '2×3＝6', { size: 22, bg: '#ffffff', color: BLT }),
+      L('f3', 490, 345, '4×3＝12', { size: 26, bg: '#ffffff', color: ROSE })
+    ],
+    steps: [
+      { title: '1 件上衣', duration: 6, formula: '1 件上衣配 3 件褲子',
+        narration: '1 件上衣配 3 件褲子，有 3 種組合。',
+        actions: [ap('hs', 0.1), ap('hp', 0.1), pop('s0', 0.3), ...range(3).map(p => pop('p' + p, 0.8 + p * 0.3)), ...range(3).map(p => drw('l0' + p, 2.0 + p * 0.5, 0.7)), ap('k1', 3.6)] },
+      { title: '2 件上衣', duration: 9, formula: '3×2＝6',
+        narration: '每件上衣都有 3 件褲子可以選，2 件上衣就是 3×2＝6 種。',
+        actions: [hide('k1', 0.1, 0.4), pop('s1', 0.3), ...range(3).map(p => drw('l1' + p, 0.9 + p * 0.4, 0.7)),
+          ap('tb2', 2.4), ...range(3).map(p => ap('th' + p, 2.6)), ap('tr0', 2.6), ap('tr1', 2.6), ...range(2).flatMap(s => range(3).map(p => pop(`d${s}${p}`, 3.0 + (s * 3 + p) * 0.25))), pop('f1', 5.0)] },
+      { title: '從褲子看', duration: 8, formula: '2×3＝6',
+        narration: '反過來看，每件褲子有 2 件上衣可以配，也是 2×3＝6 種。',
+        actions: [...range(3).flatMap(p => [hl('p' + p, 0.3 + p * 1.5, 1.3), hl(`d0${p}`, 0.3 + p * 1.5, 1.3), hl(`d1${p}`, 0.3 + p * 1.5, 1.3), sty(`l0${p}`, 0.3 + p * 1.5, { color: COL[PC[p]][1] }), sty(`l1${p}`, 0.3 + p * 1.5, { color: COL[PC[p]][1] })]), pop('f2', 5.0)] },
+      { title: '4 件上衣', duration: 9, formula: '4×3＝12',
+        narration: '4 件上衣、3 件褲子，4×3＝12 種。',
+        actions: [hide('f1', 0.1, 0.4), hide('f2', 0.1, 0.4), hide('tb2', 0.3, 0.3), ap('tb4', 0.3, 0.3), pop('s2', 0.6), pop('s3', 1.0), ...[2, 3].flatMap((s, i) => range(3).map(p => drw(`l${s}${p}`, 1.4 + i * 1.0 + p * 0.25, 0.6))),
+          ap('tr2', 2.2), ap('tr3', 2.2), ...[2, 3].flatMap((s, i) => range(3).map(p => pop(`d${s}${p}`, 3.0 + (i * 3 + p) * 0.22))), pop('f3', 4.8), hl('f3', 5.8)] }
+    ],
+    explore: {
+      title: '自己玩玩看：上衣有幾件？', sub: '褲子固定 3 件。拖拉桿改上衣的件數，看看有幾種搭配。',
+      label: '上衣', min: 1, max: 6, step: 1, init: 4, fmt: v => `${v} 件`, vh: 230,
+      draw(v, VW, VH, drawn) {
+        const nr = VW < 500, cw = nr ? 64 : 90, ch = 30, x0 = (VW - (cw * 3 + 70)) / 2 + 70, y0 = 30;
+        const PCOL = ['#0f766e', '#92400e', '#be185d'], SCOL = ['#60a5fa', '#fb923c', '#34d399', '#c4b5fd', '#fcd34d', '#f9a8d4'];
+        let s = range(3).map(p => svgText(x0 + cw * p + cw / 2, y0 - 10, `褲 ${p + 1}`, { size: 13, fill: PCOL[p] })).join('');
+        for (let r = 0; r < v; r++) {
+          s += `<g class="${r + 1 > drawn ? 'pop' : ''}">` + svgText(x0 - 12, y0 + r * ch + 20, `上衣 ${r + 1}`, { size: 13, anchor: 'end', fill: INK });
+          for (let p = 0; p < 3; p++) s += `<rect x="${x0 + cw * p}" y="${y0 + r * ch}" width="${cw}" height="${ch}" fill="#ffffff" stroke="#cbd5e1"/><circle cx="${x0 + cw * p + cw / 2}" cy="${y0 + r * ch + ch / 2}" r="8" fill="${SCOL[r]}" stroke="${PCOL[p]}" stroke-width="3"/>`;
+          s += '</g>';
+        }
+        return s;
+      },
+      reads: v => [['上衣', `<span class="b">${v}</span> 件`], ['褲子', `<span class="o">3</span> 件`], ['搭配的組合', `<span class="g">${v}×3＝${3 * v} 種</span>`]],
+      change(a, b) { return a === b ? '' : `上衣從 ${a} 件變 ${b} 件，搭配從 ${3 * a} 種變 ${3 * b} 種：每多 1 件上衣，就多 3 種。`; }
+    }
+  });
+}
+
+/* 8 用乘法計算（南一 8-2 布題 4：森林步道到神木區） */
+{
+  const FA = [100, 180, 280, 360], BA = [140, 320], Y = 230;
+  const routes = range(4).flatMap(i => range(2).map(j => [i, j]));
+  EPS.push({
+    title: '用乘法計算：走步道到神木區', short: '乘法：神木步道', kind: 'main', badge: '分段走就相乘',
+    stmt: '松琴從入口走森林步道到神木區，要先經過涼亭。入口到涼亭有 4 條步道，涼亭到神木區有 2 條步道。一共有幾種走法？',
+    tip: '路分成兩段走時，把每一段的走法乘起來；4×2 或 2×4 都可以。',
+    answer: '4×2＝8，一共 8 種走法', ansShort: '8 種',
+    formulas: [
+      { label: '入口到涼亭', expr: '步道', res: '4 條' },
+      { label: '涼亭到神木區', expr: '步道', res: '2 條' },
+      { label: '走第 1 條到涼亭', expr: '後面再選', res: '2 種' },
+      { label: '一共', expr: '4×2', res: '8 種' }
+    ],
+    elements: [
+      ...FA.map((cy, i) => AR('a' + i, 112, Y, 290, Y, 0, '#b45309', { cy, noArrow: true, sw: 4 })),
+      ...BA.map((cy, j) => AR('b' + j, 352, Y, 528, Y, 0, '#047857', { cy, noArrow: true, sw: 4 })),
+      ...FA.map((cy, i) => L('an' + i, 201, (Y + cy) / 2 - 10, String(i + 1), { size: 14, color: GOLDT, bg: '#ffffff' })),
+      ...BA.map((cy, j) => L('bn' + j, 440, (Y + cy) / 2 - 10, j ? '乙' : '甲', { size: 14, color: GRT, bg: '#ffffff' })),
+      IC('gt', 'gate', 82, Y), IC('pv', 'pavilion', 320, Y - 2), IC('tr', 'bigtree', 560, Y - 4, { s: 1.1 }),
+      L('lg', 82, Y + 46, '入口', { size: 16 }), L('lp', 320, Y + 46, '涼亭', { size: 16 }), L('lt', 560, Y + 46, '神木區', { size: 16 }),
+      L('k1', 200, 340, '入口到涼亭 4 條', { size: 17, color: GOLDT }), L('k2', 440, 340, '涼亭到神木區 2 條', { size: 17, color: GRT }),
+      L('cnt', 320, 80, '', { size: 18, color: PURT, bg: '#ffffff' }),
+      L('sum', 320, 392, '4×2＝8', { size: 26, bg: '#ffffff', color: ROSE })
+    ],
+    steps: [
+      { title: '入口到涼亭', duration: 7, formula: '入口到涼亭 4 條',
+        narration: '從入口到涼亭，有 4 條步道。',
+        actions: [ap('gt', 0.2), ap('lg', 0.2), ap('pv', 0.6), ap('lp', 0.6), ap('tr', 1.0), ap('lt', 1.0), ...range(4).flatMap(i => [drw('a' + i, 1.6 + i * 0.7, 0.8), pop('an' + i, 2.2 + i * 0.7)]), pop('k1', 4.8)] },
+      { title: '涼亭到神木區', duration: 5, formula: '涼亭到神木區 2 條',
+        narration: '從涼亭到神木區，有 2 條步道。',
+        actions: [drw('b0', 0.3, 0.8), pop('bn0', 0.9), drw('b1', 1.3, 0.8), pop('bn1', 1.9), pop('k2', 2.6)] },
+      { title: '走第 1 條', duration: 7, formula: '走第 1 條，後面有 2 種',
+        narration: '走第 1 條到涼亭，後面還有甲、乙 2 條可以選。',
+        actions: [hl('a0', 0.3, 5.5), pop('cnt', 0.3), tx('cnt', 0.3, '1 → 甲'), hl('b0', 1.2, 1.8), tx('cnt', 3.2, '1 → 乙'), hl('b1', 3.3, 1.8)] },
+      { title: '8 種走法', duration: 10, formula: '4×2＝8',
+        narration: '4 條步道，每條都接 2 條，一共 4×2＝8 種走法。',
+        actions: [...routes.flatMap(([i, j], r) => { const d = 0.3 + r * 0.8; return [hl('a' + i, d, 0.8), hl('b' + j, d, 0.8), tx('cnt', d, `第 ${r + 1} 種：${i + 1} → ${j ? '乙' : '甲'}`)]; }), pop('sum', 7.0), hl('sum', 8.0)] }
+    ]
+  });
+}
+
+/* 9 三樣一起選（南一 8-2 布題 5：好味茶店） */
+{
+  const SW = ['全糖', '半糖', '無糖'], ICE = ['正常', '少冰', '微冰', '去冰'], SYS = [130, 240, 350];
+  const leafY = (s, k) => SYS[s] + (k - 1.5) * 26;
+  const big = [...SW.map((_, s) => 'sw' + s), ...SW.map((_, s) => 'ls' + s), ...SW.flatMap((_, s) => ICE.map((_, k) => `ic${s}${k}`)), ...SW.flatMap((_, s) => ICE.map((_, k) => `li${s}${k}`)), 'f1', 'cup', 'cl', 'h2'];
+  const MX = [20, 228, 436], DR = ['紅茶', '綠茶', '奶茶'];
+  const mini = [];
+  MX.forEach((x0, m) => {
+    mini.push(TAG('mr' + m, x0 + 26, 260, DR[m], GOLDT, '#fffbeb', { size: 15 }));
+    SW.forEach((_, s) => {
+      const sy = 200 + s * 60;
+      mini.push(LN(`ml${m}${s}`, x0 + 52, 260, x0 + 96, sy, { color: '#a8a29e', w: 1.6 }), C(`ms${m}${s}`, x0 + 100, sy, 6, { fill: '#fde68a', stroke: '#b45309', sw: 1.5 }));
+      ICE.forEach((_, k) => { const ly = sy + (k - 1.5) * 13; mini.push(LN(`mk${m}${s}${k}`, x0 + 106, sy, x0 + 146, ly, { color: '#cbd5e1', w: 1.2 }), C(`mi${m}${s}${k}`, x0 + 150, ly, 4, { fill: '#bae6fd', stroke: '#0369a1', sw: 1.2 })); });
+    });
+    mini.push(L('mc' + m, x0 + 100, 314 + 30, '12 種', { size: 15, color: BLT }));
+  });
+  const miniIds = mini.map(e => e.id);
+  EPS.push({
+    title: '三樣一起選：飲料的甜度和冰量', short: '三樣一起選', kind: 'main', badge: '每一樣的選擇數連乘',
+    stmt: '好味茶店的紅茶，甜度有全糖、半糖、無糖，冰量有正常、少冰、微冰、去冰。吉鈴點一杯紅茶有幾種點法？如果飲料還能選紅茶、綠茶、奶茶呢？',
+    tip: '三樣都要選時，把三樣的選擇數連乘。試試看：翰佑的套餐有主餐 4 種、甜點 3 種、飲料 2 種，4×3×2＝24 種。',
+    answer: '紅茶 3×4＝12 種；三種飲料 3×3×4＝36 種', ansShort: '12 種、36 種',
+    formulas: [
+      { label: '甜度', expr: '全糖、半糖、無糖', res: '3 種' },
+      { label: '冰量', expr: '正常、少冰、微冰、去冰', res: '4 種' },
+      { label: '一杯紅茶', expr: '3×4', res: '12 種' },
+      { label: '飲料也要選', expr: '3×3×4', res: '36 種' }
+    ],
+    elements: [
+      { id: 'cup', type: 'cup', x: 38, y: 210, w: 46, h: 60, c: 'k' }, L('cl', 61, 290, '紅茶', { size: 16, color: GOLDT }),
+      ...SW.map((_, s) => LN('ls' + s, 92, 240, 186, SYS[s], { color: '#a8a29e', w: 2 })),
+      ...SW.map((n, s) => TAG('sw' + s, 220, SYS[s], n, GOLDT, '#fffbeb', { size: 15 })),
+      ...SW.flatMap((_, s) => ICE.map((_, k) => LN(`li${s}${k}`, 254, SYS[s], 340, leafY(s, k), { color: '#cbd5e1', w: 1.6 }))),
+      ...SW.flatMap((_, s) => ICE.map((n, k) => L(`ic${s}${k}`, 346, leafY(s, k), n, { size: 13, color: '#0369a1', align: 'start' }))),
+      L('h2', 470, 70, '冰量 4 種', { size: 16, color: '#0369a1' }),
+      L('f1', 510, 240, '3×4＝12 種', { size: 24, bg: '#ffffff', color: ROSE }),
+      ...mini,
+      L('mt', 320, 140, '先選飲料：紅茶、綠茶、奶茶', { size: 17, color: GOLDT }),
+      L('f2', 320, 388, '3×3×4＝36 種', { size: 26, bg: '#ffffff', color: ROSE }),
+      TAG('f3', 320, 92, '試試看：套餐 4×3×2＝24 種', PURT, '#f5f3ff', { size: 15 })
+    ],
+    steps: [
+      { title: '甜度和冰量', duration: 6.5, formula: '甜度 3 種、冰量 4 種',
+        narration: '一杯紅茶，甜度有 3 種，冰量有 4 種。',
+        actions: [pop('cup', 0.2), ap('cl', 0.6), ...SW.map((_, s) => pop('sw' + s, 1.2 + s * 0.4)), ap('h2', 2.8)] },
+      { title: '長出樹狀圖', duration: 9, formula: '3×4＝12',
+        narration: '每種甜度都能配 4 種冰量，3×4＝12 種。',
+        actions: [...SW.map((_, s) => drw('ls' + s, 0.2 + s * 0.3, 0.6)), ...SW.flatMap((_, s) => ICE.flatMap((_, k) => [drw(`li${s}${k}`, 1.4 + s * 1.3 + k * 0.25, 0.4), ap(`ic${s}${k}`, 1.6 + s * 1.3 + k * 0.25, 0.4)])), pop('f1', 5.8)] },
+      { title: '還要選飲料', duration: 8.5, formula: '飲料 3 種，每種 12 種',
+        narration: '如果幫姐姐外帶，還要先選飲料：紅茶、綠茶、奶茶，每一種都有 12 種點法。',
+        actions: [...big.map(id => hide(id, 0.1, 0.6)), ap('mt', 0.8), ...range(3).flatMap(m => miniIds.filter(id => id.slice(2, 3) === String(m) && !/^m[ct]/.test(id) || id === 'mr' + m).map(id => ap(id, 1.2 + m * 1.2, 0.6))), ...range(3).map(m => pop('mc' + m, 2.0 + m * 1.2))] },
+      { title: '三樣連乘', duration: 8, formula: '3×3×4＝36',
+        narration: '3 種飲料、3 種甜度、4 種冰量，3×3×4＝36 種。',
+        actions: [pop('f2', 0.3), hl('f2', 1.4), pop('f3', 4.0)] }
+    ]
+  });
+}
+
+/* 10 組成二位數：不能重複（南一 8-2 布題 6） */
+{
+  const CX = [180, 260, 340, 420], D = ['0', '1', '2', '3'];
+  const nums = [[1, ['0', '2', '3']], [2, ['0', '1', '3']], [3, ['0', '1', '2']]];
+  EPS.push({
+    title: '組成二位數：數字不能重複', short: '二位數不重複', kind: 'main', badge: '十位不能是 0',
+    stmt: '用 0、1、2、3 四張數字卡組成二位數，數字不能重複。一共可以組成幾個不同的二位數？',
+    tip: '先決定有限制的位置（十位不能是 0），再看下一個位置還剩幾種。',
+    answer: '3×3＝9，一共 9 個', ansShort: '9 個',
+    formulas: [
+      { label: '十位', expr: '1、2、3（不能是 0）', res: '3 種' },
+      { label: '十位是 1', expr: '個位 0、2、3：10、12、13', res: '3 種' },
+      { label: '十位是 2、3', expr: '20、21、23；30、31、32', res: '各 3 種' },
+      { label: '一共', expr: '3＋3＋3＝3×3', res: '9 個' }
+    ],
+    elements: [
+      ...D.map((d, i) => CARD('c' + i, CX[i], 100, d)),
+      R('st', 190, 190, 80, 90, { dash: '6 5', stroke: '#6366f1', sw: 2.2, rx: 10, fill: '#eef2ff' }),
+      R('so', 290, 190, 80, 90, { dash: '6 5', stroke: '#6366f1', sw: 2.2, rx: 10, fill: '#eef2ff' }),
+      L('lt', 230, 302, '十位', { size: 16, color: '#4338ca' }), L('lo', 330, 302, '個位', { size: 16, color: '#4338ca' }),
+      L('vt', 230, 235, '', { size: 40, color: '#312e81' }), L('vo', 330, 235, '', { size: 40, color: ORT }),
+      { id: 'xs', type: 'cross', x: 230, y: 235, s: 54 },
+      L('k1', 230, 345, '十位：1、2、3，3 種', { size: 17, color: '#4338ca' }),
+      ...nums.flatMap(([t, os], r) => os.map((o, c) => L(`m${r}${c}`, 440 + c * 60, 180 + r * 50, `${t}${o}`, { size: 24, color: INK }))),
+      L('f1', 500, 345, '3＋3＋3＝9', { size: 22, bg: '#ffffff', color: ROSE })
+    ],
+    steps: [
+      { title: '四張數字卡', duration: 5.5, formula: '0、1、2、3，不能重複',
+        narration: '用 0、1、2、3 組成二位數，數字不能重複。',
+        actions: [...D.map((_, i) => pop('c' + i, 0.2 + i * 0.35)), drw('st', 1.8, 0.8), drw('so', 2.2, 0.8), ap('lt', 2.6), ap('lo', 2.8)] },
+      { title: '十位不能是 0', duration: 8, formula: '十位只有 3 種',
+        narration: '0 放在十位就不是二位數了，所以十位只有 1、2、3 三種。',
+        actions: [mv('c0', 0.3, 1.0, 50, 135), drw('xs', 1.5, 0.6), mv('c0', 2.6, 0.9, -50, -135), hide('xs', 2.6, 0.5), ...[1, 2, 3].map(i => hl('c' + i, 3.8, 1.6)), pop('k1', 4.4)] },
+      { title: '十位是 1、2、3', duration: 12, formula: '每種十位，個位剩 3 種',
+        narration: '十位是 1 時，個位剩 0、2、3，有 3 種；十位是 2、3 時也一樣各 3 種。',
+        actions: nums.flatMap(([t, os], r) => { const d = 0.3 + r * 3.6; return [ap('vt', d, 0.3), tx('vt', d, String(t)), ap('vo', d + 0.6, 0.3), ...os.flatMap((o, c) => [tx('vo', d + 0.6 + c * 0.9, o), pop(`m${r}${c}`, d + 0.8 + c * 0.9)])]; }) },
+      { title: '3×3＝9', duration: 7.5, formula: '3×3＝9',
+        narration: '每種十位都有 3 種個位，3＋3＋3 也可以寫成 3×3＝9，一共 9 個。',
+        actions: [hide('k1', 0.1, 0.4), pop('f1', 0.4), ...range(3).flatMap(r => range(3).map(c => hl(`m${r}${c}`, 1.2 + r * 0.6, 1.0))), tx('f1', 3.4, '3×3＝9'), hl('f1', 3.6)] }
+    ]
+  });
+}
+
+/* 11 組成二位數：能重複（南一 8-2 布題 7） */
+{
+  const D = [1, 2, 3, 5], X0 = 340, Y0 = 160, CW = 62, CH = 44;
+  EPS.push({
+    title: '組成二位數：能重複、奇數和偶數', short: '二位數能重複', kind: 'main', badge: '奇數、偶數看個位',
+    stmt: '用 1、2、3、5 四張數字卡組成二位數，數字可以重複使用。一共可以組成幾個二位數？其中奇數有幾個？偶數有幾個？',
+    tip: '奇數、偶數看個位數字：個位是 1、3、5 是奇數，個位是 2 是偶數。',
+    answer: '全部 4×4＝16 個，奇數 4×3＝12 個，偶數 4×1＝4 個', ansShort: '16、12、4 個',
+    formulas: [
+      { label: '全部', expr: '十位 4 種 × 個位 4 種', res: '16 個' },
+      { label: '奇數', expr: '個位 1、3、5：4×3', res: '12 個' },
+      { label: '偶數', expr: '個位 2：4×1', res: '4 個' },
+      { label: '對一對', expr: '12＋4', res: '16 個' }
+    ],
+    elements: [
+      ...D.map((d, i) => R('cb' + i, 66 + i * 72, 72, 60, 68, { rx: 10, fill: '#e0e7ff', stroke: '#818cf8', sw: 1.6 })),
+      ...D.map((d, i) => CARD('c' + i, 90 + i * 72, 100, String(d))),
+      L('cap', 200, 180, '每張卡都可以重複用', { size: 15, color: MUTED }),
+      { id: 'tb', type: 'table', x: X0, y: Y0, cols: 4, rows: 4, cw: CW, ch: CH },
+      L('hc', X0 + 2 * CW, Y0 - 34, '個位', { size: 14, color: ORT }), L('hr', X0 - 16, Y0 + CH * 4 + 18, '十位', { size: 14, color: '#4338ca' }),
+      ...D.map((d, j) => L('ho' + j, X0 + CW * j + CW / 2, Y0 - 12, String(d), { size: 16, color: ORT })),
+      ...D.map((d, i) => L('ht' + i, X0 - 16, Y0 + CH * i + CH / 2, String(d), { size: 16, color: '#4338ca' })),
+      ...D.flatMap((t, i) => D.map((o, j) => L(`n${i}${j}`, X0 + CW * j + CW / 2, Y0 + CH * i + CH / 2, `${t}${o}`, { size: 18, color: INK }))),
+      ...[0, 2, 3].map(j => FR('fo' + j, X0 + CW * j + 3, Y0 + 3, CW - 6, CH * 4 - 6, { color: '#e11d48', sw: 3 })),
+      FR('fe', X0 + CW + 3, Y0 + 3, CW - 6, CH * 4 - 6, { color: '#2563eb', sw: 3 }),
+      L('f1', 170, 230, '4×4＝16', { size: 22, bg: '#ffffff', color: PURT }),
+      L('f2', 170, 282, '奇數：4×3＝12', { size: 20, bg: '#ffffff', color: ROSE }),
+      L('f3', 170, 332, '偶數：4×1＝4', { size: 20, bg: '#ffffff', color: BLT }),
+      L('f4', 170, 382, '12＋4＝16', { size: 20, bg: '#ffffff', color: GRT })
+    ],
+    steps: [
+      { title: '可以重複', duration: 6, formula: '1、2、3、5，可以重複',
+        narration: '用 1、2、3、5 組成二位數，數字可以重複使用。',
+        actions: [...D.map((_, i) => pop('c' + i, 0.2 + i * 0.35)), ...D.map((_, i) => ap('cb' + i, 1.8 + i * 0.2)), ap('cap', 2.8)] },
+      { title: '4×4＝16', duration: 10, formula: '4×4＝16',
+        narration: '十位有 4 種，個位也有 4 種，4×4＝16，一共 16 個。',
+        actions: [ap('tb', 0.2), ap('hc', 0.4), ap('hr', 0.4), ...D.map((_, j) => ap('ho' + j, 0.5)), ...D.map((_, i) => ap('ht' + i, 0.5)),
+          ...D.flatMap((_, i) => D.map((_, j) => pop(`n${i}${j}`, 1.2 + (i * 4 + j) * 0.3))), pop('f1', 6.4)] },
+      { title: '奇數', duration: 7.5, formula: '4×3＝12',
+        narration: '要奇數，個位只能是 1、3、5，4×3＝12 個。',
+        actions: [...[0, 2, 3].map((j, k) => drw('fo' + j, 0.3 + k * 0.5, 0.8)), ...[0, 2, 3].flatMap(j => D.map((_, i) => hl(`n${i}${j}`, 2.0, 1.4))), pop('f2', 3.6)] },
+      { title: '偶數', duration: 8, formula: '4×1＝4',
+        narration: '要偶數，個位只能是 2，4×1＝4 個；12 加 4 剛好是 16。',
+        actions: [drw('fe', 0.3, 0.8), ...D.map((_, i) => hl(`n${i}1`, 1.2, 1.4)), pop('f3', 2.4), pop('f4', 4.4), hl('f4', 5.2)] }
+    ]
+  });
+}
+/* 12 規律：餐桌和椅子（南一 8-3 布題 1） */
+{
+  const X0 = 110, TW = 70, TY = 210, TH = 44;
+  const tbl = (id, x) => R(id, x, TY, TW, TH, { fill: '#fde68a', stroke: '#92400e', sw: 2, rx: 4 });
+  const chairs = (k, x) => [R(`u${k}a`, x + 10, TY - 20, 20, 14, { fill: '#93c5fd', stroke: BLT, rx: 4 }), R(`u${k}b`, x + 40, TY - 20, 20, 14, { fill: '#93c5fd', stroke: BLT, rx: 4 }),
+    R(`d${k}a`, x + 10, TY + TH + 6, 20, 14, { fill: '#93c5fd', stroke: BLT, rx: 4 }), R(`d${k}b`, x + 40, TY + TH + 6, 20, 14, { fill: '#93c5fd', stroke: BLT, rx: 4 })];
+  const ch = k => [`u${k}a`, `u${k}b`, `d${k}a`, `d${k}b`];
+  const XL = 370;
+  EPS.push({
+    title: '規律：餐桌和椅子', short: '餐桌和椅子', kind: 'main', badge: '先把問題簡化',
+    stmt: '吉雅公司把方形餐桌橫著排成一排，每邊坐 1 人，上下各有椅子，兩端各 1 張。排 20 張餐桌，一共要幾張椅子？',
+    tip: '先把問題簡化，找到規律，再回到原問題。課本說還有其他算法，可以請學生發表。',
+    answer: '4×20＋2＝82，要 82 張椅子', ansShort: '82 張',
+    formulas: [
+      { label: '2 張餐桌', expr: '4×2＋2', res: '10 張' },
+      { label: '3 張餐桌', expr: '4×3＋2', res: '14 張' },
+      { label: '規律', expr: '4×桌數＋2', res: '總椅子數' },
+      { label: '20 張餐桌', expr: '4×20＋2', res: '82 張' }
+    ],
+    elements: [
+      tbl('t0', X0), tbl('t1', X0 + TW), tbl('t2', X0 + 2 * TW), tbl('tl', XL),
+      ...chairs(0, X0), ...chairs(1, X0 + TW), ...chairs(2, X0 + 2 * TW), ...chairs(9, XL),
+      R('el', X0 - 20, TY + 11, 14, 22, { fill: '#fca5a5', stroke: '#b91c1c', rx: 4 }),
+      R('er', X0 + 2 * TW + 6, TY + 11, 14, 22, { fill: '#fca5a5', stroke: '#b91c1c', rx: 4 }),
+      L('dots', 345, TY + 22, '……', { size: 22, color: MUTED }),
+      L('tlt', XL + TW / 2, TY - 40, '第 20 張', { size: 15, color: GOLDT }),
+      L('k1', 320, 320, '2 張餐桌：10 張椅子', { size: 19, color: INK }),
+      L('f1', 320, 365, '4×3＋2＝14', { size: 22, bg: '#ffffff', color: ROSE }),
+      FR('fu', X0 + 4, TY - 26, 3 * TW - 8, 26, { color: '#2563eb', sw: 2.6, text: '上下：4×桌數' }),
+      FR('fd', X0 + 4, TY + TH, 3 * TW - 8, 26, { color: '#2563eb', sw: 2.6 }),
+      FR('fl', X0 - 25, TY + 6, 24, 32, { color: '#e11d48', sw: 2.6 }),
+      FR('fr', X0 + 3 * TW + 1, TY + 6, 24, 32, { color: '#e11d48', sw: 2.6 }),
+      L('k3', 320, 320, '上下 4×桌數，兩端再加 2 張', { size: 19, color: INK }),
+      L('f2', 320, 365, '4×20＋2＝82', { size: 26, bg: '#ffffff', color: ROSE })
+    ],
+    steps: [
+      { title: '先看 2 張', duration: 7, formula: '2 張餐桌：10 張椅子',
+        narration: '餐桌橫著排，先把問題簡化，看 2 張：上下各 4 張、兩端各 1 張，一共 10 張椅子。',
+        actions: [pop('t0', 0.2), pop('t1', 0.5), ...[...ch(0), ...ch(1)].map((id, i) => pop(id, 1.2 + i * 0.25)), pop('el', 3.4), pop('er', 3.6), ap('k1', 4.2)] },
+      { title: '多 1 張餐桌', duration: 8, formula: '4×3＋2＝14',
+        narration: '多排 1 張餐桌，就多 4 張椅子：4×3＋2＝14。',
+        actions: [hide('k1', 0.1, 0.4), mv('er', 0.4, 0.8, TW, 0), pop('t2', 0.9), ...ch(2).map((id, i) => pop(id, 1.5 + i * 0.3)), ...ch(2).map(id => hl(id, 3.0, 1.6)), pop('f1', 4.2)] },
+      { title: '找出規律', duration: 8, formula: '總椅子數＝4×桌數＋2',
+        narration: '上下的椅子是 4×桌數，再加左右兩端的 2 張。',
+        actions: [hide('f1', 0.1, 0.4), drw('fu', 0.3, 1.0), drw('fd', 0.6, 1.0), drw('fl', 2.2, 0.6), drw('fr', 2.4, 0.6), pop('k3', 3.2)] },
+      { title: '回到原問題', duration: 9, formula: '4×20＋2＝82',
+        narration: '回到原問題，20 張餐桌：4×20＋2＝82，要 82 張椅子。',
+        actions: [...['fu', 'fd', 'fl', 'fr', 'k3'].map(id => hide(id, 0.1, 0.4)), mv('er', 0.6, 1.0, 120, 0), pop('dots', 1.2), pop('tl', 1.6), ...ch(9).map((id, i) => pop(id, 2.0 + i * 0.2)), ap('tlt', 2.4), pop('f2', 3.8), hl('f2', 4.8)] }
+    ],
+    explore: {
+      title: '自己玩玩看：排幾張餐桌？', sub: '拖拉桿改餐桌張數，看看要幾張椅子。',
+      label: '餐桌', min: 1, max: 20, step: 1, init: 5, fmt: v => `${v} 張`, vh: 170,
+      draw(v, VW, VH) {
+        const tw = Math.min(64, (VW - 60) / v), th = Math.min(40, tw * 0.75), x0 = (VW - tw * v) / 2, y = 60, cw = Math.max(4, tw * 0.28), chh = Math.max(4, Math.min(12, tw * 0.2));
+        let s = '';
+        for (let k = 0; k < v; k++) {
+          const x = x0 + k * tw;
+          s += `<rect x="${x}" y="${y}" width="${tw}" height="${th}" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>`;
+          for (const f of [0.15, 0.57]) s += `<rect x="${x + tw * f}" y="${y - chh - 4}" width="${cw}" height="${chh}" rx="2" fill="#93c5fd" stroke="#1d4ed8"/><rect x="${x + tw * f}" y="${y + th + 4}" width="${cw}" height="${chh}" rx="2" fill="#93c5fd" stroke="#1d4ed8"/>`;
+        }
+        s += `<rect x="${x0 - 14}" y="${y + th / 2 - 9}" width="10" height="18" rx="2" fill="#fca5a5" stroke="#b91c1c"/><rect x="${x0 + tw * v + 4}" y="${y + th / 2 - 9}" width="10" height="18" rx="2" fill="#fca5a5" stroke="#b91c1c"/>`;
+        return s + svgText(VW / 2, y + th + 50, `4×${v}＋2＝${4 * v + 2}`, { size: 18, fill: GRT });
+      },
+      reads: v => [['餐桌', `<span class="o">${v}</span> 張`], ['椅子', `<span class="b">${4 * v + 2}</span> 張`], ['算式', `<span class="g">4×${v}＋2＝${4 * v + 2}</span>`]],
+      change(a, b) { return a === b ? '' : `餐桌從 ${a} 張變 ${b} 張，椅子從 ${4 * a + 2} 張變 ${4 * b + 2} 張：每多 1 張餐桌就多 4 張椅子。`; },
+      chips: [2, 3, 10, 20], chipFmt: k => `${k} 張`
+    }
+  });
+}
+
+/* 13 規律：相連的正三角形（南一 8-3 布題 2：棉花棒） */
+{
+  const S = 70, X = 70, Y = 270, H = S * 0.866;
+  const B = i => [X + S * i, Y], T = i => [X + S / 2 + S * i, Y - H];
+  const SEG = [[B(0), B(1)], [B(0), T(0)], [T(0), B(1)], [T(0), T(1)], [B(1), T(1)], [B(1), B(2)], [T(1), B(2)], [T(1), T(2)], [B(2), T(2)]];
+  const tri = [[0, 1, 2], [3, 4], [5, 6], [7, 8]];
+  const st = (id, [a, b]) => LN(id, a[0], a[1], b[0], b[1], { color: '#c08a3e', w: 7 });
+  const rows = ['3', '3＋2×1', '3＋2×2', '3＋2×3'];
+  EPS.push({
+    title: '規律：相連的正三角形', short: '相連三角形', kind: 'main', badge: '列表找規律',
+    stmt: '麗美用棉花棒排出相連的正三角形，1 個正三角形要 3 根。排 28 個相連的正三角形，要用幾根棉花棒？',
+    tip: '找規律可以列表，也可以直接看圖。課本兩種算法都可以。',
+    answer: '3＋2×(28－1)＝57，要 57 根', ansShort: '57 根',
+    formulas: [
+      { label: '1 個', expr: '3', res: '3 根' },
+      { label: '每多 1 個', expr: '再多 2 根', res: '＋2' },
+      { label: '28 個（列表）', expr: '3＋2×(28－1)', res: '57 根' },
+      { label: '28 個（看圖）', expr: '1＋2×28', res: '57 根' }
+    ],
+    elements: [
+      ...SEG.map((sg, k) => st('s' + k, sg)),
+      { id: 'tb', type: 'table', x: 370, y: 92, cols: 2, rows: 5, cw: 115, ch: 36 },
+      L('h1', 427, 110, '三角形個數', { size: 13 }), L('h2', 542, 110, '棉花棒根數', { size: 13 }),
+      ...rows.flatMap((r, i) => [L('n' + i, 427, 146 + i * 36, String(i + 1), { color: PURT }), L('m' + i, 542, 146 + i * 36, r, { color: GOLDT, size: 15 })]),
+      L('f1', 320, 340, '3＋2×(28－1)＝57', { size: 24, bg: '#ffffff', color: ROSE }),
+      TAG('b1', 140, 390, '第 1 個：3 根', GOLDT, '#fffbeb', { size: 14 }),
+      TAG('b2', 320, 390, '後面還有 28－1 個', PURT, '#f5f3ff', { size: 14 }),
+      TAG('b3', 500, 390, '每個多 2 根', BLT, '#eff6ff', { size: 14 }),
+      L('f2', 320, 340, '1＋2×28＝57', { size: 24, bg: '#ffffff', color: GRT }),
+      TAG('c1', 320, 390, '先拿出第 1 根，每個三角形剛好 2 根', GRT, '#ecfdf5', { size: 15 })
+    ],
+    steps: [
+      { title: '1 個三角形', duration: 5.5, formula: '1 個：3 根',
+        narration: '1 個正三角形要 3 根棉花棒。',
+        actions: [drw('s0', 0.3, 0.6), drw('s1', 0.9, 0.6), drw('s2', 1.5, 0.6), ap('tb', 2.4), ap('h1', 2.6), ap('h2', 2.6), pop('n0', 3.0), pop('m0', 3.2)] },
+      { title: '每多 1 個', duration: 9, formula: '每多 1 個，多 2 根',
+        narration: '每多排 1 個三角形，就多 2 根：3、3＋2×1、3＋2×2、3＋2×3。',
+        actions: tri.slice(1).flatMap((t, i) => { const d = 0.3 + i * 2.2; return [...t.map((k, j) => drw('s' + k, d + j * 0.5, 0.5)), ...t.map(k => hl('s' + k, d + 1.0, 1.0)), pop('n' + (i + 1), d + 1.2), pop('m' + (i + 1), d + 1.4)]; }) },
+      { title: '28 個三角形', duration: 9, formula: '3＋2×(28－1)＝57',
+        narration: '第 1 個用 3 根，後面還有 28－1 個，每個多 2 根，3＋2×(28－1)＝57。',
+        actions: [pop('f1', 0.3), pop('b1', 2.0), pop('b2', 3.4), pop('b3', 4.8), hl('f1', 6.2)] },
+      { title: '看圖也能算', duration: 9, formula: '1＋2×28＝57',
+        narration: '也可以先拿出第 1 根，每個三角形剛好 2 根：1＋2×28＝57。',
+        actions: [...['f1', 'b1', 'b2', 'b3'].map(id => hide(id, 0.1, 0.4)), sty('s1', 0.5, { color: '#e11d48' }), mv('s1', 0.5, 0.8, -22, 0), ...tri.map((t, i) => t.filter(k => k !== 1)).flatMap((t, i) => t.map(k => hl('s' + k, 1.6 + i * 0.7, 0.9))), pop('f2', 4.6), pop('c1', 5.4)] }
+    ],
+    explore: {
+      title: '自己玩玩看：排幾個三角形？', sub: '拖拉桿改三角形的個數，看看要幾根棉花棒。',
+      label: '三角形', min: 1, max: 30, step: 1, init: 5, fmt: v => `${v} 個`, vh: 170,
+      draw(v, VW, VH) {
+        const nb = Math.ceil(v / 2), w = nb + (v % 2 ? 0 : 0.5), s0 = Math.min(64, (VW - 40) / w), h = s0 * 0.866, x0 = (VW - w * s0) / 2, y0 = 30 + h;
+        const Bp = i => [x0 + s0 * i, y0], Tp = i => [x0 + s0 / 2 + s0 * i, y0 - h];
+        const segs = [[Bp(0), Bp(1)], [Bp(0), Tp(0)], [Tp(0), Bp(1)]];
+        for (let k = 2; k <= v; k++) { const i = Math.floor((k - 1) / 2); if (k % 2 === 0) segs.push([Tp(i), Tp(i + 1)], [Bp(i + 1), Tp(i + 1)]); else segs.push([Bp(i), Bp(i + 1)], [Tp(i), Bp(i + 1)]); }
+        const sw = Math.max(2.5, Math.min(6, s0 / 10));
+        let s = segs.map(([a, b]) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#c08a3e" stroke-width="${sw}" stroke-linecap="round"/>`).join('');
+        return s + svgText(VW / 2, y0 + 50, `3＋2×(${v}－1)＝${2 * v + 1}`, { size: 18, fill: GRT });
+      },
+      reads: v => [['三角形', `<span class="o">${v}</span> 個`], ['棉花棒', `<span class="b">${2 * v + 1}</span> 根`], ['另一種算法', `<span class="g">1＋2×${v}＝${2 * v + 1}</span>`]],
+      change(a, b) { return a === b ? '' : `三角形從 ${a} 個變 ${b} 個，棉花棒從 ${2 * a + 1} 根變 ${2 * b + 1} 根：每多 1 個就多 2 根。`; },
+      chips: [1, 4, 10, 28], chipFmt: k => `${k} 個`
+    }
+  });
+}
+
+/* 14 規律：火車座位號碼（南一 8-3 布題 3） */
+{
+  const CXs = [150, 230, 350, 430], POS = ['左窗', '左道', '右道', '右窗'], OFF = [1, 3, 4, 2], RY = [120, 172, 224];
+  const num = (r, j) => 4 * r + OFF[j];
+  const REM = ['餘 1', '餘 3', '整除', '餘 2'];
+  const seat = (r, j) => R(`q${r}${j}`, CXs[j] - 34, RY[r], 68, 42, { fill: j === 0 || j === 3 ? '#e0f2fe' : '#f1f5f9', stroke: '#64748b', rx: 8, text: String(num(r, j)), ts: 18 });
+  EPS.push({
+    title: '規律：火車座位號碼', short: '火車座位', kind: 'main', badge: '看商和餘數',
+    stmt: '火車每一橫列有 4 個座位，號碼照圖排。雪卿的車票是 36 號，心怡是 43 號，她們各坐在第幾列？靠窗還是靠走道？',
+    tip: '用號碼除以 4：從商判斷第幾列，從餘數判斷位置。教師頁提醒：學生若寫 12÷4＝2……4，讓每個位置的判斷方法一樣，也要肯定。',
+    answer: '36 號在第 9 列右道（靠走道），43 號在第 11 列左道（靠走道）', ansShort: '第 9 列、第 11 列',
+    formulas: [
+      { label: '左窗、左道', expr: '÷4 餘 1、餘 3', res: '商＋1 列' },
+      { label: '右道、右窗', expr: '÷4 整除、餘 2', res: '整除看商，餘 2 商＋1' },
+      { label: '雪卿 36 號', expr: '36÷4＝9……0', res: '第 9 列右道' },
+      { label: '心怡 43 號', expr: '43÷4＝10……3', res: '第 11 列左道' }
+    ],
+    elements: [
+      ...POS.map((p, j) => L('h' + j, CXs[j], 100, p, { size: 15, color: j === 0 || j === 3 ? '#0369a1' : MUTED })),
+      L('aisle', 290, 196, '走道', { size: 14, color: '#94a3b8' }),
+      ...RY.map((y, r) => L('rl' + r, 104, y + 21, `第 ${r + 1} 列`, { size: 14, color: MUTED, align: 'end' })),
+      ...RY.flatMap((_, r) => range(4).map(j => seat(r, j))),
+      L('rmL', 104, 296, '除以 4', { size: 14, color: MUTED, align: 'end' }),
+      ...REM.map((t, j) => TAG('rm' + j, CXs[j], 296, t, j === 2 ? GRT : PURT, '#ffffff', { size: 14 })),
+      L('k1', 320, 340, '右道：商就是第幾列', { size: 18, color: GRT }),
+      L('k2', 320, 378, '其他位置：商＋1 就是第幾列', { size: 18, color: PURT }),
+      IC('tk0', 'ticket', 555, 142, { text: '36' }), IC('tk1', 'ticket', 555, 245, { text: '43' }),
+      L('a1', 320, 340, '36÷4＝9……0 → 第 9 列右道', { size: 19, bg: '#ffffff', color: ROSE }),
+      L('a2', 320, 384, '43÷4＝10……3 → 第 11 列左道', { size: 19, bg: '#ffffff', color: BLT })
+    ],
+    steps: [
+      { title: '座位怎麼排', duration: 7, formula: '一橫列 4 個座位',
+        narration: '一橫列有 4 個座位，號碼是這樣排的。',
+        actions: [...POS.map((_, j) => ap('h' + j, 0.2 + j * 0.2)), ap('aisle', 1.0), ...RY.flatMap((_, r) => [ap('rl' + r, 1.2 + r * 1.0), ...range(4).map(j => pop(`q${r}${j}`, 1.3 + r * 1.0 + j * 0.2))])] },
+      { title: '除以 4 的餘數', duration: 10, formula: '餘 1、餘 3、整除、餘 2',
+        narration: '左窗都餘 1，左道都餘 3，右道剛好整除，右窗都餘 2。',
+        actions: range(4).flatMap(j => [...RY.map((_, r) => hl(`q${r}${j}`, 0.3 + j * 2.0, 1.6)), pop('rm' + j, 0.6 + j * 2.0)]).concat([ap('rmL', 0.4)]) },
+      { title: '商和列數', duration: 8.5, formula: '右道看商，其他商＋1',
+        narration: '右道的商就是第幾列，其他位置要把商加 1。',
+        actions: [pop('k1', 0.3), hl('q22', 1.0, 1.6), pop('k2', 3.0), hl('q20', 3.8, 1.6), hl('q21', 3.8, 1.6)] },
+      { title: '雪卿和心怡', duration: 11, formula: '36÷4＝9……0、43÷4＝10……3',
+        narration: '雪卿 36 號，36÷4＝9，整除，坐第 9 列右道；心怡 43 號，43÷4＝10 餘 3，坐第 11 列左道。',
+        actions: [...['k1', 'k2', 'rmL', ...range(4).map(j => 'rm' + j)].map(id => hide(id, 0.1, 0.4)), pop('tk0', 0.5), pop('tk1', 0.9),
+          tx('rl0', 1.6, '第 9 列'), ...range(4).map(j => tx(`q0${j}`, 1.6, String(num(8, j)))), tx('rl1', 1.6, '……'), ...range(4).map(j => hide(`q1${j}`, 1.4, 0.4)),
+          tx('rl2', 1.6, '第 11 列'), ...range(4).map(j => tx(`q2${j}`, 1.6, String(num(10, j)))),
+          pop('a1', 2.6), hl('q02', 3.2, 2.0), hl('tk0', 3.2, 2.0), pop('a2', 5.8), hl('q21', 6.4, 2.0), hl('tk1', 6.4, 2.0)] }
+    ],
+    explore: {
+      title: '自己玩玩看：幾號在哪裡？', sub: '拖拉桿改座位號碼，看看在第幾列、靠窗還是靠走道。',
+      label: '號碼', min: 1, max: 60, step: 1, init: 36, fmt: v => `${v} 號`, vh: 200,
+      draw(v, VW, VH) {
+        const nr = VW < 500, row = Math.ceil(v / 4), r0 = Math.max(1, Math.min(13, row - 1)), sw = nr ? 58 : 76, sh = 36, gap = nr ? 26 : 40;
+        const xs = [0, 1, 2, 3].map(j => (VW - (4 * sw + gap + 30)) / 2 + 30 + j * sw + (j >= 2 ? gap : 0));
+        let s = ['左窗', '左道', '右道', '右窗'].map((p, j) => svgText(xs[j] + sw / 2, 22, p, { size: 13 })).join('');
+        for (let r = r0; r < r0 + 3; r++) {
+          const y = 34 + (r - r0) * (sh + 8);
+          s += svgText(xs[0] - 8, y + sh / 2 + 5, `第 ${r} 列`, { size: 12, anchor: 'end', fill: r === row ? ROSE : MUTED });
+          [1, 3, 4, 2].forEach((o, j) => { const n = 4 * (r - 1) + o, me = n === v;
+            s += `<rect x="${xs[j] + 3}" y="${y}" width="${sw - 6}" height="${sh}" rx="7" fill="${me ? '#fecdd3' : '#f8fafc'}" stroke="${me ? '#e11d48' : '#94a3b8'}" stroke-width="${me ? 3 : 1.3}"/>` + svgText(xs[j] + sw / 2, y + sh / 2 + 5, n, { size: 15, fill: me ? ROSE : INK }); });
+        }
+        return s;
+      },
+      reads: v => { const q = Math.floor(v / 4), r = v % 4, pos = ['右道', '左窗', '右窗', '左道'][r], row = r === 0 ? q : q + 1;
+        return [['算式', `${v}÷4＝${q}……${r}`], ['第幾列', `<span class="o">第 ${row} 列</span>`], ['位置', `<span class="b">${pos}（${r === 1 || r === 2 ? '靠窗' : '靠走道'}）</span>`]]; },
+      change(a, b) { if (a === b) return ''; const r = b % 4; return r === 0 ? `${b} 號剛好整除，商就是第幾列。` : `${b} 號除以 4 餘 ${r}，第幾列要把商加 1。`; },
+      chips: [36, 43, 17, 50], chipFmt: k => `${k} 號`
+    }
+  });
+}
+
+/* 15 規律：空心方陣（南一 8-3 布題 4：大會操） */
+{
+  const CX = 220, CY = 220;
+  const ringPts = (n, sp) => { const h = (n - 1) * sp / 2, pts = [];
+    for (let i = 0; i < n - 1; i++) pts.push([CX - h + i * sp, CY - h]);
+    for (let i = 0; i < n - 1; i++) pts.push([CX + h, CY - h + i * sp]);
+    for (let i = 0; i < n - 1; i++) pts.push([CX + h - i * sp, CY + h]);
+    for (let i = 0; i < n - 1; i++) pts.push([CX - h, CY + h - i * sp]);
+    return pts; };
+  const R3 = ringPts(3, 44), R4 = ringPts(4, 44), R15 = ringPts(15, 14);
+  const h4 = 1.5 * 44, pad = 16;
+  const corners = [0, 3, 6, 9];
+  EPS.push({
+    title: '規律：空心方陣', short: '空心方陣', kind: 'main', badge: '角落不要算兩次',
+    stmt: '大會操排成空心正方形的隊形，每邊 3 人要 8 人。如果每邊 15 人，一共要幾人？',
+    tip: '方陣問題有多種解法，能合理說明就對：每邊人數×4－4，或（每邊人數－1）×4。',
+    answer: '15×4－4＝56，或（15－1）×4＝56，要 56 人', ansShort: '56 人',
+    formulas: [
+      { label: '每邊 3 人', expr: '3×4－4', res: '8 人' },
+      { label: '每邊 4 人', expr: '4×4－4（4 個角算了兩次）', res: '12 人' },
+      { label: '另一種算法', expr: '(4－1)×4', res: '12 人' },
+      { label: '每邊 15 人', expr: '15×4－4＝(15－1)×4', res: '56 人' }
+    ],
+    elements: [
+      ...R3.map(([x, y], i) => C('a' + i, x, y, 13, { fill: '#fed7aa', stroke: '#c2410c', sw: 2 })),
+      ...R4.map(([x, y], i) => C('b' + i, x, y, 13, { fill: '#bfdbfe', stroke: '#1d4ed8', sw: 2 })),
+      ...R15.map(([x, y], i) => C('c' + i, x, y, 5, { fill: '#bbf7d0', stroke: '#047857', sw: 1.4 })),
+      FR('ft', CX - h4 - pad, CY - h4 - pad, 2 * h4 + 2 * pad, 2 * pad, { color: '#e11d48', sw: 2.4 }),
+      FR('fb', CX - h4 - pad, CY + h4 - pad, 2 * h4 + 2 * pad, 2 * pad, { color: '#e11d48', sw: 2.4 }),
+      FR('fl', CX - h4 - pad + 3, CY - h4 - pad + 3, 2 * pad - 6, 2 * h4 + 2 * pad - 6, { color: '#7c3aed', sw: 2.4 }),
+      FR('fr', CX + h4 - pad + 3, CY - h4 - pad + 3, 2 * pad - 6, 2 * h4 + 2 * pad - 6, { color: '#7c3aed', sw: 2.4 }),
+      FR('g0', CX - h4 - pad, CY - h4 - pad, 2 * 44 + 2 * pad, 2 * pad, { color: '#059669', sw: 2.6 }),
+      FR('g1', CX + h4 - pad, CY - h4 - pad, 2 * pad, 2 * 44 + 2 * pad, { color: '#059669', sw: 2.6 }),
+      FR('g2', CX - h4 + 44 - pad, CY + h4 - pad, 2 * 44 + 2 * pad, 2 * pad, { color: '#059669', sw: 2.6 }),
+      FR('g3', CX - h4 - pad, CY - h4 + 44 - pad, 2 * pad, 2 * 44 + 2 * pad, { color: '#059669', sw: 2.6 }),
+      L('cnt', CX, 372, '每邊 3 人：8 人', { size: 18, color: ORT }),
+      L('f1', 480, 170, '4×4－4＝12', { size: 22, bg: '#ffffff', color: ROSE }),
+      TAG('f1b', 480, 212, '4 個角算了兩次', ROSE, '#fff1f2', { size: 14 }),
+      L('f2', 480, 262, '(4－1)×4＝12', { size: 22, bg: '#ffffff', color: GRT }),
+      L('f3', 480, 170, '15×4－4＝56', { size: 22, bg: '#ffffff', color: ROSE }),
+      L('f4', 480, 230, '(15－1)×4＝56', { size: 22, bg: '#ffffff', color: GRT })
+    ],
+    steps: [
+      { title: '每邊 3 人', duration: 6, formula: '每邊 3 人：8 人',
+        narration: '每邊 3 人的空心正方形，要 8 人。',
+        actions: [...R3.map((_, i) => pop('a' + i, 0.3 + i * 0.3)), ap('cnt', 3.0)] },
+      { title: '每邊 4 人', duration: 10, formula: '4×4－4＝12',
+        narration: '每邊 4 人，4 邊各 4 人是 16，可是 4 個角都算了兩次，要扣掉 4：4×4－4＝12。',
+        actions: [...R3.map((_, i) => hide('a' + i, 0.1, 0.4)), tx('cnt', 0.4, '每邊 4 人：12 人'), sty('cnt', 0.4, { color: BLT }), ...R4.map((_, i) => pop('b' + i, 0.5 + i * 0.15)),
+          drw('ft', 2.6, 0.6), drw('fr', 3.1, 0.6), drw('fb', 3.6, 0.6), drw('fl', 4.1, 0.6), ...corners.map(i => hl('b' + i, 5.0, 1.8)), pop('f1b', 5.0), pop('f1', 6.4)] },
+      { title: '每邊只算 3 人', duration: 9, formula: '(4－1)×4＝12',
+        narration: '也可以每邊只算 4－1＝3 人，4 邊剛好不重複：(4－1)×4＝12。',
+        actions: [...['ft', 'fb', 'fl', 'fr'].map(id => hide(id, 0.1, 0.4)), ...range(4).map(k => drw('g' + k, 0.6 + k * 0.9, 0.7)), ...range(4).flatMap(k => [0, 1, 2].map(q => hl('b' + (k * 3 + q), 0.8 + k * 0.9, 0.8))), pop('f2', 4.8)] },
+      { title: '每邊 15 人', duration: 9, formula: '15×4－4＝56',
+        narration: '每邊 15 人，15×4－4＝56，(15－1)×4 也是 56，要 56 人。',
+        actions: [...['g0', 'g1', 'g2', 'g3', 'f1', 'f1b', 'f2', ...R4.map((_, i) => 'b' + i)].map(id => hide(id, 0.1, 0.4)), tx('cnt', 0.5, '每邊 15 人：56 人'), sty('cnt', 0.5, { color: GRT }),
+          ...R15.map((_, i) => ap('c' + i, 0.6 + i * 0.04, 0.3)), pop('f3', 3.4), pop('f4', 4.8), hl('cnt', 6.0)] }
+    ],
+    explore: {
+      title: '自己玩玩看：每邊幾人？', sub: '拖拉桿改每邊的人數，看看空心方陣一共幾人。',
+      label: '每邊', min: 3, max: 15, step: 1, init: 6, fmt: v => `${v} 人`, vh: 230,
+      draw(v, VW, VH) {
+        const side = Math.min(VH - 40, VW - 80), sp = side / (v - 1), r = Math.max(3.5, Math.min(11, sp * 0.33)), cx = VW / 2, cy = VH / 2, hh = side / 2;
+        let s = `<rect x="${cx - hh}" y="${cy - hh}" width="${side}" height="${side}" fill="none" stroke="#e2e8f0" stroke-dasharray="4 4"/>`;
+        for (let k = 0; k < 4; k++) for (let i = 0; i < v - 1; i++) {
+          const t = i * sp, [x, y] = k === 0 ? [cx - hh + t, cy - hh] : k === 1 ? [cx + hh, cy - hh + t] : k === 2 ? [cx + hh - t, cy + hh] : [cx - hh, cy + hh - t];
+          s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${i === 0 ? '#fecdd3' : '#bfdbfe'}" stroke="${i === 0 ? '#e11d48' : '#1d4ed8'}" stroke-width="1.5"/>`;
+        }
+        return s;
+      },
+      reads: v => [['每邊', `<span class="o">${v}</span> 人`], ['每邊×4－4', `<span class="b">${v}×4－4＝${4 * v - 4}</span>`], ['(每邊－1)×4', `<span class="g">(${v}－1)×4＝${4 * v - 4}</span>`]],
+      change(a, b) { return a === b ? '' : `每邊從 ${a} 人變 ${b} 人，總人數從 ${4 * a - 4} 變 ${4 * b - 4}。紅色是 4 個角，只算一次。`; },
+      chips: [3, 4, 5, 15], chipFmt: k => `每邊 ${k}`
+    }
+  });
+}
+
+/* 16 整理：四種不變（選用，本頻道加的回顧） */
+{
+  const K = [
+    ['和不變', '白晝＋黑夜＝24', '一個變多，另一個變少', '停車場：停車＋剩餘＝50', '□＋△＝50', '#c2410c', '#fff7ed'],
+    ['差不變', '昱仁年齡－妹妹年齡＝2', '兩個一起變多', '轉換器：得到－放進＝14', '△－□＝14', '#1d4ed8', '#eff6ff'],
+    ['積不變', '每期付款金額×期數＝36000', '一個變多，另一個變少', '長方形：長×寬＝120', '□×△＝120', '#047857', '#ecfdf5'],
+    ['商不變', '總金額÷杯數＝65', '兩個一起變多', '軟糖：總顆數÷包數＝15', '△÷□＝15', '#6d28d9', '#f5f3ff']
+  ];
+  const pos = k => [30 + (k % 2) * 300, 62 + Math.floor(k / 2) * 166];
+  const els = K.flatMap(([t, f, a, ex, sq, c, bg], k) => { const [x, y] = pos(k);
+    return [R('c' + k, x, y, 280, 94, { fill: bg, stroke: c, sw: 2, rx: 12 }), L('t' + k, x + 140, y + 20, t, { size: 17, color: c }), L('f' + k, x + 140, y + 48, f, { size: 13, color: INK }),
+      L('a' + k, x + 140, y + 76, a, { size: 13, color: c }), L('e' + k, x + 140, y + 112, ex, { size: 13, color: MUTED }), L('s' + k, x + 140, y + 140, sq, { size: 18, color: c, bg: '#ffffff' })]; });
+  EPS.push({
+    title: '整理：四種不變一起看', short: '整理・四種不變', kind: 'opt', badge: '和、差、積、商',
+    stmt: '把 8-1 看過的四種關係放在一起比一比：哪一種是和不變、差不變、積不變、商不變？試試看的表格又各是哪一種？',
+    tip: '和不變、積不變：一個量變多，另一個就變少。差不變、商不變：兩個量一起變多。這一部是回顧，課本沒有這一頁。',
+    answer: '□＋△、△－□、□×△、△÷□ 的結果都不變', ansShort: '四種不變',
+    formulas: [
+      { label: '和不變', expr: '白晝＋黑夜；停車＋剩餘', res: '24；50' },
+      { label: '差不變', expr: '昱仁－妹妹；得到－放進', res: '2；14' },
+      { label: '積不變', expr: '每期金額×期數；長×寬', res: '36000；120' },
+      { label: '商不變', expr: '總金額÷杯數；總顆數÷包數', res: '65；15' }
+    ],
+    elements: els,
+    steps: [
+      { title: '四種不變', duration: 8, formula: '和、差、積、商不變',
+        narration: '這個單元看到四種不變：和不變、差不變、積不變、商不變。',
+        actions: range(4).flatMap(k => [ap('c' + k, 0.3 + k * 1.2), pop('t' + k, 0.5 + k * 1.2), ap('f' + k, 0.9 + k * 1.2)]) },
+      { title: '一起變還是一多一少', duration: 9, formula: '一個多另一個少；兩個一起變',
+        narration: '和不變、積不變，一個變多另一個就變少；差不變、商不變，兩個一起變多。',
+        actions: [pop('a0', 0.3), pop('a2', 1.0), hl('c0', 0.5), hl('c2', 1.2), pop('a1', 3.4), pop('a3', 4.1), hl('c1', 3.6), hl('c3', 4.3)] },
+      { title: '試試看是哪一種', duration: 8, formula: '停車場、轉換器、長方形、軟糖',
+        narration: '試試看的停車場、轉換器、長方形和軟糖，各是哪一種？',
+        actions: range(4).map(k => pop('e' + k, 0.4 + k * 1.2)) },
+      { title: '寫出關係式', duration: 8, formula: '□、△ 寫成關係式',
+        narration: '用 □ 和 △ 寫出關係式，就能算出不知道的數。',
+        actions: range(4).flatMap(k => [pop('s' + k, 0.4 + k * 1.0), hl('s' + k, 4.8, 1.4)]) }
+    ]
+  });
+}
+
+/* 17 練習 8 第 1 題：灰白方塊圖案（選用；圖案照課本 p.122 逐格排） */
+{
+  const CS = 20, PX = 100, PY = k => 70 + (k - 1) * 76, NAMES = ['圖一', '圖二', '圖三', '圖四'];
+  EPS.push({
+    title: '練習 8：灰白方塊圖案', short: '練習・方塊圖案', kind: 'opt', badge: '看圖找規律',
+    stmt: '晏晏用灰色和白色的方塊排出有規律的四個圖案。照這個規律繼續排下去，圖十需要用到多少個白色的方塊？①30 ②72 ③90 ④120',
+    tip: '找出每張圖和白色方塊數量的關係：每張圖都會多 9 個白色方塊和 3 個灰色方塊。',
+    answer: '9＋(10－1)×9＝90，選 ③', ansShort: '③ 90 個',
+    formulas: [
+      { label: '圖一', expr: '白 9、灰 3', res: '12 個' },
+      { label: '每多一張', expr: '多 9 白、3 灰', res: '＋12' },
+      { label: '白色', expr: '9、18、27、36……', res: '每張＋9' },
+      { label: '圖十', expr: '9＋(10－1)×9', res: '90 個' }
+    ],
+    elements: [
+      ...[1, 2, 3, 4].map(k => L('l' + k, PX - 14, PY(k) + 30, NAMES[k - 1], { size: 15, align: 'end', color: INK })),
+      ...[1, 2, 3, 4].map(k => ({ id: 'g' + k, type: 'pat', x: PX, y: PY(k), n: k, cell: CS })),
+      ...[2, 3, 4].map(k => FR('h' + k, PX + (k - 1) * 4 * CS - 3, PY(k) - 3, 4 * CS + 6, 3 * CS + 6, { color: '#e11d48', sw: 3 })),
+      TAG('k1', 270, 388, '每張多 9 個白、3 個灰', ROSE, '#fff1f2', { size: 16 }),
+      { id: 'tb', type: 'table', x: 452, y: 84, cols: 2, rows: 5, cw: 70, ch: 34 },
+      L('t0', 487, 101, '圖', { size: 14 }), L('t1', 557, 101, '白色（個）', { size: 12 }),
+      ...[1, 2, 3, 4].flatMap(k => [L('r' + k, 487, 101 + 34 * k, NAMES[k - 1], { size: 14 }), L('w' + k, 557, 101 + 34 * k, String(9 * k), { color: BLT })]),
+      L('f1', 320, 388, '9＋(10－1)×9＝90', { size: 24, bg: '#ffffff', color: ROSE }),
+      TAG('ans', 522, 300, '答：③ 90 個', GRT, '#ecfdf5', { size: 18 })
+    ],
+    steps: [
+      { title: '四個圖案', duration: 8, formula: '灰色和白色方塊',
+        narration: '晏晏用灰色和白色的方塊，排出有規律的四個圖案。',
+        actions: [1, 2, 3, 4].flatMap((k, i) => [ap('l' + k, 0.2 + i * 1.4), drw('g' + k, 0.3 + i * 1.4, 0.6 + k * 0.3)]) },
+      { title: '每張多幾個', duration: 8, formula: '多 9 白、3 灰',
+        narration: '每往下一張，就多 4 欄：多 9 個白色方塊和 3 個灰色方塊。',
+        actions: [...[2, 3, 4].map((k, i) => drw('h' + k, 0.3 + i * 1.3, 0.7)), pop('k1', 4.4)] },
+      { title: '白色方塊列成表', duration: 8, formula: '9、18、27、36……',
+        narration: '白色方塊是 9、18、27、36……，每張多 9 個。',
+        actions: [ap('tb', 0.2), ap('t0', 0.4), ap('t1', 0.4), ...[1, 2, 3, 4].flatMap((k, i) => [ap('r' + k, 0.8 + i * 0.9), pop('w' + k, 1.0 + i * 0.9)])] },
+      { title: '圖十', duration: 8, formula: '9＋(10－1)×9＝90',
+        narration: '圖一有 9 個，圖十比圖一多 10－1 張，每張多 9 個：9＋(10－1)×9＝90，選 ③。',
+        actions: [hide('k1', 0.1, 0.4), pop('f1', 0.5), pop('ans', 3.2), hl('ans', 4.0)] }
+    ]
+  });
+}
+
+/* ---------- drawing primitives ---------- */
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const f1 = v => (Math.round(v * 10) / 10).toString();
+function unitSVG(x, y, draw, hl) {
+  const pad = 6, fw = UW + pad * 2, fh = UH + pad * 2, per = 2 * (fw + fh);
+  const bo = clamp01((draw - 0.2) / 0.6);
+  const dash = draw < 0.99 ? ` stroke-dasharray="${per}" stroke-dashoffset="${(per * (1 - draw)).toFixed(1)}"` : '';
+  let s = `<rect x="${x - pad}" y="${y - pad}" width="${fw}" height="${fh}" rx="8" fill="#ffffff" fill-opacity="${(0.9 * bo).toFixed(2)}" stroke="${hl > 0.15 ? '#f59e0b' : '#94a3b8'}" stroke-width="${(1.6 + hl * 2.2).toFixed(2)}"${dash}/>`;
+  s += `<g opacity="${bo.toFixed(2)}">`;
+  for (let i = 0; i < 3; i++) s += `<rect x="${x + i * (UB + UG)}" y="${y}" width="${UB}" height="${UB}" rx="4" fill="${COL.o[0]}" stroke="${COL.o[1]}" stroke-width="1.5"/>`;
+  for (let i = 0; i < 2; i++) s += `<rect x="${x + i * (UB + UG)}" y="${y + UB + UG}" width="${UB}" height="${UB}" rx="4" fill="${COL.b[0]}" stroke="${COL.b[1]}" stroke-width="1.5"/>`;
+  return s + '</g>';
+}
+function blocksSVG(p, draw) {
+  const n = p.n, cols = p.cols || n, sz = p.size || 22, gap = p.gap ?? 4, c = COL[p.c] || COL.o;
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const o = draw >= 0.999 ? 1 : clamp01(draw * n - i);
+    if (o <= 0) break;
+    const x = p.x + (i % cols) * (sz + gap), y = p.y + Math.floor(i / cols) * (sz + gap);
+    s += `<rect x="${x}" y="${y}" width="${sz}" height="${sz}" rx="${(sz * 0.2).toFixed(1)}" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.5"${o < 1 ? ` opacity="${o.toFixed(2)}"` : ''}/>`;
+  }
+  return s;
+}
+function frameSVG(p, draw, hl) {
+  const per = 2 * (p.w + p.h);
+  const dash = draw < 0.99 ? ` stroke-dasharray="${per.toFixed(1)}" stroke-dashoffset="${(per * (1 - draw)).toFixed(1)}"` : '';
+  const col = hl > 0.15 ? '#f59e0b' : p.color || '#7c3aed';
+  let s = `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.rx ?? 6}" fill="none" stroke="${col}" stroke-width="${((p.sw || 2) + hl * 2).toFixed(2)}"${dash}/>`;
+  if (p.text && draw > 0.6) {
+    const lab = { x: p.x + 4, y: p.y - 10, text: p.text, size: 13, color: p.color, bg: '#ffffff', align: 'start' };
+    s += `<g opacity="${clamp01((draw - 0.6) / 0.4).toFixed(2)}">${labelSVG(lab, 0)}</g>`;
+  }
+  return s;
+}
+function tapeSVG(p, draw) {
+  const cells = [];
+  for (const part of p.parts) for (let i = 0; i < part.n; i++) cells.push(part.c);
+  const W = cells.length * p.uw, vis = W * (draw >= 0.999 ? 1 : draw);
+  let s = '';
+  cells.forEach((c, i) => {
+    const x0 = p.x + i * p.uw, w = Math.min(p.uw, vis - i * p.uw);
+    if (w <= 0) return;
+    if (p.ghost) s += `<rect x="${x0}" y="${p.y}" width="${w}" height="${p.h}" fill="#ffffff" fill-opacity=".6" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+    else {
+      const col = COL[c] || COL.w;
+      s += `<rect x="${x0}" y="${p.y}" width="${w}" height="${p.h}" fill="${col[0]}" fill-opacity="${p.alpha ?? 1}" stroke="${col[1]}" stroke-width="1.6"/>`;
+    }
+  });
+  return s;
+}
+function braceSVG(p, draw) {
+  const h = 12, r = Math.min(10, (p.x2 - p.x1) / 4), m = (p.x1 + p.x2) / 2, up = p.dir !== 'down', sg = up ? -1 : 1;
+  const y = p.y, yh = y + sg * h / 2, yt = y + sg * h;
+  const d = `M ${p.x1} ${y} Q ${p.x1} ${yh} ${p.x1 + r} ${yh} L ${m - r} ${yh} Q ${m} ${yh} ${m} ${yt} Q ${m} ${yh} ${m + r} ${yh} L ${p.x2 - r} ${yh} Q ${p.x2} ${yh} ${p.x2} ${y}`;
+  const len = (p.x2 - p.x1) + 2 * h;
+  const dash = draw < 0.99 ? ` stroke-dasharray="${len.toFixed(1)}" stroke-dashoffset="${(len * (1 - draw)).toFixed(1)}"` : '';
+  let s = `<path d="${d}" fill="none" stroke="${p.color || INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"${dash}/>`;
+  if (p.text) {
+    const op = clamp01((draw - 0.55) / 0.45);
+    if (op > 0) s += `<g opacity="${op.toFixed(2)}">${svgText(m, up ? yt - 8 : yt + 18, p.text, { size: nsz(p.size || 15), weight: 800, fill: p.color || INK })}</g>`;
+  }
+  return s;
+}
+function arcSVG(p, draw) {
+  const cx = p.cx ?? (p.x1 + p.x2) / 2, cy = p.cy ?? p.y1 + p.dip * 2;
+  let L = 0, px = p.x1, py = p.y1;
+  for (let i = 1; i <= 24; i++) {
+    const u = i / 24, x = (1 - u) ** 2 * p.x1 + 2 * u * (1 - u) * cx + u * u * p.x2, y = (1 - u) ** 2 * p.y1 + 2 * u * (1 - u) * cy + u * u * p.y2;
+    L += Math.hypot(x - px, y - py); px = x; py = y;
+  }
+  const col = p.color || '#e11d48';
+  const d = `M ${p.x1} ${p.y1} Q ${cx} ${cy} ${p.x2} ${p.y2}`;
+  const dash = draw < 0.99 ? ` stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${(L * (1 - draw)).toFixed(1)}"` : '';
+  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${p.sw || 2.6}" stroke-linecap="round"${dash}${draw > 0.97 && !p.noArrow ? ` marker-end="url(#ah-${col.slice(1)})"` : ''}/>`;
+}
+let NARROW = false;
+const nsz = fs => NARROW && fs <= 20 ? Math.round(fs * 1.25) : fs;
+function labelSVG(el, hl) {
+  const fs = nsz(el.size || 16), padX = 10, padY = 6;
+  const w = Math.max(28, [...String(el.text)].reduce((n, ch) => n + (/[\x00-\x7f]/.test(ch) ? 0.6 : 1.02), 0) * fs + padX * 2);
+  const h = fs + padY * 2, al = el.align || 'middle';
+  const rx = al === 'middle' ? el.x - w / 2 : al === 'start' ? el.x - padX : el.x - w + padX;
+  let s = '';
+  if (el.bg) s += `<rect x="${rx.toFixed(1)}" y="${(el.y - h / 2 - 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h}" rx="${h / 2}" fill="${el.bg}" stroke="${hl > 0.15 ? '#f59e0b' : el.color}" stroke-opacity="${hl > 0.15 ? 1 : 0.25}" stroke-width="${(1.2 + hl * 2).toFixed(2)}" filter="url(#sh)"/>`;
+  return s + `<text x="${el.x}" y="${(el.y + fs * 0.33).toFixed(1)}" text-anchor="${al}" fill="${el.color}" font-size="${fs}" font-weight="${el.weight || 700}" ${FONT}>${el.text}</text>`;
+}
+function cupSVG(p) {
+  const { x, y, w, h } = p, c = COL[p.c] || COL.o, b = w * 0.12, lv = p.level ?? 0.78;
+  const ly = y + h * (1 - lv), off = b * (ly - y) / h;
+  return `<path d="M ${x + off} ${ly} L ${x + w - off} ${ly} L ${x + w - b} ${y + h} L ${x + b} ${y + h} Z" fill="${c[0]}" opacity=".9"/>` +
+    `<path d="M ${x} ${y} L ${x + b} ${y + h} L ${x + w - b} ${y + h} L ${x + w} ${y}" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>` +
+    `<line x1="${x + 7}" y1="${y + 8}" x2="${x + 11}" y2="${y + h - 12}" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+}
+function iconSVG(p) {
+  const s = p.s || 1, g = inner => `<g transform="translate(${p.x} ${p.y}) scale(${s})">${inner}</g>`;
+  switch (p.name) {
+    case 'leaf': return g(`<path d="M 0 -18 C 14 -12 14 8 0 18 C -14 8 -14 -12 0 -18 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.6"/><path d="M 0 -14 L 0 16" stroke="#15803d" stroke-width="1.3"/>`);
+    case 'pencil': return g(`<g transform="rotate(18)"><rect x="-7" y="-24" width="14" height="6" rx="2" fill="#f472b6" stroke="#be185d" stroke-width="1.2"/><rect x="-7" y="-18" width="14" height="28" fill="#facc15" stroke="#a16207" stroke-width="1.2"/><path d="M -7 10 L 7 10 L 0 23 Z" fill="#fde68a" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/><path d="M -2.6 18 L 2.6 18 L 0 23 Z" fill="#334155"/></g>`);
+    case 'coin': {
+      const r = p.text === '5' ? 13 : 16;
+      return g(`<circle r="${r}" fill="#fbbf24" stroke="#b45309" stroke-width="1.6"/><circle r="${r - 4}" fill="none" stroke="#d97706" stroke-width="1"/>${svgText(0, 4.5, p.text, { size: 12, weight: 800, fill: '#78350f' })}`);
+    }
+    case 'bill': return g(`<rect x="-46" y="-23" width="92" height="46" rx="6" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/><rect x="-40" y="-17" width="80" height="34" rx="4" fill="none" stroke="#22c55e" stroke-width="1"/><circle cx="-24" cy="0" r="9" fill="#86efac" stroke="#15803d" stroke-width="1"/>${svgText(10, 6, p.text || '100', { size: 18, weight: 800, fill: '#166534' })}${svgText(36, 6, '元', { size: 10, weight: 700, fill: '#166534' })}`);
+    case 'car': return g(`<path d="M -24 4 L -24 -6 Q -24 -10 -20 -10 L -12 -10 L -6 -19 L 10 -19 L 17 -10 L 21 -10 Q 25 -10 25 -6 L 25 4 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="1.4" stroke-linejoin="round"/><path d="M -9 -10 L -4.5 -16 L 1 -16 L 1 -10 Z M 4 -10 L 4 -16 L 9 -16 L 13.5 -10 Z" fill="#e0f2fe"/><circle cx="-13" cy="5" r="6" fill="#1e293b"/><circle cx="14" cy="5" r="6" fill="#1e293b"/><circle cx="-13" cy="5" r="2.2" fill="#cbd5e1"/><circle cx="14" cy="5" r="2.2" fill="#cbd5e1"/>`);
+    case 'house': return g(`<rect x="-16" y="-6" width="32" height="24" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/><path d="M -21 -5 L 0 -24 L 21 -5 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="1.6" stroke-linejoin="round"/><rect x="-5" y="4" width="10" height="14" fill="#b45309"/>`);
+    case 'school': return g(`<rect x="-24" y="-8" width="48" height="28" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.6"/><path d="M -28 -7 L 0 -22 L 28 -7 Z" fill="#818cf8" stroke="#4338ca" stroke-width="1.6" stroke-linejoin="round"/><rect x="-5" y="8" width="10" height="12" fill="#4338ca"/><rect x="-18" y="0" width="8" height="7" fill="#fff" stroke="#4338ca"/><rect x="10" y="0" width="8" height="7" fill="#fff" stroke="#4338ca"/><line x1="0" y1="-22" x2="0" y2="-36" stroke="#475569" stroke-width="1.5"/><path d="M 0 -36 L 11 -32 L 0 -28 Z" fill="#ef4444"/>`);
+  }
+  return '';
+}
+function lineSVG(p, draw) {
+  const x2 = p.x1 + (p.x2 - p.x1) * draw, y2 = p.y1 + (p.y2 - p.y1) * draw;
+  return `<line x1="${p.x1}" y1="${p.y1}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${p.color || INK}" stroke-width="${p.w || 2}" stroke-linecap="round"${p.dash ? ` stroke-dasharray="${p.dash}"` : ''}/>`;
+}
+function crossSVG(p, draw) {
+  const r = p.s / 2, a = clamp01(draw * 2), b = clamp01(draw * 2 - 1);
+  let s = `<line x1="${p.x - r}" y1="${p.y - r}" x2="${(p.x - r + 2 * r * a).toFixed(1)}" y2="${(p.y - r + 2 * r * a).toFixed(1)}" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>`;
+  if (b > 0) s += `<line x1="${p.x + r}" y1="${p.y - r}" x2="${(p.x + r - 2 * r * b).toFixed(1)}" y2="${(p.y - r + 2 * r * b).toFixed(1)}" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>`;
+  return s;
+}
+function tableSVG(p) {
+  const W = p.cols * p.cw, H = p.rows * p.ch;
+  let s = `<rect x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>`;
+  for (let i = 1; i < p.cols; i++) s += `<line x1="${p.x + i * p.cw}" y1="${p.y}" x2="${p.x + i * p.cw}" y2="${p.y + H}" stroke="#cbd5e1" stroke-width="1.5"/>`;
+  for (let j = 1; j < p.rows; j++) s += `<line x1="${p.x}" y1="${p.y + j * p.ch}" x2="${p.x + W}" y2="${p.y + j * p.ch}" stroke="#cbd5e1" stroke-width="1.5"/>`;
+  return s;
+}
+function scalebarSVG(p, draw) {
+  let s = '';
+  const shown = draw >= 0.999 ? p.n : draw * p.n;
+  for (let i = 0; i < p.n; i++) {
+    const w = Math.min(1, shown - i);
+    if (w <= 0) break;
+    s += `<rect x="${p.x + i * p.sw}" y="${p.y}" width="${(p.sw * w).toFixed(1)}" height="9" fill="${i % 2 ? '#ffffff' : '#0f172a'}" stroke="#0f172a" stroke-width="1.2"/>`;
+  }
+  if (draw > 0.6) p.labels.forEach((t, i) => { s += svgText(p.x + i * p.sw, p.y + 24, t, { size: nsz(12), fill: INK, anchor: i === p.labels.length - 1 && i ? 'middle' : 'middle' }); });
+  return s;
+}
+function mapSVG(p) {
+  const { x, y, w, h } = p;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>` +
+    `<path d="M ${x + w * 0.62} ${y} C ${x + w * 0.55} ${y + h * 0.3}, ${x + w * 0.78} ${y + h * 0.55}, ${x + w * 0.7} ${y + h}" fill="none" stroke="#93c5fd" stroke-width="12" stroke-linecap="round" opacity=".7"/>` +
+    `<path d="M ${x} ${y + h * 0.58} L ${x + w} ${y + h * 0.42}" stroke="#e2e8f0" stroke-width="9"/><path d="M ${x + w * 0.3} ${y} L ${x + w * 0.36} ${y + h}" stroke="#e2e8f0" stroke-width="7"/>` +
+    [[0.12, 0.2], [0.2, 0.32], [0.86, 0.66], [0.5, 0.82], [0.9, 0.2]].map(([a, b]) => `<circle cx="${x + w * a}" cy="${y + h * b}" r="9" fill="#86efac" stroke="#22c55e"/>`).join('');
+}
+/* ---------- extra primitives for 數量關係 ---------- */
+function rectSVG(p, draw, hl) {
+  const st = hl > 0.15 ? '#f59e0b' : (p.stroke || '#94a3b8');
+  const sw = ((p.sw ?? 1.6) + hl * 2.2).toFixed(2);
+  const w = Math.max(0, p.w);
+  let s = `<rect x="${p.x}" y="${p.y}" width="${w.toFixed(1)}" height="${p.h}" rx="${p.rx ?? 6}" fill="${p.fill || '#ffffff'}"${p.fo != null ? ` fill-opacity="${p.fo}"` : ''} stroke="${st}" stroke-width="${sw}"${p.dash ? ` stroke-dasharray="${p.dash}"` : ''}/>`;
+  if (p.cell) for (let x = p.cell; x < w - 0.5; x += p.cell) s += `<line x1="${(p.x + x).toFixed(1)}" y1="${p.y}" x2="${(p.x + x).toFixed(1)}" y2="${p.y + p.h}" stroke="${p.stroke || '#94a3b8'}" stroke-width="1.2" opacity=".8"/>`;
+  if (p.text != null && p.text !== '') {
+    const fs = nsz(p.ts || 16);
+    s += `<text x="${(p.x + w / 2).toFixed(1)}" y="${(p.y + p.h / 2 + fs * 0.35).toFixed(1)}" text-anchor="middle" fill="${p.tc || INK}" font-size="${fs}" font-weight="${p.tw || 800}" ${FONT}>${p.text}</text>`;
+  }
+  return s;
+}
+function circSVG(p, draw, hl) {
+  const st = hl > 0.15 ? '#f59e0b' : (p.stroke || '#475569');
+  let s = `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${p.fill || '#ffffff'}" stroke="${st}" stroke-width="${((p.sw ?? 2) + hl * 2.2).toFixed(2)}"/>`;
+  if (p.text != null && p.text !== '') {
+    const fs = nsz(p.ts || 15);
+    s += `<text x="${p.x}" y="${(p.y + fs * 0.35).toFixed(1)}" text-anchor="middle" fill="${p.tc || INK}" font-size="${fs}" font-weight="800" ${FONT}>${p.text}</text>`;
+  }
+  return s;
+}
+function polySVG(p, draw, hl) {
+  const pts = p.pts;
+  let L = 0;
+  for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  if (p.close) L += Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]);
+  const d = 'M ' + pts.map(q => q.join(' ')).join(' L ') + (p.close ? ' Z' : '');
+  const dash = draw < 0.99 ? ` stroke-dasharray="${L.toFixed(1)}" stroke-dashoffset="${(L * (1 - draw)).toFixed(1)}"` : '';
+  return `<path d="${d}" fill="${draw > 0.98 ? (p.fill || 'none') : 'none'}" stroke="${hl > 0.15 ? '#f59e0b' : (p.color || INK)}" stroke-width="${((p.w || 2.4) + hl * 2).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"${dash}/>`;
+}
+/* 練習 8 第 1 題：照課本圖一到圖四。每 4 欄一組，偶數組灰色在 (0,3)(1,2)(2,1)，奇數組在 (0,0)(1,1)(2,2) */
+const PAT_GRAY = (k, r, c) => k % 2 === 0 ? c === 3 - r : c === r;
+function patSVG(p, draw) {
+  const cols = p.n * 4, cs = p.cell;
+  let s = '';
+  const shown = draw >= 0.999 ? cols * 3 : Math.floor(draw * cols * 3);
+  let k = 0;
+  for (let c = 0; c < cols; c++) for (let r = 0; r < 3; r++) {
+    if (k++ >= shown) continue;
+    const g = PAT_GRAY(Math.floor(c / 4), r, c % 4);
+    s += `<rect x="${p.x + c * cs}" y="${p.y + r * cs}" width="${cs}" height="${cs}" fill="${g ? '#6b7280' : '#ffffff'}" stroke="#1f2937" stroke-width="1.5"/>`;
+  }
+  return s;
+}
+function patSVGstr(x, y, n, cs) { return patSVG({ x, y, n, cell: cs }, 1); }
+function iconSVG2(p) {
+  const s = p.s || 1, g = inner => `<g transform="translate(${p.x} ${p.y}) scale(${s})">${inner}</g>`;
+  const c = COL[p.c] || COL.b;
+  switch (p.name) {
+    case 'sun': return g(`${range(8).map(i => { const a = i * Math.PI / 4; return `<line x1="${(Math.cos(a) * 17).toFixed(1)}" y1="${(Math.sin(a) * 17).toFixed(1)}" x2="${(Math.cos(a) * 25).toFixed(1)}" y2="${(Math.sin(a) * 25).toFixed(1)}" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>`; }).join('')}<circle r="13" fill="#fcd34d" stroke="#d97706" stroke-width="2"/>`);
+    case 'moon': return g(`<path d="M 6 -18 A 18 18 0 1 0 14 12 A 14 14 0 1 1 6 -18 Z" fill="#c7d2fe" stroke="#4338ca" stroke-width="2" stroke-linejoin="round"/>`);
+    case 'shirt': return g(`<path d="M -10 -20 L -24 -13 L -30 0 L -21 4 L -17 -4 L -17 22 L 17 22 L 17 -4 L 21 4 L 30 0 L 24 -13 L 10 -20 Q 0 -12 -10 -20 Z" fill="${c[0]}" stroke="${c[1]}" stroke-width="2" stroke-linejoin="round"/>`);
+    case 'pants': return g(`<path d="M -16 -22 L 16 -22 L 19 24 L 5 24 L 0 -4 L -5 24 L -19 24 Z" fill="${c[0]}" stroke="${c[1]}" stroke-width="2" stroke-linejoin="round"/><line x1="-16" y1="-15" x2="16" y2="-15" stroke="${c[1]}" stroke-width="1.6"/>`);
+    case 'pavilion': return g(`<path d="M -30 -6 L 0 -26 L 30 -6 Z" fill="#f87171" stroke="#b91c1c" stroke-width="2" stroke-linejoin="round"/><rect x="-22" y="-6" width="44" height="5" fill="#b91c1c"/><rect x="-18" y="-1" width="5" height="24" fill="#92400e"/><rect x="13" y="-1" width="5" height="24" fill="#92400e"/><rect x="-26" y="22" width="52" height="5" rx="2" fill="#a8a29e"/>`);
+    case 'bigtree': return g(`<rect x="-7" y="2" width="14" height="24" rx="3" fill="#92400e" stroke="#78350f" stroke-width="1.5"/><circle cx="0" cy="-14" r="20" fill="#4ade80" stroke="#15803d" stroke-width="2"/><circle cx="-15" cy="-2" r="12" fill="#4ade80" stroke="#15803d" stroke-width="2"/><circle cx="15" cy="-2" r="12" fill="#4ade80" stroke="#15803d" stroke-width="2"/>`);
+    case 'gate': return g(`<rect x="-20" y="-22" width="6" height="44" fill="#78716c"/><rect x="14" y="-22" width="6" height="44" fill="#78716c"/><rect x="-26" y="-28" width="52" height="10" rx="3" fill="#a16207" stroke="#78350f" stroke-width="1.5"/>`);
+    case 'ticket': return g(`<path d="M -46 -24 L 46 -24 L 46 -8 A 8 8 0 0 0 46 8 L 46 24 L -46 24 L -46 8 A 8 8 0 0 0 -46 -8 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/><line x1="-22" y1="-20" x2="-22" y2="20" stroke="#d97706" stroke-dasharray="4 3"/>${svgText(-30, 5, '座', { size: 12, fill: '#92400e' })}${svgText(12, 9, p.text || '', { size: 24, weight: 800, fill: '#7c2d12' })}`);
+    case 'person': return g(`<circle cy="-9" r="7" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.6"/><path d="M -10 12 Q -10 0 0 0 Q 10 0 10 12 Z" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.6"/>`);
+  }
+  return iconSVG(p);
+}
+
+function center(el, p) {
+  switch (el.type) {
+    case 'unit': return [p.x + UW / 2, p.y + UH / 2];
+    case 'blocks': { const cols = p.cols || p.n, sz = p.size || 22, gap = p.gap ?? 4; return [p.x + (cols * (sz + gap) - gap) / 2, p.y + (Math.ceil(p.n / cols) * (sz + gap) - gap) / 2]; }
+    case 'frame': return [p.x + p.w / 2, p.y + p.h / 2];
+    case 'tape': { let n = 0; p.parts.forEach(q => n += q.n); return [p.x + n * p.uw / 2, p.y + p.h / 2]; }
+    case 'brace': return [(p.x1 + p.x2) / 2, p.y];
+    case 'arc': case 'line': return [(p.x1 + p.x2) / 2, (p.y1 + p.y2) / 2];
+    case 'cup': case 'map': return [p.x + p.w / 2, p.y + p.h / 2];
+    case 'table': return [p.x + p.cols * p.cw / 2, p.y + p.rows * p.ch / 2];
+    case 'scalebar': return [p.x + p.n * p.sw / 2, p.y];
+    case 'rect': return [p.x + p.w / 2, p.y + p.h / 2];
+    case 'circ': return [p.x, p.y];
+    case 'poly': { let sx = 0, sy = 0; p.pts.forEach(q => { sx += q[0]; sy += q[1]; }); return [sx / p.pts.length, sy / p.pts.length]; }
+    case 'pat': return [p.x + p.n * 2 * p.cell, p.y + 1.5 * p.cell];
+  }
+  return [p.x, p.y];
+}
+function drawEl(el, p, s) {
+  switch (el.type) {
+    case 'unit': return unitSVG(p.x, p.y, s.draw, s.hl);
+    case 'blocks': return blocksSVG(p, s.draw);
+    case 'frame': return frameSVG(p, s.draw, s.hl);
+    case 'tape': return tapeSVG(p, s.draw);
+    case 'brace': return braceSVG(p, s.draw);
+    case 'arc': return arcSVG(p, s.draw);
+    case 'cup': return cupSVG(p);
+    case 'icon': return iconSVG2(p);
+    case 'rect': return rectSVG(p, s.draw, s.hl);
+    case 'circ': return circSVG(p, s.draw, s.hl);
+    case 'poly': return polySVG(p, s.draw, s.hl);
+    case 'pat': return patSVG(p, s.draw);
+    case 'line': return lineSVG(p, s.draw);
+    case 'cross': return crossSVG(p, s.draw);
+    case 'table': return tableSVG(p);
+    case 'scalebar': return scalebarSVG(p, s.draw);
+    case 'map': return mapSVG(p);
+  }
+  return labelSVG(p, s.hl);
+}
+
+/* ---------- timeline engine (ported from geometry-area engine/timeline.ts, extended) ---------- */
+const ease = (t, e = 'easeInOut') => {
+  const c = clamp01(t);
+  if (e === 'linear') return c;
+  if (e === 'spring') {
+    if (c === 0 || c === 1) return c;
+    return Math.pow(2, -9 * c) * Math.sin((c * 10 - 0.75) * (2 * Math.PI / 3)) + 1;
+  }
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+};
+let P, starts, total, ACTS, ELMAP;
+function prepare(ep) {
+  P = ep; starts = []; total = 0;
+  for (const s of P.steps) { starts.push(total); total += s.duration; }
+  ELMAP = {}; for (const el of P.elements) ELMAP[el.id] = el;
+  ACTS = [];
+  P.steps.forEach((s, i) => s.actions.forEach((a, j) => ACTS.push({ ...a, a0: starts[i] + (a.delay || 0), ord: i * 1000 + j })));
+  ACTS.sort((a, b) => a.a0 - b.a0 || a.ord - b.ord);
+}
+function evaluate(time) {
+  const t = Math.max(0, Math.min(total, time));
+  const st = {};
+  for (const el of P.elements) st[el.id] = { op: 0, draw: 0, scale: 1, dx: 0, dy: 0, hl: 0, ov: null, text: null };
+  let idx = P.steps.length - 1;
+  for (let i = 0; i < P.steps.length; i++) {
+    if (t < starts[i] + P.steps[i].duration || i === P.steps.length - 1) { idx = i; break; }
+  }
+  let formula;
+  P.steps.forEach((s, i) => { if (t >= starts[i] && s.formula) formula = s.formula; });
+  for (const a of ACTS) {
+    if (t < a.a0) break;
+    const e = st[a.t], el = ELMAP[a.t];
+    if (!e) continue;
+    const raw = clamp01((t - a.a0) / Math.max(0.001, a.dur || 0.8));
+    const k = ease(raw, a.ease);
+    switch (a.k) {
+      case 'appear':
+        if (a.mode === 'draw') { e.op = Math.max(e.op, Math.min(1, raw * 4)); e.draw = Math.max(e.draw, k); }
+        else if (a.mode === 'pop') { e.op = Math.max(e.op, Math.min(1, raw * 3)); e.draw = 1; e.scale = 0.65 + 0.35 * ease(raw, 'spring'); }
+        else { e.op = Math.max(e.op, k); e.draw = 1; }
+        break;
+      case 'hide': e.op = e.op * (1 - k * (1 - (a.to || 0))); break;
+      case 'move': e.dx += (a.dx ?? el.dx ?? 0) * k; e.dy += (a.dy ?? el.dy ?? 0) * k; break;
+      case 'highlight': if (raw < 1) e.hl = Math.max(e.hl, Math.abs(Math.sin(raw * Math.PI * 2)) * (1 - raw * 0.25)); break;
+      case 'text': e.text = a.text; if (el.type === 'label' && raw < 1) e.scale = 0.65 + 0.35 * ease(raw, 'spring'); break;
+      case 'style': e.ov = { ...(e.ov || {}), ...a.set }; break;
+      case 'tween': {
+        e.ov = e.ov || {};
+        const from = e.ov[a.p] ?? el[a.p];
+        e.ov[a.p] = from + (a.to - from) * k;
+        break;
+      }
+    }
+  }
+  const prog = Math.min(1, (t - starts[idx]) / P.steps[idx].duration);
+  return { t, idx, st, formula, final: idx === P.steps.length - 1 && prog >= 0.45 };
+}
+let STAGE_W = 640;
+function renderStage(ev) {
+  let out = '';
+  NARROW = STAGE_W < 520;
+  for (const el of P.elements) {
+    const s = ev.st[el.id];
+    if (s.op <= 0.005) continue;
+    const p = (s.ov || s.text !== null) ? { ...el, ...(s.ov || {}), ...(s.text !== null ? { text: s.text } : {}) } : el;
+    const [cx, cy] = center(el, p);
+    let tr = '';
+    if (s.dx || s.dy) tr += `translate(${s.dx.toFixed(2)} ${s.dy.toFixed(2)}) `;
+    if (Math.abs(s.scale - 1) > 0.002) tr += `translate(${cx} ${cy}) scale(${s.scale.toFixed(3)}) translate(${-cx} ${-cy})`;
+    out += `<g opacity="${s.op.toFixed(3)}"${tr ? ` transform="${tr.trim()}"` : ''}${s.hl > 0.15 ? ' filter="url(#glow)"' : ''}>${drawEl(el, p, s)}</g>`;
+  }
+  return out;
+}
+
+/* ---------- player ---------- */
+const $ = id => document.getElementById(id);
+const layer = $('layer');
+let lastStage = '', lastPlayKey = '';
+STAGE_W = $('stage').clientWidth || 640;
+new ResizeObserver(() => { const w = $('stage').clientWidth || 640; if (w !== STAGE_W) { STAGE_W = w; lastStage = ''; if (!playing) render(); } }).observe($('stage'));
+const SPEEDS = [0.75, 1, 1.25, 1.5];
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const ICON_VON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+const ICON_VOFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+const KIND = { main: ['主線', ''], opt: ['選用', 'ext'] };
+let cur = 0, t = 0, playing = true, speed = 1, voice = false, lastSpoken = -1, last = null, raf = null, seenEnd = false;
+
+/* episode picker */
+$('eps').innerHTML = EPS.map((e, i) => {
+  const G = { 0: '開場（選用）', 1: '8-1 和、差、積、商不變', 5: '8-2 搭配問題', 12: '8-3 規律性問題', 16: '整理和練習（選用）' };
+  const grp = G[i] ? `${i ? '<span class="sep"></span>' : ''}<span class="glab">${G[i]}</span>` : '';
+  return `${grp}<button type="button" class="ep ${e.kind === 'opt' ? 'x' : ''}" data-i="${i}" aria-label="第 ${i} 部 ${e.title}"><span class="en">${i}</span>${e.short}</button>`;
+}).join('');
+$('eps').addEventListener('click', e => { const b = e.target.closest('.ep'); if (b) loadEp(+b.dataset.i, true); });
+$('epprev').onclick = () => loadEp(cur - 1, true);
+$('epnext').onclick = () => loadEp(cur + 1, true);
+$('tonext').onclick = () => { loadEp(cur + 1, true); window.scrollTo({ top: 0, behavior: 'auto' }); };
+
+function loadEp(i, autoplay) {
+  i = Math.max(0, Math.min(EPS.length - 1, i));
+  hush();
+  cur = i; prepare(EPS[i]);
+  try { history.replaceState(null, '', '#ep' + i); } catch (e) {}
+  const [kname, kcls] = KIND[P.kind];
+  document.title = `第 ${i} 部・${P.title}｜數量關係動畫教室`;
+  $('tagline').textContent = `第 ${i} 部・${P.title}`;
+  $('kind').textContent = kname; $('kind').className = 'trial ' + kcls;
+  document.querySelectorAll('.ep').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  const on = document.querySelector('.ep.on'), box = $('eps');
+  if (on && box.scrollWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2;
+  $('epprev').disabled = i === 0; $('epnext').disabled = i === EPS.length - 1;
+  $('stage').setAttribute('aria-label', `${P.title}動畫畫面`);
+  $('scrub').max = total;
+  $('track').querySelectorAll('.mark').forEach(m => m.remove());
+  $('track').insertAdjacentHTML('beforeend', starts.map((s, k) =>
+    `<button type="button" class="mark" data-i="${k}" style="left:${(s / total * 100).toFixed(2)}%" title="${P.steps[k].title}" aria-label="跳到第 ${k + 1} 段"></button>`).join(''));
+  $('chips').innerHTML = P.steps.map((s, k) => `<button type="button" class="chip" data-i="${k}"><span class="num">${k + 1}</span>${s.title}</button>`).join('');
+  const FC = ['#ea580c', '#2563eb', '#059669', '#7c3aed'];
+  $('flist').innerHTML = P.formulas.map((f, k) => { const c = f.color || FC[k % 4];
+    return `<div class="frow"><span class="ftag" style="background:${c}1f;color:${c}">步驟 ${k + 1}・${f.label}</span><span>${f.expr}</span><strong class="fres" style="color:${c}">= ${f.res}</strong></div>`; }).join('');
+  $('b1').textContent = kname === '主線' ? '六年級・數量關係' : '六年級・數量關係・選用';
+  $('b2').textContent = P.badge;
+  $('etitle').textContent = `${i}. ${P.title}`;
+  $('stmt').textContent = P.stmt;
+  $('ansbox').textContent = P.ansShort || P.answer;
+  $('tip').textContent = P.tip;
+  $('scl').innerHTML = P.steps.map(s => `<li><b>${s.title}：</b>${s.narration}</li>`).join('');
+  $('scnote').dataset.msg = '';
+  setupExplore();
+  t = 0; lastSpoken = -1; seenEnd = false;
+  setPlaying(!!autoplay);
+}
+
+function render() {
+  const ev = evaluate(t);
+  const html = renderStage(ev);
+  if (html !== lastStage) { layer.innerHTML = html; lastStage = html; }
+  const step = P.steps[ev.idx];
+  const ended = t >= total - 0.02 && !playing;
+  $('cidx').textContent = `${ev.idx + 1} / ${P.steps.length}`;
+  $('ctitle').textContent = step.title;
+  $('cpill').hidden = ended;
+  $('endbtns').hidden = !ended;
+  $('toex').hidden = !P.explore;
+  $('tonext').hidden = cur >= EPS.length - 1;
+  $('again').classList.toggle('go', !P.explore && cur >= EPS.length - 1);
+  const fp = $('fpill');
+  fp.hidden = !ev.formula;
+  fp.textContent = ev.final ? `答案：${P.answer}` : ev.formula || '';
+  fp.classList.toggle('win', ev.final);
+  $('subt').textContent = step.narration;
+  $('fill').style.width = (t / total * 100).toFixed(2) + '%';
+  $('scrub').value = t;
+  $('time').textContent = `${fmt(t)} / ${fmt(total)}`;
+  const playKey = playing ? 'p' : ended ? 'e' : 's';
+  if (playKey !== lastPlayKey) {
+    lastPlayKey = playKey;
+    $('play').innerHTML = (playing ? ICON_PAUSE : ICON_PLAY) + `<span>${playing ? '暫停' : ended ? '重播' : '播放'}</span>`;
+    $('play').setAttribute('aria-label', playing ? '暫停' : '播放');
+  }
+  $('prev').disabled = ev.idx === 0;
+  $('next').disabled = ev.idx >= P.steps.length - 1;
+  document.querySelectorAll('.mark').forEach((m, i) => m.classList.toggle('on', i === ev.idx));
+  document.querySelectorAll('.chip').forEach((c, i) => { c.classList.toggle('on', i === ev.idx); c.classList.toggle('done', i < ev.idx); });
+  if (voice && playing && ev.idx !== lastSpoken) { lastSpoken = ev.idx; speak(step.narration); }
+  if (ended && !seenEnd) { seenEnd = true; if (P.explore) openExplore(false); }
+}
+const fmt = s => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function tick(now) {
+  if (last === null) last = now;
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  t += dt * speed;
+  if (t >= total) { t = total; playing = false; }
+  render();
+  raf = playing ? requestAnimationFrame(tick) : null;
+}
+function setPlaying(p) {
+  playing = p; last = null;
+  if (raf) { cancelAnimationFrame(raf); raf = null; }
+  if (p) raf = requestAnimationFrame(tick); else hush();
+  render();
+}
+function jump(i) {
+  const k = Math.max(0, Math.min(P.steps.length - 1, i));
+  t = starts[k] + 0.01; lastSpoken = -1; setPlaying(true);
+}
+function restart() { t = 0; lastSpoken = -1; setPlaying(true); }
+
+$('play').onclick = () => { if (t >= total - 0.05) restart(); else { setPlaying(!playing); if (playing) speakNow(); } };
+$('prev').onclick = () => jump(evaluate(t).idx - 1);
+$('next').onclick = () => jump(evaluate(t).idx + 1);
+$('restart').onclick = restart;
+$('again').onclick = restart;
+$('track').addEventListener('click', e => { const m = e.target.closest('.mark'); if (m) jump(+m.dataset.i); });
+$('chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) jump(+c.dataset.i); });
+$('scrub').addEventListener('input', e => { t = parseFloat(e.target.value); lastSpoken = -1; if (!playing) render(); });
+$('speed').onclick = () => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; $('speed').textContent = speed + 'x'; };
+
+/* ---------- voice (kept as in the ep.4 trial) ---------- */
+const hasSpeech = !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function';
+const isTW = v => /^(zh|cmn)[-_](hant[-_])?tw\b/i.test(v.lang) || /台灣|臺灣|taiwan/i.test(v.name);
+const isZH = v => /^(zh|cmn|yue)\b/i.test(v.lang) || /chinese|中文|國語|普通话/i.test(v.name);
+const tag = v => isTW(v) ? '台灣' : /hk|yue/i.test(v.lang) ? '香港' : /cn|hans/i.test(v.lang) ? '大陸' : v.lang;
+let zhVoices = [], chosenURI = '';
+try { chosenURI = localStorage.getItem('quantity-voice') || ''; } catch (e) {}
+function loadVoices() {
+  if (!hasSpeech) return;
+  const all = speechSynthesis.getVoices();
+  zhVoices = all.filter(isZH).sort((a, b) => (isTW(b) - isTW(a)) || (b.localService - a.localService));
+  const sel = $('vsel');
+  sel.hidden = zhVoices.length < 2;
+  sel.innerHTML = zhVoices.map((v, i) => `<option value="${i}">${tag(v)}・${v.name.replace(/[<>&"]/g, '')}</option>`).join('');
+  const v = currentVoice();
+  if (v) sel.value = String(zhVoices.indexOf(v));
+}
+function currentVoice() {
+  if (!zhVoices.length) return null;
+  return zhVoices.find(v => v.voiceURI === chosenURI) || zhVoices.find(isTW) || zhVoices[0];
+}
+function vnote(msg) { $('vnote').textContent = msg || ''; $('vnote').hidden = !msg; }
+let voiceOK = false;
+function speak(text) {
+  if (!hasSpeech) return;
+  try {
+    const ss = speechSynthesis;
+    if (ss.speaking || ss.pending) ss.cancel();
+    const u = new SpeechSynthesisUtterance(sayText(text));
+    u.lang = 'zh-TW'; u.rate = Math.min(1.5, Math.max(0.8, speed * 1.02)); u.pitch = 1; u.volume = 1;
+    const v = currentVoice();
+    if (v) { u.voice = v; u.lang = v.lang.replace('_', '-'); }
+    u.onstart = () => { voiceOK = true; if (!$('vnote').dataset.keep) vnote(''); };
+    u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') vnote(`語音沒有播出來（${e.error}）。可以把手機音量調大、關掉靜音，或改用 Chrome 開這一頁。`); };
+    if (ss.paused) ss.resume();
+    ss.speak(u);
+  } catch (e) { vnote('這個瀏覽器的語音功能沒有反應，可以改用 Chrome 開這一頁。'); }
+}
+/* 語音專用念法：字幕照原文，念的時候換掉容易念錯的字 */
+const SAY_FIX = [[/調/g, '條'], [/(\d+)\s*:\s*(\d+)/g, '$1 比 $2'], [/(\d+)\/(\d+)/g, '$2 分之 $1'], [/÷/g, ' 除以 '], [/×/g, ' 乘 '], [/\+/g, ' 加 '], [/−/g, ' 減 ']];
+function sayText(text) { return SAY_FIX.reduce((x, [re, to]) => x.replace(re, to), text); }
+function speakNow() {
+  if (!voice || !hasSpeech) return;
+  const ev = evaluate(t);
+  lastSpoken = ev.idx;
+  speak(P.steps[ev.idx].narration);
+}
+const TW_HELP = '這支手機沒有找到台灣口音的語音，所以用了其他中文語音。' + 'Android 可以這樣裝：設定 > 系統 > 語言與輸入 > 文字轉語音輸出，偏好引擎選「Google 語音服務」，按旁邊的齒輪 > 安裝語音資料 > 中文（台灣），下載後重開這一頁。各品牌選單名稱可能略有不同。';
+function checkVoices() {
+  if (!hasSpeech) return;
+  setTimeout(() => {
+    if (!voice) return;
+    loadVoices();
+    const vs = speechSynthesis.getVoices();
+    if (vs.length && !zhVoices.some(isTW)) {
+      $('vnote').dataset.keep = '1';
+      vnote(TW_HELP);
+    } else if (!voiceOK && !$('vnote').textContent) {
+      vnote('如果還是沒聲音：把媒體音量調大、關掉靜音，或改用 Chrome 開這一頁。');
+    }
+  }, 2500);
+}
+const ACCENT_HELP = 'Android 的 Chrome 會列出台灣語音，但手機沒下載語音資料時，會改用大陸口音念。可以這樣裝：設定 > 系統 > 語言與輸入 > 文字轉語音輸出，偏好引擎選「Google 語音服務」，按旁邊的齒輪 > 安裝語音資料 > 中文（台灣），下載完成後重開這一頁。各品牌選單名稱可能略有不同。';
+function showAccentHelp() {
+  const v = currentVoice();
+  const using = v ? `現在選的語音：${tag(v)}・${v.name}。` : '';
+  $('vnote').dataset.keep = '1';
+  vnote(using + ACCENT_HELP);
+}
+function hush() { if (hasSpeech) try { speechSynthesis.cancel(); } catch (e) {} }
+function drawVoice() {
+  $('voice').innerHTML = (voice ? ICON_VON : ICON_VOFF) + `<span>${voice ? '語音老師：開' : '語音老師：關'}</span>`;
+  $('voice').classList.toggle('on', voice);
+  $('voice').disabled = !hasSpeech;
+  $('vhelp').hidden = !(voice && hasSpeech);
+  if (!hasSpeech) { $('voice').title = '這個瀏覽器沒有語音功能'; vnote('這裡打開的瀏覽器沒有語音功能，所以聽不到旁白。請複製這頁網址，改用手機的 Chrome 開。'); }
+}
+$('voice').onclick = () => {
+  voice = !voice; lastSpoken = -1; delete $('vnote').dataset.keep; vnote('');
+  if (voice) { if (!playing && t < total - 0.05) setPlaying(true); else speakNow(); checkVoices(); } else hush();
+  drawVoice(); render();
+};
+$('vhelp').addEventListener('click', () => {
+  if ($('vnote').dataset.keep && !$('vnote').hidden) { delete $('vnote').dataset.keep; vnote(''); } else showAccentHelp();
+});
+$('vsel').addEventListener('change', e => {
+  const v = zhVoices[+e.target.value];
+  if (!v) return;
+  chosenURI = v.voiceURI;
+  try { localStorage.setItem('quantity-voice', chosenURI); } catch (err) {}
+  if (!voice) { voice = true; drawVoice(); }
+  speakNow();
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,button,select,summary') && e.key === ' ') return;
+  if (e.key === ' ' && !e.target.closest('input')) { e.preventDefault(); $('play').click(); }
+});
+
+/* ---------- 旁白稿 copy ---------- */
+function scriptOf(i) {
+  const e = EPS[i];
+  return `第 ${i} 部 ${e.title}\n` + e.steps.map((s, k) => `${k + 1}. ${s.title}：${s.narration}`).join('\n');
+}
+async function copyText(txt, okMsg) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+    try {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
+    } catch (e2) {}
+  }
+  $('scnote').textContent = ok ? okMsg : '這個瀏覽器不讓網頁複製文字，可以直接選取上面的文字複製。';
+}
+$('copy1').onclick = () => copyText(scriptOf(cur), `已複製第 ${cur} 部的旁白。`);
+$('copyall').onclick = () => copyText(EPS.map((e, i) => scriptOf(i)).join('\n\n'), '已複製全部 18 部的旁白。');
+
+/* ---------- explore (slider) ---------- */
+let xv = 0, xprev = 0, xdrawn = 0;
+function setupExplore() {
+  const X = P.explore;
+  $('explore').hidden = !X;
+  if (!X) return;
+  $('extitle').textContent = X.title; $('exsub').textContent = X.sub;
+  $('xlabel').textContent = X.label;
+  const r = $('xr'); r.min = X.min; r.max = X.max; r.step = X.step;
+  xv = xprev = X.init; xdrawn = 0; r.value = xv;
+  $('lock').hidden = false; $('exbody').hidden = true;
+  $('eq').innerHTML = X.chips ? X.chips.map(k => `<button type="button" data-k="${k}">${X.chipFmt(k)}</button>`).join('') : '';
+  $('eq').hidden = !X.chips;
+}
+function openExplore(scroll) {
+  if (!P.explore) return;
+  $('lock').hidden = true; $('exbody').hidden = false;
+  drawExplore();
+  if (scroll) $('explore').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+$('unlock').onclick = () => openExplore(false);
+$('toex').onclick = () => openExplore(true);
+$('eq').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setX(+b.dataset.k); });
+$('xr').addEventListener('input', e => setX(+e.target.value, true));
+$('minus').onclick = () => setX(xv - P.explore.step);
+$('plus').onclick = () => setX(xv + P.explore.step);
+function setX(v, fromSlider) {
+  const X = P.explore;
+  v = Math.max(X.min, Math.min(X.max, v));
+  if (v === xv) return;
+  xprev = xv; xv = v;
+  if (!fromSlider) $('xr').value = xv;
+  drawExplore();
+}
+function drawExplore() {
+  const X = P.explore, svg = $('exsvg');
+  const narrow = svg.clientWidth < 520;
+  const VW = narrow ? 380 : 640, VH = X.vh || 200;
+  svg.setAttribute('viewBox', `0 0 ${VW} ${VH}`);
+  svg.style.aspectRatio = `${VW}/${VH}`;
+  const bg = svg.querySelector('rect'); bg.setAttribute('width', VW); bg.setAttribute('height', VH);
+  $('exlayer').innerHTML = X.draw(xv, VW, VH, xdrawn);
+  xdrawn = xv;
+  $('xread').textContent = X.fmt(xv);
+  $('reads').innerHTML = X.reads(xv).map(([a, b]) => `<div class="rbox"><span>${a}</span><strong>${b}</strong></div>`).join('');
+  $('change').textContent = X.change(xprev, xv);
+  $('minus').disabled = xv <= X.min; $('plus').disabled = xv >= X.max;
+  document.querySelectorAll('#eq button').forEach(b => b.classList.toggle('on', +b.dataset.k === xv));
+}
+const exRO = new ResizeObserver(() => { if (P && P.explore && !$('exbody').hidden) { xdrawn = xv; drawExplore(); } });
+exRO.observe($('explore'));
+
+/* ---------- start ---------- */
+drawVoice();
+if (hasSpeech) {
+  loadVoices();
+  try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; }
+}
+const hm = /ep(\d+)/.exec(location.hash || '');
+loadEp(hm ? +hm[1] : 1, true);
+window.__qty = { EPS, loadEp, get t() { return t; }, set t(v) { t = v; render(); }, setPlaying, get total() { return total; }, get starts() { return starts; } };
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
